@@ -17,6 +17,12 @@
 
 I build AI-enabled software that connects models to real data, APIs and business workflows. My focus is practical delivery: technical discovery, integration, prototyping, evaluation and performance engineering.
 
+## Engineering portfolio — live demonstrations
+
+[**Explore the interactive portfolio**](https://modular-neon-w45ey49.shipstatic.com) · [Technical case studies and evidence](ENGINEERING-PORTFOLIO.md)
+
+Four independent engineering prototypes with locally rerun tests: PROOF//WORKS (12 policy fixtures), NEXUS (14 mocked routing tests), Enterprise MCP (7 core tests), and VÆKTOR (16,384-transform differential benchmark). No production customer outcomes or universal performance claims; each case states its verification boundary.
+
 ## 01 / Featured engineering projects
 
 | Project | What it demonstrates | Explore the evidence |
