@@ -2,77 +2,138 @@
   <img src="assets/profile-banner.svg" alt="Romain Abdel-Aal — Applied AI and Systems Engineering" width="100%">
 </p>
 
-<h3 align="center">Senior AI Consultant · AI Solutions Architect · Forward Deployed Engineer</h3>
+<h1 align="center">XENO&nbsp;//&nbsp;SPEAR</h1>
+<h3 align="center">Compression systems · symbolic math engines · zero-heap kernels</h3>
 
-<p align="center">Paris, France · Consulting · Freelance · International remote</p>
+<p align="center">Paris, France · Consulting &amp; freelance · International remote</p>
 
 <p align="center">
   <a href="https://github.com/bahira?tab=repositories">Projects</a> ·
-  <a href="https://huggingface.co/5dimension"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-5dimension-FFD21E?style=flat-square"></a> ·
-  <a href="#03--technical-expertise">Technical expertise</a> ·
-  <a href="#05--how-i-can-contribute">Work with me</a>
+  <a href="https://pypi.org/project/xenocodec/"><img alt="PyPI" src="https://img.shields.io/pypi/v/xenocodec?style=flat-square&color=2f6f6f"></a> ·
+  <a href="https://www.npmjs.com/package/xenocodec"><img alt="npm" src="https://img.shields.io/npm/v/xenocodec?style=flat-square&color=cb3837"></a> ·
+  <a href="https://huggingface.co/5dimension"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-5dimension-FFD21E?style=flat-square"></a>
 </p>
 
 ---
 
-I build AI-enabled software that connects models to real data, APIs and business workflows. My focus is practical delivery: technical discovery, integration, prototyping, evaluation and performance engineering.
+I build systems that replace iteration and guesswork with exact structure: a
+lossless compression engine (**XENO**) and a symbolic operator engine
+(**SPEAR**). Both are C-first, SIMD-aware, and verified bit-exact rather than
+benchmarked into a slide.
 
-## Engineering portfolio — live demonstrations
+## Two engines
 
-[**Explore the interactive portfolio**](https://modular-neon-w45ey49.shipstatic.com) · [Technical case studies and evidence](ENGINEERING-PORTFOLIO.md)
-
-Four independent engineering prototypes with locally rerun tests: PROOF//WORKS (12 policy fixtures), NEXUS (14 mocked routing tests), Enterprise MCP (7 core tests), and VÆKTOR (16,384-transform differential benchmark). No production customer outcomes or universal performance claims; each case states its verification boundary.
-
-## 01 / Featured engineering projects
-
-| Project | What it demonstrates | Explore the evidence |
+| | **XENO** | **SPEAR** |
 | --- | --- | --- |
-| [VisualTrader](https://github.com/bahira/visualtrader) | Market data ingestion, order-book replay, SQLite persistence, paper trading and execution-cost modeling | [Architecture](https://github.com/bahira/visualtrader/blob/main/docs/ARCHITECTURE.md) · [Microstructure research](https://github.com/bahira/visualtrader/blob/main/docs/MICROSTRUCTURE.md) |
-| [SuperSpear](https://github.com/bahira/superspear) | Symbolic regression, reproducible mathematical kernels, C and WebAssembly exports, MCP tooling | [Project page](https://bahira.github.io/superspear/) · [npm package](https://www.npmjs.com/package/spear-kernels) |
-| [SPEAR Unified](https://github.com/bahira/spear-unified) | Python research runtime, numerical validation and CPU inference experiments | [Numerical quality gates](https://github.com/bahira/spear-unified/blob/main/reports/NUMERIC-QUALITY-GATES-2026-11-19.md) · [Native CPU experiment](https://github.com/bahira/spear-unified/blob/main/reports/SPEARVM-NATIVE-CPU-EXPERIMENT-2026-11-19.md) |
-| [SpearVM](https://github.com/bahira/SpearVM) | Native SIMD kernels, packed CPU inference and Python/C integration | [Use cases](https://github.com/bahira/SpearVM/blob/master/docs/USECASES.md) · [Source and limitations](https://github.com/bahira/SpearVM) |
+| What | Lossless multi-format compressor (BF16 weights, video, binaries, OLAP, KV) | Symbolic operators: exact closed forms instead of iterative solvers |
+| Core idea | An entropy auto-router over 6 modes, with SIMD block codecs | Lie/symplectic generators, lattice quantization, Fisher geometry |
+| Verified by | `memcmp == 0` roundtrips, SHA-256, a bare-metal kernel | Numerical gates against reference implementations |
+| Where | [xeno](https://github.com/bahira/xeno) | [superspear](https://github.com/bahira/superspear) |
 
-### Reproduce locally
+## The math that makes it work
 
-- **VisualTrader:** Node.js 24; run `npm run demo -- --port 8788` for a synthetic paper-trading demo, or `npm test` for the test suite. No real orders.
-- **SPEAR Unified:** Python 3.10+; run `python -m unittest discover -s tests -v` and `python bench.py` from the repository.
-- **SuperSpear and SpearVM:** follow their repository-specific installation and validation instructions, including CPU requirements and known packaging limitations.
+### Bucket factorization
+A BF16 number is a sign, a 9-bit integer and a power of two:
 
-These are project-documented commands, not a claim that all tests were rerun today. Research results are workload-specific; no universal acceleration or trading profitability is claimed.
+$$
+x = (-1)^S\,(128+M)\,2^{E-134}, \qquad (-1)^S(128+M)\in\mathbb{Z},\ |{\cdot}|\le 255
+$$
 
-## 02 / Additional research
+Group the terms of a dot product by the exponent bucket $b = E_x + E_y - 268$:
 
-- [FrankenSpear](https://github.com/bahira/frankenspear) — experimental neuro-symbolic architecture combining WASM kernels and small-model routing.
-- [Spear-Fable](https://github.com/bahira/spear-fable) — lightweight agent architecture and compact policy experiments.
-- [BitCompute](https://github.com/bahira/bitcompute) — peer-to-peer distributed computing experiments.
+$$
+x\cdot y \;=\; \sum_b 2^{\,b}\underbrace{\left(\sum_{b(i,j)=b} n_i n_j\right)}_{\text{exact int64}}
+$$
 
-## 03 / Technical expertise
+The inner sum is integer and fully associative, so **1 thread == 8 threads**,
+bit-exact, with no cancellation across 20 orders of magnitude. See
+[xeno-exact-numerics](https://github.com/bahira/xeno-exact-numerics).
 
-| Domain | Focus |
+### Entropy floor
+`v7` splits each BF16 word into an exponent code and a mantissa plane; `v7e`
+range-codes the exponent stream and each block picks the smallest of
+`{v7, v7e, raw}`. The exponent code carries $H\approx 2.55$ bits instead of the
+fixed 4, which puts the paper's floor at $65.38\%$ of raw. Measured on gaussian
+BF16 weights: **66.17%** (vs 75.13% for fixed `v7`), and **100.02%** on
+incompressible data where `v7` expanded to 216%.
+
+### Lattices and information geometry (SPEAR)
+The 240 roots of $E_8$ form an exact spherical 4-design (verified numerically,
+max deviation 0.0):
+
+$$
+\sum_{r\in\Phi(E_8)} r r^{\top} = 60\,I_8
+$$
+
+Quantization on a lattice $\Lambda$ decomposes into an index and an intra-cell
+residual. In the fine-quantization regime:
+
+$$
+I(Q_\Lambda;R_\Lambda) = \frac{1}{2\ln 2}\,V^{2/d}\,\operatorname{Tr}\!\big(J\,M_2(\Lambda)\big) + \mathcal{O}(V^{4/d})
+$$
+
+and the optimal Fisher whitening is $A^{\star} = (\det J)^{-\frac{1}{2d}}J^{1/2}$,
+which turns the arithmetic mean of the Fisher eigenvalues into their geometric
+mean, a gain of $\operatorname{AM}(\lambda)/\operatorname{GM}(\lambda)$. The
+asymptotic law was checked numerically: the measured gain reaches **5.05** for
+$\kappa(J)=100$ as the lattice gets fine, matching the prediction.
+
+## Repositories
+
+### XENO
+
+| Repository | What it is |
 | --- | --- |
-| Applied AI | LLMs, SLMs, agentic workflows, tool calling, evaluation |
-| Enterprise integration | Python, MCP, FastMCP, REST APIs, SQL, cloud integration |
-| Software engineering | C, JavaScript, TypeScript, Node.js, React, automation |
-| Performance and research | SIMD, WebAssembly, symbolic regression, numerical validation, reproducible benchmarks |
-| Financial technology | Market data, order-book replay, quantitative research, simulation |
+| [xeno](https://github.com/bahira/xeno) | The engine: XN27 auto-router, 6 modes, 8-lane tANS, AVX2 `v7` + GEMV, CLI, tests |
+| [xeno-papers](https://github.com/bahira/xeno-papers) | Codex v2.0 monograph, v3.0 GPU addendum, T4 re-run journal and notebook |
+| [xeno-kernel](https://github.com/bahira/xeno-kernel) | Bare-metal x86-64 UEFI kernel decoding a container with no OS and no libc (verified QEMU+OVMF) |
+| [xeno-osfs](https://github.com/bahira/xeno-osfs) | Transparent compressed VFS: any app reads `.xeno` files unchanged, lazy pages for models larger than RAM |
+| [xeno-exact-numerics](https://github.com/bahira/xeno-exact-numerics) | Exact associative BF16 arithmetic: bucket-factoring, Kulisch accumulation, dual-blind matmul, Freivalds checks |
+| [xeno-db](https://github.com/bahira/xeno-db) | Compressed columnar OLAP store: query the compressed data with min/max pushdown |
+| [xeno-kv](https://github.com/bahira/xeno-kv) | KV-cache compression: RoPE-KV, exact Hölder page pruning, semantic eviction, lazy tensor paging |
+| [xeno-video](https://github.com/bahira/xeno-video) | Lossless screen-capture codec, 4.5x smaller than FFV1, bit-exact (C codec + Python player) |
+| [xeno-prototypes](https://github.com/bahira/xeno-prototypes) | Ten standalone prototypes: audio shield, KV eviction, telemetry, 3DGS, SIMD range coder |
+| [xeno-quantum](https://github.com/bahira/xeno-quantum) | Sparse state-vector quantum simulator in compressed space (20 qubits, Grover pruning) |
+| [xeno-dna](https://github.com/bahira/xeno-dna) | Synthetic DNA storage: homopolymer-free encoding, self-healing without FEC |
+| [xeno-moe](https://github.com/bahira/xeno-moe) | ZeroCopy-MoE: route Top-2 experts and execute in-register on compressed weights |
+| [xeno-selfspec](https://github.com/bahira/xeno-selfspec) | Self-speculative decoding: draft with TriStream, verify with the exact `v7` GEMV |
+| [xeno-unified4k](https://github.com/bahira/xeno-unified4k) | Per-tile weight router (Top7-3Bit / v7-4Bit / v6-tANS) for mixed BF16 tensors |
+| [xeno-gpu](https://github.com/bahira/xeno-gpu) | WebGPU shaders, CUDA kernels and CPU mirrors (no GPU in the loop yet, stated honestly) |
+| [xeno-bench](https://github.com/bahira/xeno-bench) | Reproducible benchmarks on real corpora, and an honest list of what is still missing |
+| [xeno-llamacpp](https://github.com/bahira/xeno-llamacpp) | `GGML_TYPE_XENO_Q6/Q8` integration home (not implemented yet) |
+| [xeno-zcomp](https://github.com/bahira/xeno-zcomp) | GPR-only tANS for the Linux kernel `zram`/`zcomp` path (roadmap) |
 
-## 04 / Current engineering focus
+### SPEAR
 
-- Enterprise AI gateways: tool interfaces, data integration, access control and auditability.
-- Multi-agent evaluation: deterministic environments and comparative LLM experiments.
-- Native AI assistants: local inference, voice interfaces and desktop integration.
+| Repository | What it is |
+| --- | --- |
+| [superspear](https://github.com/bahira/superspear) | Evolution-discovered math kernels: symbolic regression engine with parity-audited WASM / MISRA-C exports |
+| [speararchitecture](https://github.com/bahira/speararchitecture) | Validated algebraic operators for ML (exact O(n) Wasserstein-1, O(N) linear attention) with a falsification ledger |
+| [SpearVM](https://github.com/bahira/SpearVM) | AVX2 math kernels with certified polynomial approximations (gelu, erf, tanh) |
+| [spear-unified](https://github.com/bahira/spear-unified) | Python research runtime, numerical validation and CPU inference experiments |
+| [spear-fable](https://github.com/bahira/spear-fable) | Ultra-small agentic agent: closed-form kernels, AVX2 hot path, tiny policy |
+| [frankenspear](https://github.com/bahira/frankenspear) | Experimental neuro-symbolic architecture combining WASM kernels and small-model routing |
 
-These are ongoing development areas, not claims of production deployment.
+## Packages
 
-## 05 / How I can contribute
+- **Python**: [`pip install xenocodec`](https://pypi.org/project/xenocodec/) - lossless BF16 codec with AVX2 SIMD decode and a bit-exact roundtrip.
+- **Node**: [`npm i xenocodec`](https://www.npmjs.com/package/xenocodec) - N-API binding of the same header-only codec.
+- **SPEAR kernels**: [`spear-kernels`](https://www.npmjs.com/package/spear-kernels) on npm.
 
-- Translate business requirements into working AI prototypes and integration plans.
-- Connect LLMs to enterprise APIs, data sources and operational workflows.
-- Design evaluation methods, investigate bottlenecks and document engineering trade-offs.
-- Collaborate with business and engineering teams from discovery through implementation.
+## How it is verified
 
-Interested in Senior AI Consultant, AI Solutions Architect, Forward Deployed Engineer and AI Deployment Engineer engagements, including financial-services environments.
+- Lossless roundtrips assert `memcmp == 0` (or SHA-256) **before** printing a ratio.
+- The kernel boots under QEMU + OVMF and decodes a real container with the real codec, comparing against the embedded original.
+- Linux-only paths are tested under WSL (glibc and musl); Windows and Linux builds share the same sources behind `#ifdef`.
+- GPU kernels and roadmap repos say so explicitly instead of shipping a fake number.
 
-**Languages:** French and English.
+## Work with me
 
-[Explore my public repositories](https://github.com/bahira?tab=repositories)
+I take on Senior AI Consultant, AI Solutions Architect, Forward Deployed Engineer
+and AI Deployment Engineer engagements: technical discovery, integration,
+prototyping, evaluation and performance engineering, including
+financial-services environments. French and English.
+
+Technical case studies and evidence: [ENGINEERING-PORTFOLIO.md](ENGINEERING-PORTFOLIO.md).
+
+[Explore all public repositories →](https://github.com/bahira?tab=repositories)
