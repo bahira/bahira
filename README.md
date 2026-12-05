@@ -86,6 +86,7 @@ $\kappa(J)=100$ as the lattice gets fine, matching the prediction.
 | --- | --- |
 | [xeno](https://github.com/bahira/xeno) | The engine: XN27 auto-router, 6 modes, 8-lane tANS, AVX2 `v7` + GEMV, CLI, tests |
 | [xeno-papers](https://github.com/bahira/xeno-papers) | Codex v2.0 monograph, v3.0 GPU addendum, T4 re-run journal and notebook |
+| [xeno-photon](https://github.com/bahira/xeno-photon) | Reverse-engineering of Fujitsu PHOTON and the XENO-PHOTON 3-tier BVH with in-register AVX2 signed intervals (paper codex + audit log) |
 | [xeno-kernel](https://github.com/bahira/xeno-kernel) | Bare-metal x86-64 UEFI kernel decoding a container with no OS and no libc (verified QEMU+OVMF) |
 | [xeno-osfs](https://github.com/bahira/xeno-osfs) | Transparent compressed VFS: any app reads `.xeno` files unchanged, lazy pages for models larger than RAM |
 | [xeno-exact-numerics](https://github.com/bahira/xeno-exact-numerics) | Exact associative BF16 arithmetic: bucket-factoring, Kulisch accumulation, dual-blind matmul, Freivalds checks |
@@ -113,6 +114,15 @@ $\kappa(J)=100$ as the lattice gets fine, matching the prediction.
 | [spear-unified](https://github.com/bahira/spear-unified) | Python research runtime, numerical validation and CPU inference experiments |
 | [spear-fable](https://github.com/bahira/spear-fable) | Ultra-small agentic agent: closed-form kernels, AVX2 hot path, tiny policy |
 | [frankenspear](https://github.com/bahira/frankenspear) | Experimental neuro-symbolic architecture combining WASM kernels and small-model routing |
+
+## More research
+
+- [grounded-loop-discovery-mathematics](https://github.com/bahira/grounded-loop-discovery-mathematics) - anchored loops in dynamical systems, and the emergent math structures behind them.
+- [proof-elasticity](https://github.com/bahira/proof-elasticity) - exact decision certificates for classifiers under costly, changing observations; preprint and reproducible artifact.
+- [omega-inference](https://github.com/bahira/omega-inference) - exact integer decision certificates, bounded ensemble early stopping, adaptive categorical sampling.
+- [qwenGPU](https://github.com/bahira/qwenGPU) - Qwen3.5-2B with a SIMT GPU inside its weights, using its Gated DeltaNet layers as registers and memory.
+- [TensorFold](https://github.com/bahira/TensorFold) - exact LLM decoding on Apple Silicon (MLX) behind an OpenAI-compatible endpoint.
+- [bitcompute](https://github.com/bahira/bitcompute) - BitTorrent-style swarm for distributed compute.
 
 ## Packages
 
