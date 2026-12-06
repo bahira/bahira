@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Papers — Romain Abdel-Aal</title>
+<meta name="description" content="Research papers and systems case studies by Romain Abdel-Aal: exact geometric retrieval, BF16 compression algebra, symbolic operators.">
+<style>
+:root{--bg:#0b1220;--bg2:#142b43;--card:#101d31;--line:#243b55;--teal:#69e1d0;
+--muted:#9bb6ca;--text:#eaf2f8;--soft:#d2e4f0}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,var(--bg),#0d1729 40%,var(--bg));
+color:var(--text);font:16px/1.65 Georgia,'Times New Roman',serif}
+header{padding:64px 24px 40px;max-width:1060px;margin:0 auto}
+.banner{width:100%;border-radius:14px;display:block;margin-bottom:36px}
+.kicker{font:600 12px/1 Arial,sans-serif;letter-spacing:.22em;color:var(--teal);
+text-transform:uppercase}
+h1{font-size:44px;line-height:1.1;margin:14px 0 10px;font-weight:400}
+h1 em{color:var(--teal);font-style:normal}
+.lede{color:var(--soft);max-width:760px;font-size:19px;margin:0 0 22px}
+nav a{color:var(--muted);text-decoration:none;margin-right:20px;
+font:14px Arial,sans-serif;border-bottom:1px solid transparent}
+nav a:hover{color:var(--teal);border-color:var(--teal)}
+main{max-width:1060px;margin:0 auto;padding:0 24px 80px}
+section{margin-top:56px}
+h2{font-size:26px;font-weight:400;margin:0 0 6px;color:var(--text)}
+h2 span{color:var(--teal)}
+.sub{color:var(--muted);font:14px Arial,sans-serif;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);
+border-radius:12px;padding:20px 20px 16px;text-decoration:none;color:inherit;
+transition:transform .15s ease,border-color .15s ease}
+.card:hover{transform:translateY(-3px);border-color:var(--teal)}
+.card-top{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.chip{font:700 10px/1 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;
+color:var(--bg);background:var(--teal);border-radius:99px;padding:5px 10px}
+.venue{font:12px Arial,sans-serif;color:var(--muted)}
+.card h3{font-size:18px;line-height:1.35;margin:0 0 10px;font-weight:400}
+.card p{font-size:14px;color:var(--muted);margin:0 0 16px;flex:1}
+.pdf{font:600 12px Arial,sans-serif;letter-spacing:.08em;color:var(--teal)}
+footer{border-top:1px solid var(--line);padding:28px 24px 60px;text-align:center;
+color:var(--muted);font:13px Arial,sans-serif}
+footer a{color:var(--muted)}
+@media(max-width:600px){h1{font-size:32px}header{padding-top:36px}}
+</style>
+</head>
+<body>
+<header>
+<img class="banner" src="assets/profile-banner.svg" alt="Romain Abdel-Aal">
+<div class="kicker">Papers &amp; technical reports</div>
+<h1>Exact structure over <em>iteration and guesswork</em>.</h1>
+<p class="lede">Peer-ready manuscripts and systems case studies behind XENO and SPEAR:
+bounded dual-tree retrieval, bit-exact compression algebra, and symbolic operators
+verified against reference implementations.</p>
+<nav>
+<a href="https://github.com/bahira">GitHub</a>
+<a href="https://huggingface.co/5dimension">Hugging Face</a>
+<a href="https://pypi.org/project/xenocodec/">PyPI · xenocodec</a>
+<a href="papers/submission-roadmap.pdf">Submission roadmap (PDF)</a>
+</nav>
+</header>
+<main>
+<section>
+<h2><span>01.</span> Flagship papers</h2>
+<p class="sub">Targeted at venues, each with one blocking benchmark left to run.</p>
+<div class="grid">
+<a class="card" href="papers/XENOTRUEPAPER.pdf">
+  <div class="card-top"><span class="chip">Priority 1</span><span class="venue">ICML 2027 / TMLR</span></div>
+  <h3>XENO: Bit-Exact Exponent-Factored Arithmetic, Sub-Byte SIMD Unpacking, and L1-Resident Entropy Coding for BF16 Weights and Continuous Tensors</h3>
+  <p>Bit-exact BF16 bucket algebra, GPR-only tANS, 3-bit AVX2 unpacking.</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/XPv4.pdf">
+  <div class="card-top"><span class="chip">Priority 2</span><span class="venue">VLDB 2027</span></div>
+  <h3>XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB Ball Pruning, Isometric L2 Bounds, and Parametric Dinkelbach Lifting</h3>
+  <p>Exact 1M-token vector retrieval via quantized dual AABB ∩ Ball pruning.</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/XENO-SCHRÖDINGER-FLOW.pdf">
+  <div class="card-top"><span class="chip">Priority 3</span><span class="venue">NeurIPS 2027</span></div>
+  <h3>Exact Empirical Score Evaluation and Thermodynamic Memorization Auditing for Diffusion Models at 1M-Sample Scale</h3>
+  <p>Multi-scale Gaussian partition auditing: Tweedie N_eff(σ) and intrinsic dimension.</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/XENO-MPPI.pdf">
+  <div class="card-top"><span class="chip">Priority 4</span><span class="venue">L4DC / CoRL 2027</span></div>
+  <h3>Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding</h3>
+  <p>Path-integral RK4 control at 1–6 kHz via isometric advantage embedding.</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/XENO-ACOUSTIC-SURGERY.pdf">
+  <div class="card-top"><span class="chip">Domain paper</span><span class="venue">IEEE TUFFC / ICASSP</span></div>
+  <h3>Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing</h3>
+  <p>Exact acoustic field surgery with bounded dual-tree retrieval.</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/XENO-HESTON-COV.pdf">
+  <div class="card-top"><span class="chip">Domain paper</span><span class="venue">ICAIF / J. Comp. Finance</span></div>
+  <h3>Kernel-Smoothed Path-Dependent Heston Option Pricing and Single-Pass Covariance Greeks over 1M Simulated Paths</h3>
+  <p>Exact Heston covariance quadratic forms, machine-precision.</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/XENO-DP-ORACLE.pdf">
+  <div class="card-top"><span class="chip">Domain paper</span><span class="venue">TPDP / Privacy workshop</span></div>
+  <h3>Privacy-Bounded Exponential Mechanism Sampling via Adaptive-Cutoff BVH Pruning</h3>
+  <p>Differential-privacy oracle with exact bounded queries.</p>
+  <span class="pdf">PDF →</span>
+</a>
+</div>
+</section>
+<section>
+<h2><span>02.</span> Scientific &amp; systems case studies</h2>
+<p class="sub">Self-contained studies across physics, biology, seismology, privacy and symbolic computation.</p>
+<div class="grid">
+<a class="card" href="papers/XENO-3BODY-CHAOS.pdf">
+  <div class="card-top"></div>
+  <h3>Coarse-Grained Statistical Phase-Space Atlas for 1M Symplectic Three-Body Gravitational Encounters</h3>
+  <p>Binary-single and three-body gravitational scattering exhibits fractal basin boundaries separating chaotic long-lived resonant capture from prompt hyperbolic ejection [1]. Mapping…</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/XENO-METABOLIC-FBA.pdf">
+  <div class="card-top"></div>
+  <h3>Fractional Yield Optimization and Certified Knockout Pruning over 1M Steady-State Metabolic Flux Modes</h3>
+  <p>Flux Balance Analysis (FBA) identifies steady-state metabolic flux distributions v ≥</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/XENO-HEAR-THE-DRUM.pdf">
+  <div class="card-top"></div>
+  <h3>Orientation-Gauge Spectral Inversion and Quasi-Isospectral Ambiguity Quantification for Planar Membranes</h3>
+  <p>Mark Kac&#x27;s classic inverse spectral problem (&quot;Can one hear the shape of a drum?&quot;) [1]—later answered negatively in general by Gordon, Webb, and Wolpert [2]—asks to what extent a planar…</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/XENO-BLIND-ISOMETRY.pdf">
+  <div class="card-top"></div>
+  <h3>Zero-Overhead Isometry-Preserving Search via O(D) Rotation Invariance of Euclidean Ball Bounds</h3>
+  <p>When offloading large vector indices to semi-trusted servers, standard symmetric encryption prevents geometric pruning, while fully homomorphic encryption incurs prohibitive latency. We…</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/XENO-KNOT-B3.pdf">
+  <div class="card-top"></div>
+  <h3>Z2-Invariant Fibonacci Anyon (B3) Braid Compiling and Dinkelbach Length Compression over 1M Braids</h3>
+  <p>In topological quantum computation with Fibonacci anyons, braiding three quasiparticles in the braid group B</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/XENO-SHANNON-RD.pdf">
+  <div class="card-top"></div>
+  <h3>Pointwise Thermodynamic Rate-Distortion Evaluation via Single-Pass Boltzmann Partitioning</h3>
+  <p>Evaluating empirical Rate-Distortion tradeoffs R</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/XENO-KESSLER-ORBIT.pdf">
+  <div class="card-top"></div>
+  <h3>Sub-Millisecond Orbital Conjunction Screening Across 1M Keplerian Trajectories via Isometric Dual BVH</h3>
+  <p>Preventing collisional cascades in Low Earth Orbit (the Kessler syndrome [1]) requires screening active spacecraft ephemerides against hundreds of thousands of tracked debris fragments over…</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/Data-Driven Subgrid-Scale LES Turbulence.pdf">
+  <div class="card-top"></div>
+  <h3>Data-Driven Subgrid-Scale LES Turbulence Closure at 0.36 ms via Isometric Kernel Regression over 1M Eddy Patches</h3>
+  <p>Large Eddy Simulation (LES) of turbulent Navier-Stokes flows requires modeling the unresolved subgrid-scale (SGS) stress tensor τ i j SGS τ ij SGS</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/Spectral Heat-Kernel Forensics for Detec.pdf">
+  <div class="card-top"></div>
+  <h3>Spectral Heat-Kernel Forensics for Detecting Cyclic Money-Laundering Rings Across 1M Transaction Subgraphs</h3>
+  <p>Anti-money laundering (AML) systems frequently attempt to detect circular wash-trading and smurfing rings via explicit subgraph isomorphism queries, which scale poorly across millions of…</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/Sub-Millisecond Bayesian Hypocenter Inve.pdf">
+  <div class="card-top"></div>
+  <h3>Sub-Millisecond Bayesian Hypocenter Inversion Under Sensor Dropouts via Active-Mask AABB-L2 Pruning</h3>
+  <p>In earthquake early warning (EEW), rapid posterior hypocenter inversion</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/XENO-RICCI-DIMENSION.pdf">
+  <div class="card-top"></div>
+  <h3>Fast Local Intrinsic Dimension Estimation and Out-of-Distribution Detection via Dual-Scale Gaussian Partition Functions</h3>
+  <p>Estimating the local intrinsic dimension (LID) of high-dimensional point clouds is central to manifold learning, generative model evaluation, and out-of-distribution (OOD) detection.…</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/Program-Synth.pdf">
+  <div class="card-top"></div>
+  <h3>Sub-Millisecond Semantic Fingerprinting and Greedy L2 Residual Pursuit over 1M Symbolic ASTs</h3>
+  <p>Syntax-guided program synthesis (SyGuS) and symbolic regression over large expression libraries suffer from combinatorial search bottlenecks when matching noisy numerical observations…</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/CRISPR.pdf">
+  <div class="card-top"></div>
+  <h3>Genome-Scale CRISPR-Cas9 Off-Target Partition Functions and Single-SNP Allelic Discrimination via Exact Dual BVH</h3>
+  <p>Safe therapeutic CRISPR-Cas9 guide design requires quantifying genome-wide off-target cleavage risk across millions of candidate genomic loci and, in allele-specific editing, discriminating…</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/RADIANCE.pdf">
+  <div class="card-top"></div>
+  <h3>Deterministic Zero-Variance Radiance Gathering and Caustic Density Estimation over 1M Oriented Surfels</h3>
+  <p>Monte Carlo path tracing suffers from high variance (&quot;fireflies&quot;) on refractive caustics, whereas classical photon mapping [1] trades unbiasedness for approximate k k -nearest-neighbor…</p>
+  <span class="pdf">PDF →</span>
+</a>
+<a class="card" href="papers/XENO-CAUSAL-RUNG3ANMORE.pdf">
+  <div class="card-top"></div>
+  <h3>Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual Inference</h3>
+  <p>Three distinct pillars of intelligent systems—non-parametric mixture memories, Vector Symbolic Architectures (VSAs), and Structural Causal Model (SCM) counterfactual reasoning—share a…</p>
+  <span class="pdf">PDF →</span>
+</a>
+</div>
+</section>
+</main>
+<footer>
+Romain Abdel-Aal · Paris, France · <a href="https://github.com/bahira">github.com/bahira</a>
+</footer>
+</body>
+</html>
