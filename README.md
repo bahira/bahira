@@ -9,6 +9,7 @@
 
 <p align="center">
   <a href="https://github.com/bahira?tab=repositories">Projects</a> ·
+  <a href="https://bahira.github.io/bahira/">Papers</a> ·
   <a href="https://pypi.org/project/xenocodec/"><img alt="PyPI" src="https://img.shields.io/pypi/v/xenocodec?style=flat-square&color=2f6f6f"></a> ·
   <a href="https://www.npmjs.com/package/xenocodec"><img alt="npm" src="https://img.shields.io/npm/v/xenocodec?style=flat-square&color=cb3837"></a> ·
   <a href="https://huggingface.co/5dimension"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-5dimension-FFD21E?style=flat-square"></a>
@@ -36,13 +37,13 @@ benchmarked into a slide.
 A BF16 number is a sign, a 9-bit integer and a power of two:
 
 $$
-x = (-1)^S\,(128+M)\,2^{E-134}, \qquad (-1)^S(128+M)\in\mathbb{Z},\ |{\cdot}|\le 255
+x = (-1)^S\; (128+M)\; 2^{E-134}, \qquad (-1)^S(128+M)\in\mathbb{Z},\ |{\cdot}|\le 255
 $$
 
 Group the terms of a dot product by the exponent bucket $b = E_x + E_y - 268$:
 
 $$
-x\cdot y \;=\; \sum_b 2^{\,b}\underbrace{\left(\sum_{b(i,j)=b} n_i n_j\right)}_{\text{exact int64}}
+x\cdot y \;=\; \sum_b 2^{b}\Big(\sum_{b(i,j)=b} n_i n_j\Big)
 $$
 
 The inner sum is integer and fully associative, so **1 thread == 8 threads**,
@@ -62,19 +63,19 @@ The 240 roots of $E_8$ form an exact spherical 4-design (verified numerically,
 max deviation 0.0):
 
 $$
-\sum_{r\in\Phi(E_8)} r r^{\top} = 60\,I_8
+\sum_{r\in\Phi(E_8)} r r^{\top} = 60\;I_8
 $$
 
 Quantization on a lattice $\Lambda$ decomposes into an index and an intra-cell
 residual. In the fine-quantization regime:
 
 $$
-I(Q_\Lambda;R_\Lambda) = \frac{1}{2\ln 2}\,V^{2/d}\,\operatorname{Tr}\!\big(J\,M_2(\Lambda)\big) + \mathcal{O}(V^{4/d})
+I(Q_\Lambda;R_\Lambda) = \frac{1}{2\ln 2}\;V^{2/d}\;\mathrm{Tr}\big(J\;M_2(\Lambda)\big) + \mathcal{O}(V^{4/d})
 $$
 
 and the optimal Fisher whitening is $A^{\star} = (\det J)^{-\frac{1}{2d}}J^{1/2}$,
 which turns the arithmetic mean of the Fisher eigenvalues into their geometric
-mean, a gain of $\operatorname{AM}(\lambda)/\operatorname{GM}(\lambda)$. The
+mean, a gain of $\mathrm{AM}(\lambda)/\mathrm{GM}(\lambda)$. The
 asymptotic law was checked numerically: the measured gain reaches **5.05** for
 $\kappa(J)=100$ as the lattice gets fine, matching the prediction.
 
@@ -117,6 +118,7 @@ $\kappa(J)=100$ as the lattice gets fine, matching the prediction.
 
 ## More research
 
+- [Papers](https://bahira.github.io/bahira/) - manuscripts and systems case studies (PDF), with a submission roadmap.
 - [grounded-loop-discovery-mathematics](https://github.com/bahira/grounded-loop-discovery-mathematics) - anchored loops in dynamical systems, and the emergent math structures behind them.
 - [proof-elasticity](https://github.com/bahira/proof-elasticity) - exact decision certificates for classifiers under costly, changing observations; preprint and reproducible artifact.
 - [omega-inference](https://github.com/bahira/omega-inference) - exact integer decision certificates, bounded ensemble early stopping, adaptive categorical sampling.
