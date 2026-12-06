@@ -10,6 +10,7 @@
 <p align="center">
   <a href="https://github.com/bahira?tab=repositories">Projects</a> ·
   <a href="https://bahira.github.io/bahira/">Papers</a> ·
+  <a href="https://ko-fi.com/bahira">Ko-fi</a> ·
   <a href="https://pypi.org/project/xenocodec/"><img alt="PyPI" src="https://img.shields.io/pypi/v/xenocodec?style=flat-square&color=2f6f6f"></a> ·
   <a href="https://www.npmjs.com/package/xenocodec"><img alt="npm" src="https://img.shields.io/npm/v/xenocodec?style=flat-square&color=cb3837"></a> ·
   <a href="https://huggingface.co/5dimension"><img alt="Hugging Face" src="https://img.shields.io/badge/Hugging%20Face-5dimension-FFD21E?style=flat-square"></a>
@@ -138,6 +139,11 @@ $\kappa(J)=100$ as the lattice gets fine, matching the prediction.
 - The kernel boots under QEMU + OVMF and decodes a real container with the real codec, comparing against the embedded original.
 - Linux-only paths are tested under WSL (glibc and musl); Windows and Linux builds share the same sources behind `#ifdef`.
 - GPU kernels and roadmap repos say so explicitly instead of shipping a fake number.
+
+## Support
+
+If these engines, kernels or papers are useful to you, you can support the work on
+[Ko-fi](https://ko-fi.com/bahira).
 
 ## Work with me
 
