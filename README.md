@@ -129,7 +129,7 @@ $\kappa(J)=100$ as the lattice gets fine, matching the prediction.
 
 ## Packages
 
-- **Python**: [`pip install xenocodec`](https://pypi.org/project/xenocodec/) - lossless BF16 codec with AVX2 SIMD decode and a bit-exact roundtrip.
+- **Python**: [`pip install xenocodec`](https://pypi.org/project/xenocodec/) - lossless BF16/f32 codec with AVX2 SIMD decode, vector search, and a bit-exact roundtrip.
 - **Node**: [`npm i xenocodec`](https://www.npmjs.com/package/xenocodec) - N-API binding of the same header-only codec.
 - **SPEAR kernels**: [`spear-kernels`](https://www.npmjs.com/package/spear-kernels) on npm.
 
