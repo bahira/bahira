@@ -126,6 +126,7 @@ footer a:hover,footer a:focus-visible{color:var(--teal);border-color:var(--teal)
     verified against reference implementations.</p>
     <ul class="stats">
       <li><b>32</b><span>papers</span></li>
+      <li><b>1</b><span>model</span></li>
       <li><b>7</b><span>flagship</span></li>
       <li><b>7</b><span>domains</span></li>
       <li><b>1M–2<sup>128</sup></b><span>state scale</span></li>
@@ -135,12 +136,13 @@ footer a:hover,footer a:focus-visible{color:var(--teal);border-color:var(--teal)
   <div class="toolbar">
     <label class="search">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="q" type="search" placeholder="Search papers, venues, topics…" autocomplete="off">
+      <input id="q" type="search" placeholder="Search papers, models, venues, topics…" autocomplete="off">
     </label>
     <div class="filters" role="group" aria-label="Filter papers">
       <button class="chip-btn" data-kind="all" aria-pressed="true">All</button>
       <button class="chip-btn" data-kind="flagship" aria-pressed="false">Flagship</button>
       <button class="chip-btn" data-kind="study" aria-pressed="false">Case studies</button>
+      <button class="chip-btn" data-kind="model" aria-pressed="false">Models</button>
     </div>
     <span class="count"><span id="count">32</span> shown</span>
   </div>
@@ -347,6 +349,19 @@ footer a:hover,footer a:focus-visible{color:var(--teal);border-color:var(--teal)
   <h3>Arbitrary-Subset Marginalization over 1M-Entry Joint Manifolds via Sign-Safe Active-Mask AABB-L2 Pruning</h3>
   <p>Real-world inference frequently requires conditioning a high-dimensional joint distribution on an arbitrary, dynamically changing subset of observed variables S ⊆</p>
   <div class="card-foot"><span class="pdf">PDF</span><span class="size">153 KB</span><span class="arrow" aria-hidden="true">↗</span></div>
+</a>
+    </div>
+  </section>
+
+  <section class="papers" id="models" aria-labelledby="models-title">
+    <div class="sec-head"><h2 id="models-title">Compressed models</h2></div>
+    <p class="sub">Checkpoints packed tensor by tensor with the XENO BF16 codec, each tensor sha256-verified bit-exact after unpacking.</p>
+    <div class="grid">
+<a class="card" data-kind="model" data-search="qwen4-35b-a3b xeno: per-tensor lossless bf16 compression of qwen4-35b-a3b, 67.11% on shard 33, 617 tensors sha256-verified bit-exact, apache-2.0, hugging face ichibanm" href="https://huggingface.co/ichibanm/Qwen4-35B-A3B-XENO" target="_blank" rel="noopener">
+  <div class="card-top"><span class="chip">Model</span><span class="venue">Hugging Face · Apache-2.0</span></div>
+  <h3>Qwen4-35B-A3B × XENO: Per-Tensor Lossless BF16 Compression</h3>
+  <p>Qwen4-35B-A3B packed tensor by tensor with the XENO BF16 codec: 67.11 % on shard 33 (1.78 GB → 1.19 GB), every tensor sha256-verified bit-exact. Published progressively, one shard at a time.</p>
+  <div class="card-foot"><span class="pdf">HF</span><span class="size">33 shards</span><span class="arrow" aria-hidden="true">↗</span></div>
 </a>
     </div>
   </section>
