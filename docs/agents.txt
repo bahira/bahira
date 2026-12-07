@@ -1,0 +1,13 @@
+# agents.txt
+# Entry points and policy for AI agents and LLM crawlers.
+
+Site: https://bahira.github.io/bahira/
+LLM index: https://bahira.github.io/bahira/llms.txt
+Papers (Markdown): https://bahira.github.io/bahira/papers/<paper>.md
+Papers (HTML): https://bahira.github.io/bahira/papers/<paper>.html
+Papers (PDF): https://bahira.github.io/bahira/papers/<paper>.pdf
+Author: Romain Abdel-Aal
+
+Policy: all content is public and may be read, indexed, and cited with
+attribution to the author. No login or paywall. Prefer the Markdown versions
+for parsing and the PDFs for the typeset figures and tables.
