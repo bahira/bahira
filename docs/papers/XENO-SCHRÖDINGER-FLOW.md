@@ -1,21 +1,13 @@
-# Voici Paper 3 (XENO-SCHRÖDINGER-FLOW), rédigé proprement en anglais académique (zero slop), recalibré scientifiquement sur sa vraie force — le calcul exact à $N = 10^6$ du score empirique de Tweedie et l'audit thermodynamique en temps réel de la transition de phase vers la mémorisation — en s'appuyant sur la littérature exacte (EDM, Closed-Form Diffusion Models, Kamb & Ganguli, Carlini et al.) et nos vérifications C sur UB_ball_L2 + KD-Quickselect.
+# Exact Empirical Score Evaluation and Thermodynamic Memorization Auditing for Diffusion Models at 1M-Sample Scale
 
 *Source: XENO-SCHRÖDINGER-FLOW.pdf (5 pages)*
 
-Voici Paper 3 (XENO-SCHRÖDINGER-FLOW), rédigé proprement en anglais académique (zero slop), recalibré scientif
+Exact Empirical Score Evaluation and Thermodynamic Memorization Auditing for Diffusion Models at 1M-Sample Sca
 1
-Voici Paper 3 (XENO-SCHRÖDINGER-FLOW), rédigé
-proprement en anglais académique (zero slop), recalibré
-scientifiquement sur sa vraie force — le calcul exact à $N
-= 10^6$ du score empirique de Tweedie et l'audit
-thermodynamique en temps réel de la transition de phase
-vers la mémorisation — en s'appuyant sur la littérature
-exacte (EDM, Closed-Form Diffusion Models, Kamb &
-Ganguli, Carlini et al.) et nos vérifications C sur
-UB_ball_L2 + KD-Quickselect.
+Exact Empirical Score Evaluation and Thermodynamic
+Memorization Auditing for Diffusion Models at
+1M-Sample Scale
 Romain Abdel-Aal · December 2026
-Exact Empirical Score Evaluation and Thermodynamic Memorization
-Auditing for Diffusion Models at 1M-Sample Scale
 Author: Romain Abdel-Aal Date: December 2026
 Abstract
 Score-based generative models train billion-parameter neural networks to approximate the empirical
@@ -49,7 +41,7 @@ to individual sample memorization (7.83 states at
 ), offering a fast, exact diagnostic tool for
 smoothed closed-form diffusion ( -CFDM) and training-data memorization auditing.
 
-Voici Paper 3 (XENO-SCHRÖDINGER-FLOW), rédigé proprement en anglais académique (zero slop), recalibré scientif
+Exact Empirical Score Evaluation and Thermodynamic Memorization Auditing for Diffusion Models at 1M-Sample Sca
 2
 Figure 1. Quantitative highlights extracted from the reported values (percentages and latencies).
 1. Introduction
@@ -81,7 +73,7 @@ prohibitively slow to compute via
  FP64 brute force at every solver step.
 Contributions.
 
-Voici Paper 3 (XENO-SCHRÖDINGER-FLOW), rédigé proprement en anglais académique (zero slop), recalibré scientif
+Exact Empirical Score Evaluation and Thermodynamic Memorization Auditing for Diffusion Models at 1M-Sample Sca
 3
 • Exact Isometry-Preserving BVH Evaluation (§3): Using parallel KD-Quickselect and XPv4's isometric
 Euclidean triangle bound (
@@ -150,7 +142,7 @@ point weight
 3. Single-Pass Score & Entropy Accumulation: Across all surviving chunks, we accumulate in one
 vectorized pass:
 
-Voici Paper 3 (XENO-SCHRÖDINGER-FLOW), rédigé proprement en anglais académique (zero slop), recalibré scientif
+Exact Empirical Score Evaluation and Thermodynamic Memorization Auditing for Diffusion Models at 1M-Sample Sca
 4
 From these three scalars, exact marginal log-partition, Shannon entropy of the posterior over training points,
 and effective sample count follow immediately with zero extra passes:
@@ -247,7 +239,7 @@ D*(x) Error vs. FP64
 2.47e-06
 4.90e-14
 
-Voici Paper 3 (XENO-SCHRÖDINGER-FLOW), rédigé proprement en anglais académique (zero slop), recalibré scientif
+Exact Empirical Score Evaluation and Thermodynamic Memorization Auditing for Diffusion Models at 1M-Sample Sca
 5
 Noise Level
 Chunks Opened

@@ -3,26 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Here is the corrected, upgraded, publication-ready version of Paper 2 (XPv4), integrating the verified breakthroughs from CODEX v10.0 (UB_ball_L2 isometric triangle bound, parallel KD-Quickselect, and $\mathbb{Z}_4$-invariant $SU(4)$ synthesis), while stripping all overclaims (#P-complete, PQC, 4.4 TB Nash, Zero-MCMC LIGO, telepathy), fixing the IEEE-754/Zero-Skip/baseline details, and retaining every controlled negative boundary.</title>
+<title>XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L2 Bounds, and Parametric Dinkelbach Lifting</title>
 </head>
 <body>
-<h1>Here is the corrected, upgraded, publication-ready version of Paper 2 (XPv4), integrating the verified breakthroughs from CODEX v10.0 (UB_ball_L2 isometric triangle bound, parallel KD-Quickselect, and $\mathbb{Z}_4$-invariant $SU(4)$ synthesis), while stripping all overclaims (#P-complete, PQC, 4.4 TB Nash, Zero-MCMC LIGO, telepathy), fixing the IEEE-754/Zero-Skip/baseline details, and retaining every controlled negative boundary.</h1>
+<h1>XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L2 Bounds, and Parametric Dinkelbach Lifting</h1>
 <p><em>Source: XPv4.pdf (8 pages)</em></p>
-<pre>Here is the corrected, upgraded, publication-ready version of Paper 2 (XPv4), integrating the verified breakth
+<pre>XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
 1
-Here is the corrected, upgraded, publication-ready
-version of Paper 2 (XPv4), integrating the verified
-breakthroughs from CODEX v10.0 (UB_ball_L2
-isometric triangle bound, parallel KD-Quickselect, and
-$\mathbb{Z}_4$-invariant $SU(4)$ synthesis), while
-stripping all overclaims (#P-complete, PQC, 4.4 TB
-Nash, Zero-MCMC LIGO, telepathy), fixing the
-IEEE-754/Zero-Skip/baseline details, and retaining every
-controlled negative boundary.
+XPv4: Sub-Millisecond Exact 1M-Token Vector
+Retrieval via Quantized Dual AABB $\cap$ Ball Pruning,
+Isometric L2 Bounds, and Parametric Dinkelbach Lifting
 Romain Abdel-Aal · December 2026
-XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized
-Dual AABB $\cap$ Ball Pruning, Isometric L2 Bounds, and Parametric
-Dinkelbach Lifting
 Author: Romain Abdel-Aal Date: December 2026
 Abstract
 Long-context autoregressive decoding is constrained by key-value (KV) cache memory bandwidth,
@@ -62,9 +53,6 @@ within one OpenMP parallel region, with optional INT4 Tier-0 compression (82.25�
 selectivity, continuous 3D Tanimoto
 ROCS, constrained Sharpe), dual absolute-value
 OMP,
-
-Here is the corrected, upgraded, publication-ready version of Paper 2 (XPv4), integrating the verified breakth
-2
 Veronese-Plücker 10D ray queries (0.0 algebraic error),
  Meet-in-the-Middle 32Q QUBO (4.295
 × 10^9 states),
@@ -78,6 +66,9 @@ negative boundaries—multi-agent ball collapse, flat-attention degradation, loo
 degradation, D=128 SimHash+Gray sorting (2.47% radius reduction, 100% open), and D=128
 energy-subspace truncation (0 argmax agreement)—to establish the exact operational envelope of
 geometric pruning.
+
+XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
+2
 Figure 1. Quantitative highlights extracted from the reported values (percentages and latencies).
 1. Introduction
 At sequence length
@@ -95,9 +86,6 @@ and solve:
 needle logits by
  (e.g., 14.7000 -&gt; 1.0273) and contaminates retrieved values (cos_vs_GT =
 0.0262).
-
-Here is the corrected, upgraded, publication-ready version of Paper 2 (XPv4), integrating the verified breakth
-3
 2. Multi-Agent Orthogonal Collapse: When
  concurrent queries share an index, isotropic
 bounds alone collapse (327,683 chunks unpacked, 20.51 ms), because a needle aligned with query
@@ -114,6 +102,9 @@ slack forces 100% chunk unpacking.
 : Attempting to induce spatial locality on isotropic 128D keys via
 20-bit SimHash sorting or top-energy coordinate truncation fails analytically due to unconstrained
  tails.
+
+XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
+3
 Contributions.
 • We prove outward-rounded quantized dual bounds (
 ) with int32_t safety up to
@@ -162,9 +153,6 @@ computes exact argmax
  and Gibbs partition sums
  (
 ).
-
-Here is the corrected, upgraded, publication-ready version of Paper 2 (XPv4), integrating the verified breakth
-4
 3.1 Theorem 1 — Outward-Rounded Directional Box Bound ($\text{UB}_{\text{box}}$)
 For any block
  with IEEE-754 guard
@@ -189,6 +177,9 @@ __dp4a) with
  if
  else
  (_mm256_blendv_epi8) gives:
+
+XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
+4
 int32_t Safety:
 , equaling
  (
@@ -254,9 +245,6 @@ has
 , and the returned bound is
 . Rounding guards of
  (inner
-
-Here is the corrected, upgraded, publication-ready version of Paper 2 (XPv4), integrating the verified breakth
-5
 product) and
  (L2) are added before the final outward scaling by
 .
@@ -270,6 +258,9 @@ For
  the kernel bypasses quantization and computes the exact squared distance to the block&#x27;s quantized
 box over the active set
 :
+
+XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
+5
 so pruning remains exact under masking instead of inflating radii with zero-padded coordinates. The per-token
 score uses the same masked squared distance, keeping bound and evaluation consistent.
 4. L3-Resident Architecture &amp; Single-Barrier Protocol
@@ -349,9 +340,6 @@ entropy
 exact attention output over the same traversal, with no second pass. When
  the value buffer aliases the
 key buffer (v_alias_k), so the read-out costs no extra memory.
-
-Here is the corrected, upgraded, publication-ready version of Paper 2 (XPv4), integrating the verified breakth
-6
 5. Zero-Rebuild Algebraic Extensions
 An immutable XPv4 BVH natively supports five broader mathematical operators without rebuilding the
 1M-vector index:
@@ -370,6 +358,9 @@ untouched
 
 (requiring
 ).
+
+XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
+6
 • *Continuous 3D Tanimoto (XENO-ROCS):* Lifting
  and
 gives
@@ -481,14 +472,6 @@ XPv2 0.316 ms
 #742193,
 cos=0.99999, 1 ck
 (0.0015%) I
-
-Here is the corrected, upgraded, publication-ready version of Paper 2 (XPv4), integrating the verified breakth
-7
-Benchmark / Regime
-Reference Baseline
-XPv4 Measured
-Speedup / Pruning
-Exactness / Fidelity
 LLM D=64, B=16
 (INT8)
 Unbatched 1,506 ms /
@@ -537,6 +520,14 @@ FP64 brute-force
 logZ_err &lt;=
 4.9e-6, D*_err
 &lt;= 1.0e-8 I
+
+XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
+7
+Benchmark / Regime
+Reference Baseline
+XPv4 Measured
+Speedup / Pruning
+Exactness / Fidelity
 Dinkelbach ROCS (1M,
 tight
 )
@@ -637,9 +628,6 @@ and post-RoPE
 LongBench workloads (where attention sinks and temporal locality differ from synthetic Gaussians).
 • Cross-Family End-to-End Evaluation: Consistent with Plato&#x27;s Key (41% median 1-hop swap accuracy
 on base models) [5], cross-family adjoint retrieval should be benchmarked on downstream QA/reasoning
-
-Here is the corrected, upgraded, publication-ready version of Paper 2 (XPv4), integrating the verified breakth
-8
 tasks using aligned hidden-state memory banks.
 8. Conclusion
 XPv4 demonstrates that outward-rounded quantized dual bounds (
@@ -653,6 +641,9 @@ optimization, OMP, 10D ray queries, 32Q Meet-in-the-Middle QUBO,
  synthesis, and
 query-side orthogonal adjoints—alongside five controlled negative experiments that sharply define its
 geometric boundaries.
+
+XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
+8
 References
 [1] Y. Ichikawa et al., &quot;PHOTON: Hierarchical Autoregressive Modeling for Lightspeed and Memory-Efficient Language
 Generation,&quot; arXiv:2512.20687, 2025 (ACL 2026). [2] M. Dehghankar and A. Asudeh, &quot;Sparse Attention as a Range
