@@ -1,6 +1,6 @@
 # Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
 
-*Source: XENO-ACOUSTIC-SURGERY.pdf (14 pages)*
+*Source: XENO-ACOUSTIC-SURGERY.pdf (13 pages)*
 
 Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
 1
@@ -10,77 +10,77 @@ Romain Abdel-Aal · December 2026
 Abstract
 In focused ultrasound and phased-array wavefront synthesis through heterogeneous media,
 maximizing pressure at a target focus A A frequently produces collateral acoustic intensity at an
-adjacent sensitive organ B B . A naive linear ratio formulation using signed real pressure I Q B , K t
-I IQ B
+adjacent sensitive organ B B . A naive linear ratio formulation using signed real pressure
+Q B , K t
+B
 ,K t
-I in the denominator fails physically: making I Q B , K t I
-−
-IQ B
+in the denominator fails physically: making
+Q B , K t
+B
 ,K t
 merely inverts phase by π π while leaving harmful acoustic intensity I p B I
 Ip B
 I
 largely intact. Moreover, replacing linear denominators with max
-, I Q B , K t I
+,
+Q B , K t
 B
 ,K t
-breaks affine Dinkelbach pruning whenever I Q B , K t I
-IQ B
+breaks affine Dinkelbach pruning whenever
+Q B , K t
+B
 ,K t
-. We resolve both flaws by deriving a certified block lower bound on squared acoustic intensity I p B
-t
 
 Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
 2
+. We resolve both flaws by deriving a certified block lower bound on squared acoustic intensity I p B
+t
 I
-I I Q B , re , K t I I
-I I Q B , im , K t I I
+I
+Q B , re , K t
+I
+I
+Q B , im , K t
+I
 Ip B
 B,re
 ,K t
-II
 B,im
 ,K t
-II
 over any Euclidean ball Ball
 µ
-^
 B , R B
 Ball( µ
-^
 B
 ,R B
 : L B
 Q
 max
-, I I Q , µ
-^
+, I
+Q , µ
+B
+I
+Q
 
 Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
 3
-B I I − I Q I
 R B
 I UB int
 B ; λ
 UB
 Q A , B
-− λ
+λ
 L B
 Q B , re
 L B
 Q B , im
 L B
 µ
-^
 B
-II−IQI
 R B
 int
 A
 B
-
-Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
-4
 B,re
 B
 B,im
@@ -89,6 +89,9 @@ AVX2 CPU, this exact branch-and-bound bound converges in 3 iterations (1.64 ms, 
 total), matches the unpruned FP64 oracle identically, and reduces true collateral acoustic intensity I
 p B I
 Ip B
+
+Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
+4
 I
 from 0.7950 down to 7.926 × 10^-7 (1,003,044× intensity suppression) while maintaining 79.3% of
 peak target amplitude (0.7888 vs. 0.9951).
@@ -97,64 +100,65 @@ Figure 1. Quantitative highlights extracted from the reported values (percentage
 Given a 1,048,576-entry pre-computed phase/wavefront library
 K t
 t
-N −
+N
 ⊂ R
 t
 ⊂R
+K t
+t
+), target Green's projection Q A
+R
+Q A
+, and sensitive-organ complex Green's vectors
+Q B , re , Q B , im
+R
 
 Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
 5
-I K t I
-IK t
-I
-), target Green's projection Q A ∈ R
-Q A
-∈R
-, and sensitive-organ complex Green's vectors
-Q B , re , Q B , im
-∈ R
-× R
+R
 B,re
 ,Q B,im
-×R
 , tissue heating and cavitation scale with acoustic intensity I p B
 t
 I
-I I Q B , re , K t I I
-I I Q B , im , K t I I
+I
+Q B , re , K t
+I
+I
+Q B , im , K t
+I
 Ip B
-
-Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
-6
 B,re
 ,K t
-II
 B,im
 ,K t
-II
 , not signed instantaneous pressure Re
 p B
 B
-. A naive linear Dinkelbach ratio I Q A , K t I I Q B , re , K t I
+. A naive linear Dinkelbach ratio
+Q A , K t
+Q B , re , K t
 c
-IQ B,re
+B,re
+
+Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
+6
 ,K t
-IQ A
+A
 ,K t
-I
-rewards strongly negative I Q B , re , K t I IQ B,re
+rewards strongly negative
+Q B , re , K t
+B,re
 ,K t
-I (phase inversion by
+(phase inversion by
 I
 I
 , e.g., OrganSpill = -0.3144), reducing intensity I p B I
 Ip B
 I
 by only 1.6× (0.399² -> 0.314²). Conversely, clamping the denominator with max
-
-Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
-7
-, I Q B , K t I
+,
+Q B , K t
 c
 B
 ,K t
@@ -162,139 +166,154 @@ collapses all negative-pressure wavefronts to a flat denominator c
 c
 , failing to prefer I p B I ≈
 Ip B
+
+Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
+7
 over high-amplitude inverted phases.
 2. Exact Certified Intensity-Nulling Theorem
 We formulate true acoustic dead-zone focusing as maximizing target amplitude over squared collateral
 intensity: t ∗
 arg
 max
-t ∈
+t
 , N
-I Q A , K t I I I Q B , re , K t I I
-I I Q B , im , K t I I
+Q A , K t
+I
+Q B , re , K t
+I
+I
+Q B , im , K t
+I
 c
 , c
 t ∗
+max
+B,re
+,K t
+B,im
+,K t
+A
+,K t
+,c
 
 Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
 8
-max
-IIQ B,re
-,K t
-II
-B,im
-,K t
-II
-IQ A
-,K t
-I
-,c
-Note that the denominator is strictly positive everywhere. At Dinkelbach iteration k k with ratio λ k ≥
+Note that the denominator is strictly positive everywhere. At Dinkelbach iteration k k with ratio λ k
 λ k
 , we must find: max
-t ∈
+t
 , N
-I Q A , K t I − λ k
-I I Q B , re , K t I I
-I I Q B , im , K t I I
+Q A , K t
+λ k
+I
+Q B , re , K t
+I
+I
+Q B , im , K t
+I
 max
 A
 ,K t
-I−λ k
+k
 B,re
+,K t
+B,im
+,K t
+Theorem (Certified Quadratic-Penalty Block Upper Bound). For any bounding ball Ball
+µ
+B , R B
+Ball( µ
+B
 
 Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
 9
-,K t
-II
-B,im
-,K t
-II
-Theorem (Certified Quadratic-Penalty Block Upper Bound). For any bounding ball Ball
-µ
-^
-B , R B
-Ball( µ
-^
-B
 ,R B
 containing
 K t
-t ∈ B
 t
-t∈B
-and any vector Q Q with I Q I
-IQI
-(or general I Q I
-IQI
-
-Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
-10
-I I Q , K t I I
-I I Q , µ
-^
-B I
-I Q , K t − µ
-^
-B I I ≥ max
-, I I Q , µ
-^
-B I I − I Q I
+B
+t
+and any vector Q Q with
+Q
+(or general
+Q
+I
+Q , K t
+I
+I
+Q , µ
+B
+Q , K t
+µ
+B
+I
+max
+, I
+Q , µ
+B
+I
+Q
 R B
 : L B
 Q
-IIQ,K t
-IQ, µ
-^
-B
-t
-− µ
-^
-B
-I
-(0,IIQ,
-µ
-^
 
 Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
-11
+10
+t
+µ
 B
-II−IQI
+t
+µ
+B
+µ
+B
 R B
 B
 Because L B
 Q
-≥
 L B
-is a valid lower bound on I I Q , K t I I IIQ,K t
-II for every t ∈ B t∈B , and λ k ≥
+is a valid lower bound on I
+Q , K t
+I
+t
+for every t
+B
+, and λ k
 λ k
-, every t ∈ B t∈B satisfies: I Q A , K t I − λ k
-I I Q B , re , K t I I
-I I Q B , im , K t I I
-≤ UB
+, every t
+B
+
+Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
+11
+satisfies:
+Q A , K t
+λ k
+I
+Q B , re , K t
+I
+I
+Q B , im , K t
+I
+UB
 Q A , B
-− λ k
+λ k
 L B
 Q B , re
 L B
-
-Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
-12
 Q B , im
-IQ A
+A
 ,K t
-I−λ k
+k
 B,re
 ,K t
-II
 B,im
 ,K t
-II
-2 )(Q
 A
 k
 B
+
+Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
+12
 B,re
 B
 B,im
@@ -303,12 +322,9 @@ query time. I I
 3. Experimental Validation (
 N
 Wavefronts, 64D) We evaluated the exact certified intensity-nulling bound in C/OpenMP on an 8-core x86_64
-AVX2 Linux node over 1,048,576 clustered unit-norm 64D wavefronts (4,096 pages × × 256; 65,536 chunks
-× ×
+AVX2 Linux node over 1,048,576 clustered unit-norm 64D wavefronts (4,096 pages
+256; 65,536 chunks
 σ
-
-Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
-13
 ), with overlapping target/organ projections ( Q B Q B
 correlated with Q A Q A
 c
@@ -324,6 +340,9 @@ Ip B
 I
 Intensity Reduction vs.
 O
+
+Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
+13
 O
 Total Chunks Opened
 Runtime / Exactness
@@ -352,19 +371,19 @@ Dinkelbach-L_B^2
 1.64 ms, exact match
 (#333333 == bf) I
 4. Scope and Future Work
-
-Zero-Rebuild Acoustic Intensity Nulling via Certified Ball Lower Bounds and Parametric Dinkelbach Focusing
-14
 This formulation resolves the physical sign-vs.-intensity flaw of v10.5 completely while guaranteeing zero
 false negatives under Dinkelbach's fractional stopping criterion. Extending the library from synthetic
 unit-norm 64D Green's bases to measured clinical transcranial CT/ultrasound element-phase matrices (with
-multiple simultaneous sensitive organs ∑ m I p B m I
-∑ m
+multiple simultaneous sensitive organs
+m I p B m I
+m
 Ip B m
 I
-) is immediate via additive lower-bound terms − λ ∑ m L B
+) is immediate via additive lower-bound terms
+λ
+m L B
 Q B m
-−λ∑ m
+m
 L B
 B m
 . (Note de vérification bibliographique : les métadonnées des références de Paper 5 — Nadaraya & Watson

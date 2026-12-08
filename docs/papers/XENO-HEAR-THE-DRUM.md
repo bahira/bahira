@@ -13,8 +13,9 @@ Mark Kac's classic inverse spectral problem ("Can one hear the shape of a drum?"
 answered negatively in general by Gordon, Webb, and Wolpert [2]—asks to what extent a planar
 domain's boundary can be inferred from its Dirichlet Laplacian eigenvalues
 λ
-, … , λ M
-,…,λ M
+,
+, λ M
+M
 . We formulate a fast Bayesian spectral inverter XENO-HEAR-THE-DRUM over N
 star-shaped perturbed disks parameterized by
 a
@@ -26,10 +27,10 @@ a
 ,b
 (32-eigenvalue spectra, 738.58 ms index build, -fsanitize=address,undefined clean). Even when the top
 6 eigenvalues are truncated and remaining modes are corrupted by noise, active-mode XPv4 O
+O
 
 Orientation-Gauge Spectral Inversion and Quasi-Isospectral Ambiguity Quantification for Planar Membranes
 2
-O
 γ
 , β
 ) resolves the inverse posterior in 1.89 ms (13.098% chunks opened) while directly measuring the
@@ -47,16 +48,15 @@ a
 , b
 ,b
 by
-
-Orientation-Gauge Spectral Inversion and Quasi-Isospectral Ambiguity Quantification for Planar Membranes
-3
 ϕ
 with zero eigenvalue change, causing unconstrained O
 O
 averaging to shrink reconstructed amplitudes toward zero (-0.0891 vs -0.1311) unless a canonical
 orientation gauge (e.g., b
+
+Orientation-Gauge Spectral Inversion and Quasi-Isospectral Ambiguity Quantification for Planar Membranes
+3
 , a
-≥
 b
 ) is fixed prior to indexing.
 Figure 1. Quantitative highlights extracted from the reported values (percentages and latencies).

@@ -17,7 +17,9 @@ operator ( γ
 , ln
 Z
 β
-β I Score I β
+β
+Score
+β
 S
 β
 lnZ(β)=βIScoreI β
@@ -25,33 +27,30 @@ lnZ(β)=βIScoreI β
 unit-norm codewords in R
 R
 recovers exact pointwise squared-error distortion D
+β
+x
+ln
 
 Pointwise Thermodynamic Rate-Distortion Evaluation via Single-Pass Boltzmann Partitioning
 2
+Z
+S
 β
-I x I
-−
-ln
-Z − S
 β
-− β
 and the pointwise Blahut-Arimoto [1] conditional rate relative to a uniform codebook prior R
 β
 ln
-N − S
+N
+S
 β
 ln
 D KL
 p β
 ⋅ I x
-I Unif
+Unif
 KL
-
-Pointwise Thermodynamic Rate-Distortion Evaluation via Single-Pass Boltzmann Partitioning
-3
 β
 (⋅Ix)IUnif) to 10^-15 machine precision (1.33e-15 distortion error, 3.55e-15 bit-rate error). Across β
-∈
 ,
 (1,048,576 × 32D), distortion drops monotonically from 0.30945 (R = 0.01 bits, N eff
 N eff
@@ -59,6 +58,9 @@ N eff
 N eff
 , 4.62 ms, 63.61% chunks opened). We highlight two precise theoretical caveats: (i) R
 β
+
+Pointwise Thermodynamic Rate-Distortion Evaluation via Single-Pass Boltzmann Partitioning
+3
 equals true Shannon R
 D
 only in expectation over source samples x x when the induced marginal reconstruction distribution is

@@ -1,6 +1,6 @@
 # Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
 
-*Source: XENO-MPPI.pdf (21 pages)*
+*Source: XENO-MPPI.pdf (18 pages)*
 
 Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
 1
@@ -27,12 +27,12 @@ via Isometric Advantage Embedding—storing state x
 , t x
 alongside
 α
+J
+x end , t
+J
 
 Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
 2
-J
-x end , t
-− J
 x
 , t
 c
@@ -44,22 +44,22 @@ now
 now
 —a single isometric Euclidean Softmax query ( γ
 , UB ball,L2 UB ball,L2
-) simultaneously enforces spatial locality I x now − x
-, t I
-Ix now
-−x
-I
-
-Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-3
+) simultaneously enforces spatial locality
+x now
+x
+, t
+now
 and path-integral Boltzmann optimality exp
-− β α ∆ J t
+β α ∆ J t
 t
 in one pass. On a damped nonlinear pendulum benchmark over 1,048,576 RK4 rollouts on an 8-core
 x86_64 AVX2 CPU (-fsanitize=address,undefined clean), closed-loop stabilization runs at 2.999
 ms/step (333 Hz, 3.45% chunks opened) in broad-kernel mode and 0.162–0.598 ms/step (1,672–6,186
 Hz, 0.65%–3.16% chunks opened) at sharp inverse temperature β
-. We explicitly characterize the low-to-moderate state-dimension regime ( d ≤
+
+Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
+3
+. We explicitly characterize the low-to-moderate state-dimension regime ( d
 –
 ) where dense offline trajectory indexing outperforms online Monte Carlo rollout generation.
 Figure 1. Quantitative highlights extracted from the reported values (percentages and latencies).
@@ -67,45 +67,46 @@ Figure 1. Quantitative highlights extracted from the reported values (percentage
 Path-integral stochastic optimal control linearizes the Hamilton-Jacobi-Bellman (HJB) equation via a
 logarithmic transformation [1, 2], expressing the optimal feedback control at state x now x now
 as a free-energy-weighted expectation over control perturbations [3, 4]: u ∗
+x now
+t exp
+λ S
+τ t
+u
+, t
+t exp
+λ S
+τ t
+u ∗
 
 Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
 4
-x now
-∑ t exp
-− λ S
-τ t
-u
-, t ∑ t exp
-− λ S
-τ t
-u ∗
 now
-∑ t
 t
-∑ t
+t
+t
 t
 where S
 τ t
 t
 denotes the cumulative trajectory cost along rollout τ t τ t
-
-Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-5
 . In standard Model Predictive Path Integral (MPPI) control [3, 4], rollouts must be integrated online from the
 exact current state x now x now
 at every control cycle. Even with GPU parallelization, integrating multi-step ODE trajectories in real time
 restricts rollout counts to M ∼
 –
 at sub-millisecond control frequencies. Conversely, pre-computing a massive library of N
-offline trajectories raises a coupling problem: querying by Euclidean state distance I x now − x
-, t I
-Ix now
-−x
-I
+offline trajectories raises a coupling problem: querying by Euclidean state distance
+x now
+x
+, t
+now
 ignores trajectory quality ∆ J t ∆J t
 , whereas scanning all N N entries to combine state proximity and cost advantage forfeits sub-millisecond
 latency. Contributions. Isometric Advantage Embedding (§3.1): We show that appending a single scalar
 coordinate
+
+Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
+5
 α
 ∆ J t
 c
@@ -113,20 +114,17 @@ t
 to pre-integrated state keys and querying with a zero-padded target
 x now ,
 now
-
-Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-6
 turns the joint state-locality + Boltzmann-advantage kernel into a pure Euclidean squared-distance query in R
 d
 R
 . Exact Sub-Millisecond BVH Pruning (§3.2): Coupling this embedding with XPv4's isometric Euclidean
 triangle bound ( UB ball,L2 UB ball,L2
-e −
+e
 e
 tail cutoff prunes 96.5%–99.35% of the 1,048,576 RK4 rollouts per cycle with zero approximation error
 beyond machine-precision tail truncation. Kilohertz CPU Validation & Dimensionality Analysis (§4–§5): We
 demonstrate closed-loop nonlinear pendulum stabilization at 333–6,186 Hz across 1M RK4 trajectories on an
-8-core CPU and delineate the state-dimensionality boundary ( d ≤
+8-core CPU and delineate the state-dimensionality boundary ( d
 –
 ) separating dense offline path-integral indexing from online local GPU MPPI.
 2. Background and Related Work
@@ -136,21 +134,19 @@ equation. Theodorou et al. [2] generalized this formulation to reinforcement lea
 al. [3, 4] developed GPU-accelerated Information-Theoretic MPC (MPPI) using importance-sampled online
 rollouts for agile ground and aerial robotics. Isometric Euclidean BVH Pruning: Our fast lookup layer builds
 on XPv4's isometric triangle bound UB ball,L2 UB ball,L2
-(γ = 1), which bounds − β
-I Q − K t I
-−
-β
-IQ−K t
-I
-directly over centroid-centered balls Ball
-µ
+(γ = 1), which bounds
 
 Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-7
-^
+6
+β
+Q
+K t
+β
+t
+directly over centroid-centered balls Ball
+µ
 B , R B
 Ball( µ
-^
 B
 ,R B
 in O
@@ -164,21 +160,22 @@ x I
 with running/terminal cost J
 x , u
 . Offline, we generate N
-short-horizon rollouts of H H RK4 steps indexed by t ∈
-, … , N −
+short-horizon rollouts of H H RK4 steps indexed by t
+,
+, N
 : each sample starts at
-x
-, t , u
 
 Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-8
+7
+x
+, t , u
 , t
 ,u
 and reaches x end , t x end,t
 with net cost-to-go advantage ∆ J t
 J
 x end , t
-− J
+J
 x
 , t
 control_cost
@@ -187,69 +184,70 @@ u
 ∆J t
 end,t
 )+control_cost(u
-. Let c ≥ − min
-t ∈
+. Let c
+min
+t
 , N
-
-Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-9
-∆ J t c≥−min
+∆ J t
 ∆J t
 be a constant offset ensuring ∆ J t
-c ≥
+c
+
+Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
+8
 ∆J t
 globally, and let α
 control the tradeoff between state proximity and cost reduction. We embed each rollout into R d
 R
-and form the runtime query from live sensor state x now ∈ R d x now
-∈R d
+and form the runtime query from live sensor state x now
+R d x now
+d
 as: K t
 x
 , t ,
 α
 ∆ J t
 c
-∈ R d
+R d
 , Q
 x now
 x now ,
-
-Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-10
-∈ R d
+R d
 K t
 ,
 t
 now
+
+Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
+9
 now
 Evaluating the exact γ
 Euclidean log-weight at inverse temperature β
 yields: s t
 x now
-− β
-I Q
+β
+Q
 x now
-− K t I
-− β
-I x now − x
-, t I
-− β α ∆ J t − β α c s t
-
-Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-11
+K t
+β
+x now
+x
+, t
+β α ∆ J t
+β α c s t
 now
 β
 now
 t
-I
 β
-Ix now
-−x
-I
-−βα∆J t
-−βαc
-Because the constant shift − β α c −βαc is shared identically by every rollout t t , it cancels out exactly after
-subtracting the global peak m best
+now
+
+Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
+10
+t
+Because the constant shift
+β α c
+is shared identically by every rollout t t , it cancels out exactly after subtracting the global peak m best
 max
 t s t
 x now
@@ -259,78 +257,70 @@ s t
 now
 inside the normalized Softmax expectation: u ∗
 x now
+t
+N
+exp
+s t
+x now
+m best
+u
+, t
+t
+N
+exp
+s t
+
+Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
+11
+x now
+m best
+t
+N
+exp
+β
+x now
+x
+, t
+β α ∆ J t
+u
+, t
+t
+N
+exp
+β
+x now
+x
+, t
+β α ∆ J t
+u ∗
+now
 
 Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
 12
-∑ t
-N −
-exp
-s t
+t
+now
+best
+t
+now
+best
+β
+now
+t
+β
+now
+t
+Thus, one single Euclidean Softmax query couples state-neighborhood weighting ( exp
+β
 x now
-− m best
-u
-, t ∑ t
-N −
-exp
-s t
-x now
-− m best
-∑ t
-N −
-exp
-− β
-I x now − x
-, t I
 
 Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
 13
-− β α ∆ J t
-u
-, t ∑ t
-N −
-exp
-− β
-I x now − x
-, t I
-− β α ∆ J t
-u ∗
-now
-∑
-t
-now
-best
-∑
-t
-
-Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-14
-now
-best
-∑
+x
+, t
 β
-Ix now
-−x
-I
-−βα∆J t
-∑
-β
-Ix now
-−x
-I
-−βα∆J t
-Thus, one single Euclidean Softmax query couples state-neighborhood weighting ( exp
-− β
-I x now − x
-, t I
-β
-Ix now
-
-Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-15
-−x
-I
+now
 ) with Boltzmann advantage selection ( exp
-− β α ∆ J t
+β α ∆ J t
 t
 ) without re-evaluating dynamics or separate filtering stages.
 3.2 Exact BVH Pruning via
@@ -342,27 +332,23 @@ rollouts each) and 65,536 Chunks (
 rollouts each) aligned with grid/KD cells in R d
 R
 , each block B B stores its quantized centroid µ
-^
 B µ
-^
 B
 and centered radius R B
 η max
-t ∈ B I K t − µ
-^
-B I
+t
+B
+K t
+µ
 
 Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-16
-R B
-t∈B
-IK t
-− µ
-^
+14
 B
-I
+R B
+t
+µ
+B
 η
-−
 ). At control step x now x now
 : Peak Bound ( m best m best
 ): Probing top-scoring pages establishes the maximum log-weight m best
@@ -376,45 +362,43 @@ now
 . Certified Pruning ( ∆ cut
 ∆ cut
 ): By the reverse triangle inequality, any block B B with d min
-
-Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-17
 Q , B
 max
-, I Q − µ
-^
-B I
-− R B
-d min
+,
+Q
 µ
-^
 B
-I
-−R B
-satisfies max
-t ∈ B s t ≤ − β
-d min
-Q , B
-max t∈B
-s t
-≤−
-β
-d min
-. Blocks below m best −
-m best
+R B
 
 Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-18
+15
+d min
+µ
+B
+B
+satisfies max
+t
+B s t
+β
+d min
+Q , B
+max
+s t
+β
+d min
+. Blocks below m best
+m best
 contribute
-e −
+e
 ≈
-×
-−
 per rollout and are skipped. Closed-Loop Accumulation: Surviving chunks compute u ∗
 x now
-∑ w t u
+w t u
 , t
-∑ w t
+w t
+
+Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
+16
 u ∗
 now
 t
@@ -425,14 +409,12 @@ in one OpenMP pass.
 All experiments were compiled with GCC 12.2.0 (-O3 -march=native -ffp-contract=off -fopenmp), verified
 memory-safe (-fsanitize=address,undefined, rc = 0), and executed on 8-core x86_64 AVX2 Linux nodes (2.0
 GiB RAM) over a damped nonlinear pendulum ( θ ¨
-− g L sin
-
-Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-19
-θ − ζ θ I
+g L sin
+θ
+ζ θ I
 u θ ¨
 L g
-sinθ−ζ θ I
+θ I
 , H
 RK4 steps per rollout, ∆ t
 s
@@ -441,6 +423,9 @@ RK4 Rollouts) Initial State
 θ
 , ω
 ,ω
+
+Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
+17
 Closed-Loop Final State Chunks Opened (O2_ch) Mean Step Latency Control Frequency Broad-Kernel
 Advantage-MPPI (+2.35 rad, -1.8 rad/s) 1.1599 rad (transient) 3.454% 2.999 ms (0.78 ms min) 333 Hz
 Sharp-Kernel ( β
@@ -449,19 +434,16 @@ Sharp-Kernel ( β
 6,186 Hz (Offline library build time for 1,048,576 RK4 rollouts + BVH bounds on 8 cores: 1,748.38 ms; †
 independently verified C/OpenMP 50-step closed-loop run on 8-core AVX2 hardware.) Notice the physical
 role of β β : higher inverse temperature β β concentrates both the spatial neighborhood and the advantage
-Boltzmann weight simultaneously, shrinking the m best −
+Boltzmann weight simultaneously, shrinking the m best
 m best
-
-Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-20
 active ball to 0.65%–3.16% of the 1M-trajectory library and pushing closed-loop control rates well past 1 kHz
 on CPU alone.
 5. Scope, Dimensionality Limits, and Future Work
-State-Dimensionality Envelope ( d ≤
+State-Dimensionality Envelope ( d
 –
 ): Because XENO-MPPI pre-computes rollouts offline, N
 trajectories densely cover state spaces of low-to-moderate dimension (e.g., inverted pendulums, cart-poles, 3D
-attitude inner loops, low-order plasma equilibrium control). In high-DOF systems ( d ≥
+attitude inner loops, low-order plasma equilibrium control). In high-DOF systems ( d
 –
 , such as full-body legged locomotion),
 offline samples cannot cover the state space densely ( N
@@ -471,6 +453,9 @@ spacing), so online local rollout sampling around x now x now
 architecture uses XENO-MPPI (< 0.6 ms) as a global warm-start policy that avoids local minima in
 non-convex swing-up tasks, paired with a lightweight local online MPPI pass for high-precision terminal
 tracking or high-DOF extensions.
+
+Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
+18
 6. Conclusion
 Isometric Advantage Embedding (
 α
@@ -479,9 +464,6 @@ c
 t
 paired with zero-padded runtime queries) unifies Euclidean state locality and HJB path-integral Boltzmann
 weighting into a single γ
-
-Kilohertz Closed-Loop Path-Integral Control over 1M Pre-Integrated Rollouts via Isometric Advantage Embedding
-21
 Softmax query over 1,048,576 pre-integrated RK4 rollouts. Using XPv4's UB ball,L2 UB ball,L2
 pruning, closed-loop nonlinear pendulum stabilization runs at 333–6,186 Hz on an 8-core CPU (0.65%–3.45%
 chunks opened, ASAN/UBSAN clean), providing an exact, training-free kilohertz controller for

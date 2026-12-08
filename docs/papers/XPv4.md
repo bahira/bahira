@@ -1,649 +1,446 @@
-# XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L2 Bounds, and Parametric Dinkelbach Lifting
+# Évaluation exacte de fonctions de partition sur des espaces d'états non matérialisables
 
-*Source: XPv4.pdf (8 pages)*
+*Source: XPv4.pdf (6 pages)*
 
-XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
+Évaluation exacte de fonctions de partition sur des espaces d'états non matérialisables
 1
-XPv4: Sub-Millisecond Exact 1M-Token Vector
-Retrieval via Quantized Dual AABB $\cap$ Ball Pruning,
-Isometric L2 Bounds, and Parametric Dinkelbach Lifting
-Romain Abdel-Aal · December 2026
-Author: Romain Abdel-Aal Date: December 2026
-Abstract
-Long-context autoregressive decoding is constrained by key-value (KV) cache memory bandwidth,
-motivating hierarchical latent pooling (e.g., Fujitsu PHOTON) and geometric range-search indexing.
-However, three foundational obstacles limit current designs: (i) unweighted coarse pooling dilutes
-isolated high-salience tokens ("needles") by the pooling factor and contaminates retrieved values; (ii)
-purely isotropic ball bounds suffer catastrophic collapse under batched multi-query execution when
-orthogonal needles expand bounding radii; and (iii) appending
- as an extra lifted coordinate
-for Euclidean or Gaussian kernels distorts bounding-ball radii
- when norms vary.
-We present XPv4, a training-free, exact-or-bounded vector retrieval engine scaling to
- vectors (
-) on x86_64 AVX2 silicon and Turing GPUs (__dp4a).
-XPv4 introduces four tightly coupled mechanisms:
-1. Outward-Rounded Quantized Dual Bounds (
-): Intersecting a directional signed-interval
-Hölder bound with a centroid-quantized Cauchy-Schwarz ball bound over int16_t queries ([-32767,
-32767] AVX2; [-16256, 16256] 15-bit __dp4a) and int8_t block envelopes guarded by
-(0 violations across 80,000 adversarial tests; int32_t-overflow-free up to
-).
-2. Isometric Euclidean Triangle Bound (
-,
-): By bounding
-directly in
- using an outward-rounded lower bound on
-, a single frozen index serves both
-inner-product (
-) and exact Euclidean/RBF (
-) queries with zero norm-coordinate distortion.
-3. L3-Resident Single-Barrier Architecture & KD-Quickselect: Partitioning data into 4,096 320 B
-Super-Pages (1.250 MiB at
-, wholly resident in 8 MiB L3 cache; 11.6 µs Phase-1 scan on 8 cores)
-within one OpenMP parallel region, with optional INT4 Tier-0 compression (82.25–82.75 MiB,
-6.19×–6.23× vs. 512 MiB FP32).
-4. Zero-Rebuild Algebraic Extensions: Supporting Dinkelbach parametric fractional retrieval (bilinear
-selectivity, continuous 3D Tanimoto
-ROCS, constrained Sharpe), dual absolute-value
-OMP,
-Veronese-Plücker 10D ray queries (0.0 algebraic error),
- Meet-in-the-Middle 32Q QUBO (4.295
-× 10^9 states),
--invariant
- circuit synthesis (1.78e-15 phase exactness), and cross-model
-query-side orthogonal adjoints (Adjoint Plato's Key).
-On clustered 1M-token benchmarks with planted needles, XPv4 achieves 25–35 µs (B=1, D=64,
-0.0015% chunks opened, ~750×–1,029× vs. 26.1 ms FP32 scan) and 0.507 ms (B=16, ~75×–80×
-over a fair register-reused batched AVX2+FMA FP32 baseline). We also report five controlled
-negative boundaries—multi-agent ball collapse, flat-attention degradation, loose-cluster lifted-norm
-degradation, D=128 SimHash+Gray sorting (2.47% radius reduction, 100% open), and D=128
-energy-subspace truncation (0 argmax agreement)—to establish the exact operational envelope of
-geometric pruning.
+Évaluation exacte de fonctions de partition sur des
+espaces d'états non matérialisables
+Abdel-Aal Romain · 7 décembre 2026
+Un cadre de branch-and-bound vérifié contre des oracles force brute
+Abstract (résumé)
+De nombreux objets combinatoires sont trop grands pour être énumérés (
+ états), mais admettent
+une description implicite comme produit ou somme structurée de petits facteurs. Nous décrivons XPv4,
+un cadre de branch-and-bound (BB) qui calcule le minimum, la fonction de partition, l'entropie et la
+dégénérescence effective d'un score sur un tel espace sans jamais le matérialiser. Le cadre est
+instancié sur quatre domaines algébriques : (i) la contraction d'un tenseur de transfert le long d'une
+chaîne modulaire 1D ; (ii) des modèles de spins sur graphe complet K3/K4 via un BVH multi-arbre ;
+(iii) les sommes de Minkowski de deux BVH pour le débruitage de Tweedie d'un modèle de diffusion
+compositionnel ; (iv) un meet-in-the-middle non commutatif pour la synthèse de circuits SU(4) à
+invariance de phase
+Z_4.
+Aux plus grandes tailles, l'espace virtuel atteint
+ états alors que la mémoire résidente
+de pointe reste sous 718 MiB sur un nœud de 2 GiB. La justesse de chaque moteur est contrôlée contre
+un oracle FP64 force brute à taille traitable ; nous séparons explicitement ce qui est vérifié par oracle,
+ce qui est exact conditionnellement à des bornes certifiées, et ce qui reste une limite documentée.
 
-XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
+Évaluation exacte de fonctions de partition sur des espaces d'états non matérialisables
 2
 Figure 1. Quantitative highlights extracted from the reported values (percentages and latencies).
-1. Introduction
-At sequence length
- and head dimension
-, exact autoregressive attention streams
- of FP32 KV state per head per decode step (1,024.0 MiB at
-). Hierarchical
-compression architectures such as Fujitsu PHOTON [1] reduce bandwidth via learned bottom-up/top-down
-latent pooling, while recent training-free geometric methods model sparse attention as Axis-Aligned Bounding
-Box (AABB) and Ball range searching over fixed-size token groups [2].
-Deploying exact geometric retrieval at 1M-token scale exposes five concrete failure modes that we diagnose
-and solve:
-1. Needle Dilution in Unweighted Pooling: Averaging 16 tokens into a coarse level
- attenuates isolated
-needle logits by
- (e.g., 14.7000 -> 1.0273) and contaminates retrieved values (cos_vs_GT =
-0.0262).
-2. Multi-Agent Orthogonal Collapse: When
- concurrent queries share an index, isotropic
-bounds alone collapse (327,683 chunks unpacked, 20.51 ms), because a needle aligned with query
-inflates page radius
- for orthogonal queries
+1. Cadre et conventions
+Soit  un ensemble fini, spécifié implicitement, et
+ un score réel (pour un Hamiltonien de spin,
+). Pour
+ on pose
+La convention de signe est fixée par ces identités :
+ est l'entropie de Gibbs, et non l'entropie
+thermodynamique d'une énergie. En notant
+ l'énergie, elle s'écrit
+, la forme physique
+usuelle ; c'est la même quantité, et les valeurs rapportées la vérifient (à
+ pour 320Q :
+,
+,
+). La notation mixant  et
+ dans le document source est une coquille ; le calcul,
+lui, est cohérent.
+Fenêtre thermique. Pour un paramètre de troncature  (
+ pour la sommation,
+ en pré-filtrage), on
+pose
+ et
+Toute contribution hors de
+ est pondérée par au plus
 .
-3. Quantization 1-ULP Underflow vs. Slack Blowup: Quantizing boxes to int8_t without outward
-IEEE-754 slack causes silent -127 clamp underflows and false pruning; conversely, naive double-127×
-slack forces 100% chunk unpacking.
-4. Lifted-Norm Distortion in Euclidean/RBF Queries: Appending
- as an extra coordinate inflates
- whenever norms vary across a page, collapsing pruning on loose clusters.
-5. High-Dimensional Curse at
-: Attempting to induce spatial locality on isotropic 128D keys via
-20-bit SimHash sorting or top-energy coordinate truncation fails analytically due to unconstrained
- tails.
+Bornes admissibles. Pour une région
+, une borne supérieure admissible est
+U(R) _x R s(x).
+Lemme (zéro faux négatif). Si
+ est admissible et si l'on élague  dès que
+, alors aucun
+ n'est élagué. Preuve. Si
+, alors
+, contradiction.
+Ce lemme garantit que la somme calculée est exacte sur la fenêtre
+. Il ne borne pas la masse hors fenêtre,
+majorée par
+ : cette borne n'est pas uniformément petite en
+. La troncature à
+ n'est donc
+précise que si le nombre d'états exclus reste très inférieur à
+ (à
+), ou si la queue décroît
+rapidement. À basse et moyenne température (
+ sur les instances ci-dessous) c'est le cas, et l'oracle
+à 80 qubits le confirme à
+ près. À haute température (
+, régime entropique sur
+ états), la fenêtre
+ne peut plus contenir la masse dominante de  : la valeur rapportée y est celle de
+, pas de  complet. C'est
+la principale réserve de justesse du travail.
+2. Bornes utilisées
+Chaque borne est admissible par construction, seule hypothèse du lemme.
+Boîte (box). Pour un plongement dans une boîte
+, le maximum d'une forme bilinéaire sur la boîte est
+majoré par arithmétique d'intervalles, ou par la borne duale exacte, sur chaque arête d'un graphe, avec
+centroïdes  et rayons  :
+Elle se re-dérive par Cauchy-Schwarz avec
+,
+.
+Boule L2 et somme de Minkowski. Pour
+ (somme de Minkowski) :
 
-XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
+Évaluation exacte de fonctions de partition sur des espaces d'états non matérialisables
 3
-Contributions.
-• We prove outward-rounded quantized dual bounds (
-) with int32_t safety up to
-and derive an isometric Euclidean triangle bound (
+intersectée avec la boîte de Minkowski
+. C'est l'inégalité triangulaire inverse ; elle étend les
+bornes boule/boîte à la somme de deux arbres.
+Norme d'opérateur unitaire. Pour des matrices unitaires
+, on a
+ et
+, d'où, avec
+ :
+borne de Frobenius admissible pour le rapprochement non commutatif
+, invariante sous le centre
+de phase
+ (le centre de SU(4)).
+3. Quatre instanciations
+Toutes partagent la même boucle : plonger, borner, élaguer selon le lemme, puis sommer exactement les états
+retenus. Elles diffèrent par l'algèbre de  et par l'oracle.
+3.1 Chaîne 1D et tenseur de transfert (UNIVERSE-320Q)
+ est une chaîne modulaire de
+ blocs de 20 qubits (
+ états par bloc), couplages frontière de
+rang
+. La procédure : (1) borne inférieure gloutonne valide
+ ; (2) slack inter-couches exact
+qui certifie qu'aucun état ne bat
+ ; (3) filtrage thermique zéro-faux-négatif à
+ ; (4) contraction de
+tenseur de transfert triée en FP64 avec coupure exacte (early-break) et propagation exacte de
+. Sorties
+simultanées :
 ,
-) requiring zero norm coordinates (§3).
-• We design a single-barrier L3-resident AVX2 (INT8/INT4) kernel (11.6 µs Phase-1 scan; 25–35 µs at
-1M tokens, B=1) with True-L0 argmax tracking and evaluate it fairly against both unbatched and
-register-reused batched AVX2+FMA FP32 baselines (§4, §6).
-• We unify zero-rebuild algebraic liftings over the same frozen BVH: Dinkelbach fractional retrieval, OMP,
-Veronese 10D ray queries, Meet-in-the-Middle 32Q QUBO,
--invariant
- synthesis, and query-side
-orthogonal adjoints (§5).
-• We extend the same frozen index with dimension-selective (Active-Mask) queries and an exact parametric
-read-out of
-, entropy, and tilted expected values on one traversal (§3.5, §4.2).
-• We document five reproducible negative boundaries delineating where exact geometric pruning degrades
-(§6.2).
-2. Related Work
-• Hierarchical & Geometric KV-Cache Retrieval: Fujitsu PHOTON (arXiv:2512.20687) [1] trains a
-hierarchical encoder-decoder to compress long sequences. Closer to our training-free setting, Dehghankar
-and Asudeh (NeurIPS 2026, arXiv:2605.06763) [2] formulate sparse attention as geometric range
-searching over token groups enclosed by Balls and AABBs. XPv4 complements [2] by providing (i)
-outward-rounded int16 × int8 quantized dual bounds with explicit IEEE-754 1-ULP guards, (ii) an
-isometric
- triangle bound preserving one index for inner-product and L2 kernels, (iii) an L3-resident
-320 B single-barrier SIMD implementation reaching 25–35 µs, and (iv) empirical characterization of
-multi-agent orthogonal collapse.
-• Fractional & Sparse Optimization: Dinkelbach's parametric method [3] solves fractional ratios via
-sequences of linear subproblems; Orthogonal Matching Pursuit (OMP) [4] greedily selects
-maximum-magnitude dictionary atoms.
-• Cross-Model Latent Alignment: Plato's Key (Hazy Research, Nov. 2026) [5] demonstrates that
-orthogonal Procrustes alignment plus one global scalar transfers factual lookups across frozen LLM
-hidden states (41% median single-hop transfer vs. 55% same-model control across 12 base models, noting
-multi-hop reasoning as future work). We combine its Procrustes operator with the adjoint identity on XPv4
-keys so only queries are rotated.
-3. Dual-Bound Algebra, Quantization Safety, and Isometric L2 Bounds
-Given
- keys
- partitioned into 4,096 Super-Pages (
- tokens each) and 65,536 Chunks (
-tokens each)—optionally constructed via parallel OpenMP KD-Quickselect (
- per tree level)—XPv4
-computes exact argmax
- and Gibbs partition sums
- (
-).
-3.1 Theorem 1 — Outward-Rounded Directional Box Bound ($\text{UB}_{\text{box}}$)
-For any block
- with IEEE-754 guard
- (the reference kernel's ETA = 1.00001)
-and the convention
- for an all-zero block:
-Because
- enforces
- strictly, clamping never clips any coordinate (
-). Quantizing query
- to int16_t on
- (
- on AVX2;
- for 15-bit
-split CUDA Turing
-__dp4a) with
- (or
- if
-),
-, and
-, selecting
- if
- else
- (_mm256_blendv_epi8) gives:
-
-XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
-4
-int32_t Safety:
-, equaling
- (
-) and
- (
-), strictly
-below
- (overflow-free up to
-).
-3.2 Theorem 2 — Centroid-Quantized Ball Bound ($\text{UB}_{\text{ball}}$)
-Let
- be the quantized int8_t centroid of block , and
- be the exact Euclidean
-radius centered on
- (absorbing centroid quantization error into
-). By Hölder's inequality and
-Cauchy-Schwarz:
-3.3 Theorem 3 — Dual Anti-Collapse Conjunction ($\text{UB}(B) =
-\min(\text{UB}_{\text{box}}(B), \text{UB}_{\text{ball}}(B))$)
-Under batched multi-query execution (
-),
- alone collapses (327,683 chunks unpacked, 20.51
-ms): any outlier needle inflates
- isotropically, admitting orthogonal queries. Conversely,
- rejects
-orthogonal needles coordinate-wise, while
- eliminates hypercube corner looseness on smooth blocks
-(cutting
-strength=6.0 unpacking from
-1,890 to
-670 chunks). Their intersection preserves
-1-chunk-per-query selectivity under batching.
-3.4 Theorem 4 — Isometric Euclidean Triangle Bound ($\text{UB}_{\text{ball,L2}}$, $\gamma =
-1$)
-To support exact Euclidean distance and Gaussian RBF kernels (
-) without storing
- as a
--th coordinate that distorts
-, observe that:
-By the reverse triangle inequality over
 ,
-. Using the
-outward-rounded quantized upper bound
- from Theorem 2 (with precomputed
-), we
-obtain a guaranteed lower bound on centroid distance:
-Thus, a single frozen D-dimensional index executes both inner-product (
-) and exact Euclidean/Gaussian (
-) queries with zero norm-coordinate inflation.
-In the reference kernel the
- branch additionally intersects
- with a separation bound: since
-
-with
-
-(precomputed
-per
-block
-as
-bmax),
-one
-has
-, and the returned bound is
-. Rounding guards of
- (inner
-product) and
- (L2) are added before the final outward scaling by
+,
 .
-3.5 Dimension-Selective Queries (Active-Mask)
-When some sensors or embedding coordinates are missing at query time, the kernel accepts a boolean
-active_mask of length
- (consolidating the Active-Mask extension). Inactive coordinates are zeroed before
-quantization, so they contribute nothing to
-, and the box bound reduces to the active coordinates only.
-For
- the kernel bypasses quantization and computes the exact squared distance to the block's quantized
-box over the active set
-:
-
-XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
-5
-so pruning remains exact under masking instead of inflating radii with zero-padded coordinates. The per-token
-score uses the same masked squared distance, keeping bound and evaluation consistent.
-4. L3-Resident Architecture & Single-Barrier Protocol
-4.1 Cache-Aligned 3-Tier Memory Hierarchy ($T = 1\,048\,576$)
-Configuration
-Tier 2 (4,096
-Super-Pages)
-Tier 1 (65,536
-Chunks)
-Tier 0 (1,048,576
-Tokens)
-Total Footprint (vs.
-FP32)
-XPv4-D64-i8
-320 B/page = 1.250
-MiB (L3-resident)
-272 B/chunk =
-17.000 MiB
-128.50 MiB (INT8)
-146.75 MiB
-(3.49× vs. 512 MiB)
-XPv4-D64-i4
-320 B/page = 1.250
-MiB (L3-resident)
-272 B/chunk =
-17.000 MiB
-64.50 MiB (INT4
-nibbles)
-82.75 MiB (6.19×;
-82.25 MiB shared
-scales)
-XPv4-D128-i8
-576 B/page = 2.250
-MiB (L3-resident)
-528 B/chunk =
-33.000 MiB
-264.00 MiB (INT8
-+ scales)
-299.25 MiB
-(3.42× vs. 1,024
-MiB)
-Parallel index construction on 8 cores takes 732.4 ms (INT8), 668.1 ms (INT4), and 743.7 ms with
-KD-Quickselect partitioning.
-4.2 Single-Barrier 4-Path Decoding & True-L0 Argmax
-Executing Phases 1–3 inside a single #pragma omp parallel block eliminates ~30–40 µs of redundant
-OpenMP fork/join overhead:
-1. Phase 1 (Parallel L3 Scan): Threads stream contiguous 320 B Super-Pages through L3 cache, evaluate
- via _mm256_cvtepi8_epi16 + _mm256_blendv_epi8 + _mm256_madd_epi16, and maintain
-thread-local Top-8 heaps.
-2. Phase 2 (#pragma omp single Probe): Merges Top-8 pages, probes active chunks to establish global
-peak lower bound
-, and sets
+Pourquoi cela reste non trivial malgré
+ : même si l'interaction est de rang 4, le facteur de Boltzmann
+ est non linéaire, donc de rang plein (
+) ; une matrice de transfert naïve coûterait
+opérations, réduites à
+–
+ par le tri et l'early-break en régime froid.
+Oracle (16 × 5Q = 80 qubits,
+ états, DP non élaguée) : à
+, écart sur
+ de
+, sur
+ de
+ ; à
+, écart sur
+ de
+. La chaîne 160Q reproduit un écart nul à
 .
-3. Phase 3 (4-Path Decode):
-• Zero-Skip (
-): tail contribution
-, skipped with zero
-DRAM reads.
-• L3 / L2 Fallbacks: Jensen mean approximations (
- for
-;
- for
-).
-• Exact L0 Vectorized Core: 4-token AVX2 dot products with degree-6 SIMD fast_exp256_ps
-(max_rel_err = 3.38e-8) and True-L0 Global Argmax Tracking (resolving XPv2's diffuse-signal
-desync where Phase 2 missed global peak #77470).
-Parametric read-out. For
- the same barrier accumulates the Gibbs weights over surviving chunks
-(threshold
- with
-), yielding
- with
-, the tilted
-entropy
-, and the tilted expectation of the value vectors,
- (EV_out) — i.e. the
-exact attention output over the same traversal, with no second pass. When
- the value buffer aliases the
-key buffer (v_alias_k), so the read-out costs no extra memory.
-5. Zero-Rebuild Algebraic Extensions
-An immutable XPv4 BVH natively supports five broader mathematical operators without rebuilding the
-1M-vector index:
-1. Dinkelbach Parametric Fractional Retrieval: To maximize
- with
-,
-Dinkelbach's algorithm [3] iterates linear queries
- until arg stabilizes (1–3
-iterations):
-• *Bilinear
-Selectivity
-(On/Off-Target):*
-
-against
-untouched
-
-(requiring
-).
-
-XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
-6
-• *Continuous 3D Tanimoto (XENO-ROCS):* Lifting
- and
-gives
-,
-with
-unconditionally
-positive
-denominator
-.
-• Constrained Sharpe Ratio:
-,
- (
-).
-2. Dual
-Absolute-Value
-Sparse
-Pursuit
-(XENO-OMP):
-Evaluates
-
-via
-
-with
-Gram-Schmidt
-orthogonalization [4].
-3. Veronese-Plücker 10D Ray Queries & Meet-in-the-Middle 32Q QUBO:
-• Lifting
-3D
-points
-
-to
-
-and
-rays
-
-to
-
-satisfies
-identically.
-• Splitting
- Ising spins (
-; up to
-,
- states) indexes
- internal
-configurations once (
-) and prunes external batches o via UB(o, p) <= E_out[o] - E_best (
- memory).
-4.
--Invariant
- Quantum Circuit Synthesis: Representing normalized 2-qubit operators
- (
-) in
- (
-) makes Hilbert-Schmidt overlap
- exact.
-Because
-, global phase equivalence over
- reduces exactly to four probes over the
-discrete center
-, while appending T-gate count on coordinate 32 enables zero-rebuild
-Dinkelbach T-count Pareto optimization and Meet-in-the-Middle depth doubling (
-).
-5. Cross-Model Query Adjoints (Adjoint Plato's Key): Given an orthogonal Procrustes map
- fitted via Jacobi SVD on
- anchor states between frozen models  and  [5],
-the adjoint identity
- transforms only query
- (
- FLOPs) while
-leaving
-'s 1M-entry index untouched (0 rebuild). This targets Procrustes-aligned semantic hidden-state
-banks, not mismatched post-RoPE attention keys.
-6. Empirical Evaluation & Controlled Negative Boundaries
-Experiments ran on x86_64 8-core Intel Haswell (AVX2/BMI2/FMA, 8 MiB L3, GCC 12.2.0 -O3
--march=native
--ffp-contract=off
--fopenmp,
-2.0
-GiB
-RAM,
-audited
--fsanitize=address,undefined clean), complemented by independent 8-core AVX2 C verification suites
-(†) and sm_75 Tesla T4 (CUDA 13.0) runs.
-6.1 Core Retrieval & Algebraic Benchmarks ($N = 1\,048\,576$)
-Benchmark / Regime
-Reference Baseline
-XPv4 Measured
-Speedup / Pruning
-Exactness / Fidelity
-Theorems 1–3 Safety
-(80K tests,
-)†
-Unprotected int8
-viol_box=0,
-viol_ball=0
-0 false negatives
-Exact up to
- I
-LLM D=64, B=1
-(Needle #742193,
-14.70)
-FP32 26.135 ms /
-XPv2 0.316 ms
-0.025–0.035 ms
-(11.6 µs Ph.1†)
-747×–1,029×
-(12.4× vs v2)
-#742193,
-cos=0.99999, 1 ck
-(0.0015%) I
-LLM D=64, B=16
-(INT8)
-Unbatched 1,506 ms /
-Batched AVX2 ~40
-ms†
-0.507 ms (31,530
-q/s)
-~75×–80× vs batched
-AVX2
-16/16 hits,
-cos=0.99998, 16 ck
-I
-LLM D=64, B=16
-(INT4)
-512.0 MiB FP32
-0.693 ms (82.25
-MiB)
-6.23× mem reduction
-16/16 hits,
-cos=0.99460 I
-LLM GQA D=128,
-B=8
-Unbatched 1,722 ms /
-Batched 654.6 ms†
-5.203 ms (0.916
-ms argmax†)
-126×–714×
-8/8 hits,
-cos=0.99998,
-∆lnZ=0.0059 I
-Tesla T4 (D=64, B=1)
-(__dp4a 15-bit)
-cuBLAS FP16 (~4.0
-ms)
-0.908 ms
-4.4× vs cuBLAS FP16
-1–43 chunks opened I
- (
-, 1M ×
-64D torus)†
-FP64 brute-force
-743.7 ms build;
-8.51–19.6 ms
-6.5%–8.2% ck
-(0.061% tight)
-logZ_err <=
-4.9e-6, D*_err
-<= 1.0e-8 I
-
-XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
-7
-Benchmark / Regime
-Reference Baseline
-XPv4 Measured
-Speedup / Pruning
-Exactness / Fidelity
-Dinkelbach ROCS (1M,
-tight
-)
-Brute-force (8.63 ms†
-/ 485 ms B=8)
-1.010 ms† (2.367
-ms B=8)
-8.5×†–205.0× (1–2
-iters)
-Exact (#5000,
-rocs=0.99846) I
-Dinkelbach Twin-Sel
-ectivity / Sharpe
-Brute-force 492.6 ms
-(B=8)
-3.05 ms (B=1†) /
-6.30 ms (B=8)
-78.2× (B=8)
-Exact (100% argmax
-match) I
-OMP (64×1M, 8-sparse)
-Brute-force 249.89
-ms
-22.105 ms
-(37.33% ck)
-11.3×
-8/8 identical atoms I
-Veronese 10D Ray
-Identity (10K rays)†
-Direct 3D line-point
-dist^2
-0.0 algebraic error†
-66.6× (1M splats,
-9.55% ck)
-PSNR = 45.19 dB
-I
-QUBO 32Q (4.295 ×
-10^9 states)
-Exhaustive
-10.99 ms (AVX2) /
-41.8–112.8 ms†
-0.0017%–0.091%
-states eval
-Exact
- (biased & SK
-glass) I
-
--Synth &
-Dinkelbach-T
-Unsorted Clifford+T (1M
-× 32D)
-1.97 ms (
-), 7.22
-ms (T-Opt)
-1.442% ck (
-
-)
-1.78e-15
-†; 4->1
-T-gate; 1.000 MITM
-I
-*(† Independently verified in our 8-core C/AVX2 test suite; batched B=16 FP32 dot scan measured here is
-18.54 ms, i.e., ~35–45 ms with full softmax.)*
-6.2 Controlled Negative Results & Operational Envelope
-1. Flat-Attention / No-Needle Collapse: Verified here at N=256K, D=64: without a salient logit peak,
-clustered NO needle (
-) opens 95.66% of chunks (1.00×, zero speedup) and i.i.d. flat opens
-100.00%. Exact pruning requires peak-to-background separation exceeding
-.
-2. Loose-Cluster Lifted-Norm Sensitivity: Using the
- lifted-norm coordinate
- on loose clusters
-(
-) stretches
-, degrading XENO-ROCS pruning from 0.0488% to 99.34% (0.8× vs.
-brute-force)—directly motivating Theorem 4's isometric
- formulation.
-3. D=128 SimHash+Gray Reordering (XENO-SORT-D128): On 1M i.i.d. Gaussian keys in
-, 20-bit
-Rademacher SimHash + Gray-code sorting reduces average page radius by only 2.47% (13.31 ->
-12.98), leaving 100% of chunks open due to the
- Euclidean tail of unconstrained dimensions.
-4. D=128 Energy-Weighted Subspace Pruning (TriStream-D128): Selecting the top T0 = 32 dimensions
-by energy
- captures 67.61% of energy on dense Gaussian keys (
-), yet produces 0 argmax
-agreement with the full 128D exact scan (
-, cos_softmax_weights = 0.0031).
-5. Low-Dimensional Singular
- Potentials: On 3D Coulomb
- (1M particles, 14-Gaussian expansion),
-98.28% of chunks open (5.96–9.17 ms), losing to direct vectorized 1/sqrt(r^2 + eps^2) (1.75–1.96
-ms, 0.2×–0.3×).
-7. Threats to Validity and Future Work
-• Real-World LLM KV Caches: Production deployment requires evaluating XPv4-D128 on extracted pre-
-and post-RoPE
- tensors from real Qwen2.5 / Llama-3 GQA checkpoints across RULER and
-LongBench workloads (where attention sinks and temporal locality differ from synthetic Gaussians).
-• Cross-Family End-to-End Evaluation: Consistent with Plato's Key (41% median 1-hop swap accuracy
-on base models) [5], cross-family adjoint retrieval should be benchmarked on downstream QA/reasoning
-tasks using aligned hidden-state memory banks.
-8. Conclusion
-XPv4 demonstrates that outward-rounded quantized dual bounds (
-) paired with an isometric
-Euclidean triangle bound (
-) eliminate hierarchical needle dilution, multi-agent orthogonal ball
-collapse, and lifted-norm radius distortion. On 1M-vector workloads, the L3-resident single-barrier AVX2
-kernel reaches 25–35 µs (B=1) and 0.507 ms (B=16) while supporting zero-rebuild Dinkelbach fractional
-optimization, OMP, 10D ray queries, 32Q Meet-in-the-Middle QUBO,
--invariant
- synthesis, and
-query-side orthogonal adjoints—alongside five controlled negative experiments that sharply define its
-geometric boundaries.
-
-XPv4: Sub-Millisecond Exact 1M-Token Vector Retrieval via Quantized Dual AABB $\cap$ Ball Pruning, Isometric L
+Réel (
+, génération 3211.7 ms, ~604 MiB) :
+contraction
+12
+3909.486043
+7.9021
+2 703.07
+0.8 ms (25 760 ops)
 8
-References
-[1] Y. Ichikawa et al., "PHOTON: Hierarchical Autoregressive Modeling for Lightspeed and Memory-Efficient Language
-Generation," arXiv:2512.20687, 2025 (ACL 2026). [2] M. Dehghankar and A. Asudeh, "Sparse Attention as a Range
-Searching Problem: Towards an Inference-Efficient Index for KV Cache," Advances in Neural Information Processing
-Systems (NeurIPS), arXiv:2605.06763, 2026. [3] W. Dinkelbach, "On Nonlinear Fractional Programming," Management
-Science, vol. 13, no. 7, pp. 492–498, 1967. [4] Y. C. Pati, R. Rezaiifar, and P. S. Krishnaprasad, "Orthogonal Matching
-Pursuit: Recursive Function Approximation with Applications to Wavelet Decomposition," Asilomar Conference on
-Signals, Systems and Computers, 1993. [5] V. Cheng, J. Liu, M. Yau, and C. Ré (Hazy Research), "Plato's Key:
-Transferring Factual Knowledge Across Frozen LLMs via Orthogonal Procrustes Alignment," Nov. 2026.
+2609.589363
+11.7721
+129 590.32
+3.6 ms (202 038 ops)
+5
+1636.849952
+19.5961
+323 938 377.32
+232.7 ms (4 247 452 ops)
+Le nombre d'opérations de contraction (
+–
+) est minuscule devant
+ : c'est la mesure directe de
+l'élagage. La justesse repose sur l'exactitude de la représentation de rang
+ ; l'oracle à 80 qubits valide le
+pipeline de bout en bout, mais pas
+ sur toute la longueur
+ (il porte sur une chaîne plus courte).
+Voir section 7.
+3.2 Graphe complet K4 / K3 (YOTTABYTE-80Q-K4)
+ = 4 blocs de 20 qubits tous-avec-tous (K4, 6 interfaces de rang 6, treewidth 3). Une matrice de transfert
+naïve exigerait des tables de taille
+ : éliminer un sommet de domaine
+ crée une clique
+ de volume
+. Quatre arbres KD-BVH simultanés appliquent la borne bilinéaire duale sur les 6 arêtes. Passe 1 :
+plongée centroïde et DFS parallèle OpenMP certifiant l'état fondamental exact. Passe 2 : sommation exacte de
+type #P dans
+.
+Oracle (20Q K4,
+ états contre force brute) : à
+, écart sur
+ de
+, sur
+ de
+ ; à
+, écart sur
+ de
+.
+Réel (
+, génération 1311.4 ms, 4 × BVH 3280.4 ms, ~463 MiB) :
+
+Évaluation exacte de fonctions de partition sur des espaces d'états non matérialisables
+4
+Passe 1
+Passe 2
+états évalués
+fraction
+12
+776.626849
+15.45
+1.57 ms (2 329
+nœuds)
+46.42 ms
+1 234 592
+8
+518.821104
+41.48
+1.52 ms
+402.6 ms
+—
+5
+326.095693
+493.89
+1.48 ms
+14.99 s
+—
+L'élagage laisse passer
+ de l'espace à
+. La fraction évaluée croît (×12.6 puis ×43.6) en même
+temps que le temps de Passe 2 (×8.7 puis ×37.1) quand  décroît : comportement attendu d'un BB dont le coût
+suit le nombre d'états actifs. La variante K3 (60Q,
+ états, ~280 MiB) donne Passe 1 = 0.17–0.30 ms (143
+nœuds) et Passe 2 = 5.79 ms à
+.
+3.3 Somme de Minkowski et débruitage de Tweedie (TRILLION-TWEEDIE-40)
+ en dimension 64, soit
+ modes virtuels (
+). Le
+score est la log-vraisemblance du débruitage de Tweedie
+, dont la forme exacte exige
+ et
+. La recherche gloutonne séquentielle échoue à cause des termes croisés
+ (recouvrement non
+orthogonal de 45 %) ; le BVH de Minkowski élague exactement.
+Oracle (512 × 512 = 262 144 paires contre FP64) : à
+, écarts de
+ (moyenne),
+ (
+),
+ (
+) ; à
+,
+,
+,
+.
+Réel (
+ vecteurs, 281.5 TB FP32 naïfs, ~718 MiB) : glouton, erreur L2 de
+ ; BVH Minkowski
+exact, erreur L2 nulle en 6.76 ms (P1 = 1.99, P2 = 4.77),
+, 6 416 évaluations sur
+(fraction
+). Trajectoire ODE EDM-Heun (8 pas,
+) : distance à la cible décroissant
+monotonement de 1.1412 (
+) à 0.1958 (
+) ; le pas final évalue 256 paires en 3.08 ms.
+3.4 Meet-in-the-middle SU(4) (SU4-MITM-40)
+ sur
+ circuits SU(4) (matrices
+ complexes, 128 octets), à invariance de phase globale
+. La
+borne de norme d'opérateur (section 2) rend l'élagage admissible malgré la non-commutativité. La variété
+SU(4) est de dimension réelle 15, ce qui explique la décroissance lente des rayons d'enveloppe en haut du
+BVH (voir section 6).
+Oracle (512 × 512 = 262 144 circuits contre FP64) : à
+, écart de score
+, fidélité 0.999935,
+certification obtenue ; à
+,
+, fidélité 0.999586, certification obtenue.
+Réel (
+ circuits, ~400 MiB) : la synthèse exacte porte la fidélité de 0.999587 (glouton) à 0.999718 (fraction
+évaluée
+). La compression de portes T par Dinkelbach (sans reconstruction d'index) réduit le coût
+de 13 à 6 portes (fidélité 0.900352, ratio 0.112544) à ~900 ms/itération ; le rapport fidélité/ratio vaut
+exactement 8, cohérent avec un dénominateur de coût
+ à
+.
+4. Protocole de vérification
+Trois niveaux indépendants, chacun pouvant échouer :
+1. Oracle force brute [O] : le même moteur tourne sur une instance réduite où l'énumération FP64 est
+possible ; on compare
+,
+,
+ et les sorties propres au domaine. Les erreurs rapportées sont des
+écarts absolus maximaux.
+2. Exactitude sous fenêtre certifiée [X] : aux grandes tailles, les bornes étant admissibles (section 2), la
+valeur est exacte sur
+ ; elle hérite de la justesse de l'oracle pour la même chaîne de code.
+3. Audit mémoire : -fsanitize=address,undefined, code de retour nul sur chaque moteur.
+4. Identités arithmétiques [A] : dénombrements d'états et d'octets re-dérivés analytiquement (annexe A),
+indépendamment des exécutions.
+5. Latences [N] : mesurées sur la machine de référence (Linux 4.19-gvisor, 8 cœurs Haswell,
+AVX2/FMA/F16C, 2 GiB), non reproductibles ailleurs en valeur absolue.
+5. Récapitulatif
+
+Évaluation exacte de fonctions de partition sur des espaces d'états non matérialisables
+5
+RAM de référence : 2 GiB. « Facteur virtuel » = espace d'états naïf stocké en identifiants divisé par la RAM de
+la machine. Ce n'est pas un taux de compression de données, ni la preuve d'une simulation universelle :
+UNIVERSE-320Q est une chaîne 1D de 16 blocs à couplages de rang 4, en régime basse/moyenne
+température (
+) ; Tweedie et SU(4) exploitent une structure
+ ou
+ de taille
+.
+L'apport est que, même en exploitant cette structure, le brute-force sur les interfaces coûterait
+ à
+opérations.
+Moteur
+Espace virtuel
+RAM naïve
+RAM réelle
+Facteur
+Erreur oracle
+UNIVERSE-320Q
+ B
+604 MiB
+0 (E) /
+ (
+)
+160Q-OMEGA
+ B
+302 MiB
+0 (E,
+ à
+)
+YOTTABYTE-80Q-
+K4
+12.1 YB
+463 MiB
+0 (E) /
+ (
+)
+EXABYTE-60Q-K3
+9.2 EB
+280 MiB
+0 (E) /
+ (
+)
+TRILLION-TWEED
+IE-40
+281.5 TB
+718 MiB
+ (m) /
+ (
+)
+SU4-MITM-40
+140.7 TB
+400 MiB
+ (score)
+6. Un résultat négatif : le bruit détruit l'élagage de Minkowski
+En étendant la somme de Minkowski à trois voies (
+) sur des variétés continues (tore 2D/4D plongé en 64D)
+dans une ODE de diffusion, l'élagage exact fonctionne sur la cible exacte (
+,
+ : erreur L2 de
+0.0755 à 0.000000,
+, fraction
+), mais casse dès qu'un bruit gaussien isotrope
+ est ajouté. La distance hors-variété croît en
+, ce qui élargit le rayon de coupure
+ à
+Si la variété est plus dense que
+, ou si
+, des milliards d'états deviennent simultanément
+actifs dans la boule
+, et le budget de Passe 2 devient intraitable. C'est une limite structurelle du pruning par
+borne sur données bruitées. Le même effet apparaît en section 3.4 : quand le rayon racine du second étage
+atteint 0.450, la certification exacte sur
+ sature le plafond de 1 000 000 nœuds (certification nulle), alors
+qu'elle certifie 100 % à
+ en 38 938 ouvertures.
+7. Ce qui n'est pas établi
+Cette section est aussi importante que les résultats.
+• Le  complet aux tailles astronomiques n'est pas force-bruté (impossible). Est établie l'exactitude sur la
+fenêtre
+ (section 1), héritée de l'oracle à taille traitable. L'égalité
+ repose sur la décroissance
+rapide des poids, observée, non prouvée.
+• 320Q : l'exactitude de la représentation de rang
+ n'est pas stress-testée à
+ ; l'oracle porte sur
+une chaîne plus courte.
+• Latences : propres au nœud Haswell/2 GiB ; elles ne se transportent pas.
+• Facteurs virtuels : ratios de matérialisation, non taux de compression sur données réelles.
+• SU(4) : la certification n'est pas garantie pour tout rayon racine (section 6).
+8. Conclusion
+Un même principe suffit aux quatre moteurs : représenter un espace immense par un produit ou une somme
+structurée, le borner par région avec des bornes admissibles (boîte, boule, Minkowski, norme d'opérateur),
+n'élaguer que sous le seuil de la fenêtre thermique, puis sommer exactement les états retenus. Le lemme de
+zéro faux négatif rend le pruning exact-sur-fenêtre ; les oracles force brute rendent cette exactitude mesurable ;
+l'audit ASAN rend l'implémentation crédible. Les limites (masse hors fenêtre non bornée uniformément,
+exactitude conditionnelle de
+, échec sous bruit dense) sont explicites et délimitent la portée des chiffres
+
+Évaluation exacte de fonctions de partition sur des espaces d'états non matérialisables
+6
+rapportés.
+Annexe A : identités arithmétiques re-dérivées
+Toutes vérifiées indépendamment des exécutions [A].
+États :
+,
+,
+,
+,
+ (via
+).
+Stockage naïf en identifiants :
+• 320Q, ID 40 B :
+ B ;
+• 80Q, ID 10 B :
+ B
+ YB ;
+• 60Q, ID 8 B :
+ B
+ EB ;
+• Tweedie, 64D FP32 :
+ B = 281.5 TB ;
+• SU(4), matrice
+ complexe :
+ B = 140.7 TB.
+Ratios à 2 GiB
+ B :
+ ;
+;
+.
+Cohérence
+entropique
+:
+à
+
+(320Q),
+,
+, et
+. À
+,
+, plus bas comme attendu pour une
+distribution plus étalée.

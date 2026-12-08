@@ -70,7 +70,7 @@ e
 per chain. Sorting surviving prefix log-weights in double precision (ValId precision fix avoiding
 float-tie misordering) enables exact early-break contraction whenever dp_s[i] + beta * C_max &lt; mx -
 32.0. Verified to 1.02e-07 exact logZ agreement against brute force (1,679,616 states, 0.13 ms at -O3),
-the full 2^{128}-state contraction at β
+the full 2128-state contraction at β
 retains 3,029–12,327 active states per layer and finishes in 1,110.79 ms (ln Z = 518.912144,
 -fsanitize=address,undefined clean). Scope is explicitly restricted to weakly-coupled 1D modular spin
 chains at moderate-to-high β β (low temperature), rather than arbitrary high-treewidth or

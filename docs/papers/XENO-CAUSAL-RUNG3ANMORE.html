@@ -7,7 +7,7 @@
 </head>
 <body>
 <h1>Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual Inference</h1>
-<p><em>Source: XENO-CAUSAL-RUNG3ANMORE.pdf (11 pages)</em></p>
+<p><em>Source: XENO-CAUSAL-RUNG3ANMORE.pdf (10 pages)</em></p>
 <pre>Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual
 1
 Exact 1M-Entry Non-Parametric Kernel Memory,
@@ -29,12 +29,12 @@ and isometric UB ball,L2 UB ball,L2
 1M-Prototype Kernel Memory (XENO-MOE): Unlike parametric Mixtral/DeepSeek MLP experts, we
 evaluate exact Nadaraya-Watson kernel regression over
 static
-K t ∈ R
-, V t ∈ R
+K t
+R
+, V t
+R
 t
-∈R
 ,V t
-∈R
 prototypes (3.636% chunks opened, 7.98 ms/token), cutting test MSE by 14.75× (0.08966 -&gt; 0.00608)
 relative to 256 prototypes, while isolating target skills against interference via zero-gradient
 Dinkelbach selectivity. 1M-Atom S O
@@ -72,10 +72,10 @@ Large-Scale Kernel Memory: Scaling Nadaraya-Watson prototype regression [1] from
 entries to
 prototypes sharply reduces approximation bias on complex manifolds, provided O
 O
+evaluates the dense kernel in milliseconds rather than scanning all
 
 Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual
 4
-evaluates the dense kernel in milliseconds rather than scanning all
 entries. Symbolic Cleanup Memory in VSAs: In Plate&#x27;s Holographic Reduced Representations (HRR / FHRR)
 [2], bundling too many bound pairs into one fixed-width vector destroys retrieval via O
 K
@@ -95,61 +95,59 @@ x ∗
 obs
 ∗
 ), Action ( do
-
-Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual
-5
 D
 d
 ), and Prediction. For a known SCM, pre-simulating
 latent worlds turns Abduction-Action-Prediction into one exact likelihood-weighted O
 O
 lookup.
+
+Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual
+5
 2. Formulations
 2.1 Non-Parametric 1M-Prototype Kernel Memory (XENO-MOE)
-We emphasize explicitly that each entry t ∈
+We emphasize explicitly that each entry t
 ,
 is a static prototype pair
-K t ∈ R
-, V t ∈ R
+K t
+R
+, V t
+R
 t
-∈R
 ,V t
-∈R
 —not a stateful parametric MLP expert. Under XPv4&#x27;s isometric kernel ( γ
 , UB ball,L2 UB ball,L2
 ), token output y
 Q
 E β
-
-Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual
-6
 V t
 β
 t
 implements exact Gaussian kernel regression [1]. To prevent interference between an anchor task ( Q anchor
 Q anchor
 ) and a target task ( Q target Q target
-) without gradient updates, Dinkelbach selectivity maximizes I Q target , K t I I Q anchor , K t I
+) without gradient updates, Dinkelbach selectivity maximizes
+Q target , K t
+Q anchor , K t
 c
-IQ anchor
+
+Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual
+6
+anchor
 ,K t
-IQ target
+target
 ,K t
-I
 in 1–3 linear queries.
 2.2 Exact
 S O
-FHRR Cleanup Memory (XENO-VSA) Each symbolic atom a t ∈ R
+FHRR Cleanup Memory (XENO-VSA) Each symbolic atom a t
+R
 a t
-∈R
 consists of 31 unit-modulus complex phasors ( e i θ t , k e iθ t,k
 ) plus 2 padding dimensions (Fourier HRR [2]). Binding (z = a b) and exact unitary unbinding (a = z conj(b))
 operate element-wise in O
 D
 without information loss. Storing
-
-Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual
-7
 atomic symbols inside XPv4 instead of superposing them into a single vector prevents crosstalk: Exact
 Multi-Hop Deduction ( O
 O
@@ -161,6 +159,9 @@ lets Dinkelbach select minimal-depth proofs (depth 9 -&gt; 1) with zero index re
 2.3 Amortized SCM Counterfactuals (XENO-CAUSAL-RUNG3)
 Given a Structural Causal Model X obs
 f X
+
+Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual
+7
 U , I X
 X obs
 X
@@ -171,9 +172,6 @@ f Y
 U , d
 Y
 Y
-
-Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual
-8
 over hidden confounders U U , we draw N
 Monte Carlo worlds offline, indexing K t
 X obs , t K t
@@ -185,17 +183,17 @@ d
 d
 , t
 d
-D trt −
+D trt
 V t
 ,Tox
+
+Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual
+8
 D trt
 . Given a patient observation x ∗ x ∗
 with Gaussian likelihood ( γ
 , β
 σ obs
-
-Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual
-9
 obs
 O
 O
@@ -204,28 +202,31 @@ Y do
 d
 I X obs
 x ∗
-∑ t exp
-− β
-I x ∗ − X obs , t I
+t exp
+β
+x ∗
+X obs , t
 Y do
 d
-, t ∑ t exp
-− β
-I x ∗ − X obs , t I
+, t
+t exp
+β
+x ∗
+X obs , t
 E
-IX obs
 
 Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual
-10
+9
+IX obs
 ∗
-∑ t
+t
 β
-Ix ∗ −X obs,t
-I
-∑ t
+∗
+obs,t
+t
 β
-Ix ∗ −X obs,t
-I
+∗
+obs,t
 jointly executing Abduction, Action, and Prediction across all interventions simultaneously.
 3. Empirical Results (
 N
@@ -238,13 +239,13 @@ O
 XENO-CAUSAL-RUNG3 (3 Confounders) Original 1M SCM benchmark err = 3.55e-08 (Neff = 39.0);
 selects do(Drug 2) (B/R = 7.38) over toxic Drug 1 (0.97) 2.658% 57.55 ms XENO-CAUSAL-RUNG3
 (Verification)† 4D obs, 3 confounders, beta=120 err = 1.30e-14 (Neff = 1287.7); do(Drug 2): Cure 0.945, Tox
+
+Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual
+10
 0.032 vs Drug 1: Tox 0.952 14.532% 1.14 ms († Independently verified in C/OpenMP on an 8-core AVX2
 node.)
 4. Scope and Physical Boundaries
 Isotropic Opening in XENO-VSA: Because random unit-modulus vectors in S O
-
-Exact 1M-Entry Non-Parametric Kernel Memory, Symbolic FHRR Cleanup, and Amortized Pearl Rung-3 Counterfactual
-11
 are nearly orthogonal in 64D, 33.74% of chunks remain open during O
 O
 cleanup—still ~3× faster than brute force, though far denser than clustered manifolds (&lt; 4%). Additionally, O

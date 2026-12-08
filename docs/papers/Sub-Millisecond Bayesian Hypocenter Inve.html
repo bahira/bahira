@@ -25,19 +25,21 @@ Crucially, we show that simply zeroing out missing stations ( Q offline
 Q offline
 ) in a standard Euclidean L2 index injects an unphysical penalty K t , offline
 K t,offline
-from offline sensors; instead, computing the Active-Mask AABB Distance ∑ s ∈ A max
+from offline sensors; instead, computing the Active-Mask AABB Distance
+s
+A max
 , L B
 s
-− Q s , Q s − U B
+Q s , Q s
+U B
 s
-∑ s∈A
 B
+s
+,Q s
 
 Sub-Millisecond Bayesian Hypocenter Inversion Under Sensor Dropouts via Active-Mask AABB-L2 Pruning
 2
-s
-,Q s
-−U B
+B
 strictly over the runtime set A A of online stations achieves exact marginalization over arbitrary
 station dropouts with zero index rebuild. On a 1M-hypocenter 3D benchmark with 3/16 stations
 offline, XPv4 O
@@ -51,27 +53,27 @@ Probabilistic non-linear earthquake location (such as Lomax et al.&#x27;s NonLin
 probability density σ
 m
 ∝ exp
-− β
-∑ s ∈ A
-Q s − K t , s
 β
+s
+A
+Q s
+K t , s
+β
+s
 
 Sub-Millisecond Bayesian Hypocenter Inversion Under Sensor Dropouts via Active-Mask AABB-L2 Pruning
 3
-∑ s∈A
-s
-−K t,s
+t,s
 over a 3D crustal travel-time grid, returning posterior hypocenter uncertainties
 µ , σ
 rather than a fragile point estimate. When 3/16 stations drop offline during an event, naive Euclidean L2
 pruning ( UB ball,L2 UB ball,L2
 ) faces a subtle mathematical trap: setting Q s
 Q s
-for offline stations s ∉ A s∈
+for offline stations s ∉ A
 A leaves
-− K t , s
 K t , s
-≠
+K t , s
 t,s
 t,s
 I
@@ -79,63 +81,69 @@ I
 Conversely, rebuilding the index on the 13 active stations forfeits sub-millisecond EEW latency.
 2. Active-Mask AABB-L2 Bound &amp; Dinkelbach Event Demixing
 Let A ⊆
-, … ,
-
-Sub-Millisecond Bayesian Hypocenter Inversion Under Sensor Dropouts via Active-Mask AABB-L2 Pruning
-4
+,
+,
 denote the set of operational stations at trigger time. Because each block B B already stores outward-rounded
 coordinate bounds
 L B
 s
 , U B
 s
+
+Sub-Millisecond Bayesian Hypocenter Inversion Under Sensor Dropouts via Active-Mask AABB-L2 Pruning
+4
 B
 B
 per station s s , the exact minimum squared travel-time residual over B B restricted strictly to A A satisfies: d
 A , min
 Q , B
-∑ s ∈ A max
+s
+A max
 , L B
 s
-− Q s , Q s − U B
+Q s , Q s
+U B
 s
 I max
-t ∈ B
-− β
-∑ s ∈ A
-
-Sub-Millisecond Bayesian Hypocenter Inversion Under Sensor Dropouts via Active-Mask AABB-L2 Pruning
-5
-Q s − K t , s
-≤ − β
+t
+B
+β
+s
+A
+Q s
+K t , s
+β
 d A , min
 Q , B
 d A,min
-s∈A ∑
+
+Sub-Millisecond Bayesian Hypocenter Inversion Under Sensor Dropouts via Active-Mask AABB-L2 Pruning
+5
 B
 s
 ,Q s
-−U B
-I t∈B max
+B
+I
+max
 β
-s∈A ∑
 s
-−K t,s
+t,s
 β
 d A,min
 This bound has zero bias from offline stations, requires zero index reconstruction, and executes O2 posterior
 inversion in one parallel pass. When a high-amplitude interfering source (e.g., an overlapping +3.5× quarry
 blast or secondary shock with known signature Q noise Q noise
 ) hijacks standard O
-
-Sub-Millisecond Bayesian Hypocenter Inversion Under Sensor Dropouts via Active-Mask AABB-L2 Pruning
-6
 O
 triggering, Dinkelbach iterates Q
 λ
-Q event − λ Q noise
+Q event
+λ Q noise
 event
-−λQ noise
+noise
+
+Sub-Millisecond Bayesian Hypocenter Inversion Under Sensor Dropouts via Active-Mask AABB-L2 Pruning
+6
 over active stations to isolate the primary mainshock.
 3. Empirical Validation (
 N

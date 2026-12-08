@@ -1,6 +1,6 @@
 # Deterministic Zero-Variance Radiance Gathering and Caustic Density Estimation over 1M Oriented Surfels
 
-*Source: RADIANCE.pdf (6 pages)*
+*Source: RADIANCE.pdf (5 pages)*
 
 Deterministic Zero-Variance Radiance Gathering and Caustic Density Estimation over 1M Oriented Surfels
 1
@@ -13,14 +13,14 @@ classical photon mapping [1] trades unbiasedness for approximate k k -nearest-ne
 lookups across kd-trees. We present XENO-RADIANCE-CAUSTIC, a deterministic, zero-variance
 kernel radiance gather over N
 pre-traced oriented surfels/photons embedded into 32D (3D hit position, surface normal, and
-directional BRDF harmonics) with RGB spectral radiance stored as value vectors V t ∈ R
+directional BRDF harmonics) with RGB spectral radiance stored as value vectors V t
+R
 V t
-∈R
 . By querying each camera surface-hit point through XPv4's isometric Euclidean Softmax operator ( O
 O
 , γ
 , UB ball,L2 UB ball,L2
-) with an e −
+) with an e
 e
 tail cutoff, the gather evaluates the exact Gaussian kernel radiance integral over all 1,048,576
 surfels—eliminating kNN truncation noise while reading the local caustic log-density directly via ln
@@ -47,16 +47,16 @@ O
 ) over 1,048,576 pre-traced oriented surfels, accelerated by XPv4's KD-Quickselect partitioning and isometric
 triangle bound ( UB ball,L2 UB ball,L2
 2. Formulation & Architecture
-Surfel Encoding (32D Key + 3D Radiance Value): Each pre-traced photon/surfel t ∈
+Surfel Encoding (32D Key + 3D Radiance Value): Each pre-traced photon/surfel t
 ,
 stores a 32D key K t K t
 combining normalized 3D hit coordinates, surface normal alignment, and low-order directional BRDF
-harmonics, paired with spectral RGB radiance V t ∈ R
+harmonics, paired with spectral RGB radiance V t
+R
 V t
 
 Deterministic Zero-Variance Radiance Gathering and Caustic Density Estimation over 1M Oriented Surfels
 3
-∈R
 . Exact Isometry-Bounded Radiance Gather: At a primary camera surface hit point x hit x hit
 , forming query Q
 x hit
@@ -66,39 +66,33 @@ O
 γ
 , inverse spatial/angular bandwidth β β ) yields: L r
 x hit , ω o
-∑ t
-N −
+t
+N
 exp
-− β
-I Q
+β
+Q
 x hit
-− K t I
-V t ∑ t
-N −
+K t
+V t
+t
+N
+exp
+β
+Q
+x hit
+K t
+L r
 
 Deterministic Zero-Variance Radiance Gathering and Caustic Density Estimation over 1M Oriented Surfels
 4
-exp
-− β
-I Q
-x hit
-− K t I
-L r
 hit
 ,ω o
-∑
 β
 hit
 t
-I
-∑
 β
 hit
 t
-I
-
-Deterministic Zero-Variance Radiance Gathering and Caustic Density Estimation over 1M Oriented Surfels
-5
 t
 while ln
 Z
@@ -109,23 +103,21 @@ W
 best
 directly measures local caustic concentration. Certified Tail Cutoff: Using UB ball,L2 UB ball,L2
 centered on quantized chunk/page centroids µ
-^
 B µ
-^
 B
-, any surfel block below m best −
+, any surfel block below m best
+
+Deterministic Zero-Variance Radiance Gathering and Caustic Density Estimation over 1M Oriented Surfels
+5
 m best
 contributes
-e −
+e
 relative weight and is pruned deterministically.
 3. Empirical Results (
 N
 Surfels, ASAN/UBSAN rc = 0) On a 1M-surfel Cornell-Box scene with a refractive caustic ring ( r
 , KD+Bounds build time 743.54 ms): Probe Position ( x x ) Evaluated RGB Radiance Caustic ln
 Z
-
-Deterministic Zero-Variance Radiance Gathering and Caustic Density Estimation over 1M Oriented Surfels
-6
 β
 Chunks Opened (O2_ch) CPU Latency / Query x = -1.35 (background) (0.866, 0.367, 0.230) 109.42 6.763%
 1.02 ms x = -0.87 (caustic ring peak) (2.948, 2.392, 1.963) Peak concentration 6.413% 0.51 ms x = +0.45

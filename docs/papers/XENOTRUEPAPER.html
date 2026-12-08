@@ -14,7 +14,6 @@ XENO: Bit-Exact Exponent-Factored Arithmetic,
 Sub-Byte SIMD Unpacking, and L1-Resident Entropy
 Coding for BF16 Weights and Continuous Tensors
 Romain Abdel-Aal · December 2026
-Author: Romain Abdel-Aal Date: December 2026
 Abstract
 General-purpose lossless compressors (e.g., zlib, zstd, lzma) ignore IEEE-754 bit structure and
 impose sequential decoding dependencies that prevent direct execution over compressed streams.
@@ -205,7 +204,8 @@ BF16 weights are split into an exponent plane
 , giving an information-theoretic bound of
 ; the Top-15
 exponents cover 99.985% and the Top-7 cover 97.87%.
-4.1 XENO-CPU v6: 11-bit Zero-Gap $\times 5$ tANS in Pure GPR Registers
+4.1 XENO-CPU v6: 11-bit Zero-Gap
+ tANS in Pure GPR Registers
 • Bijective State Table: With
  (
  states in
@@ -283,7 +283,8 @@ TriStream Progressive Layout (75.08%): Splitting sorted Top-15 codes and mantiss
 with cached stores vs. (1 + alpha) * N with non-temporal vmovntdq (measured 1.72× DRAM
 speedup: 13.72 -&gt; 23.61 GB/s at 128 MiB), while fused GEMV reads only alpha * N.
 5. UB-Safe IEEE-754 Bijections, Harmonic Annihilation, and Entropy Bounds
-5.1 UB-Safe Modular Ring $\phi_{32}$ and Wavelet Lifting
+5.1 UB-Safe Modular Ring
+ and Wavelet Lifting
 For raw uint32_t u (u31 = u &gt;&gt; 31, m = u &amp; 0x7FFFFFFFu),
  if
  and
@@ -299,7 +300,8 @@ and -ffp-contract=off achieve exact invertibility across all
 in 2.06 s). Integer LeGall 5/3 lifting (int64_t) directly over
  preserves memcmp == 0 roundtrip
 reversibility.
-5.2 Harmonic Annihilation &amp; 1-Step $SO(2)$ RoPE Rotation
+5.2 Harmonic Annihilation &amp; 1-Step
+ RoPE Rotation
 Any sum of  damped or undamped harmonics
  is annihilated by the Z-transform operator
  (verified to 2.55e-15 residual at
@@ -528,10 +530,10 @@ data-dependent renormalization while loop breaks SIMD lockstep—quantifying why
 throughput.
 3. RoPE AR(2) Noise Amplification on Uncorrelated Keys: While 1-step rotation and AR(2) reduce residual
 variance by 36× (std: 1.017 -&gt; 0.028) on slowly drifting analytical RoPE trajectories (~56%
-compressed size), applying 1 - 2\cos\theta\,q^{-1} + q^{-2} to uncorrelated token-to-token keys
-(std = 0.693) amplifies residual standard deviation by 1.73× (1.197). Thus, AR(2) RoPE compression
-is effective only on low-frequency/sink channels or smooth trajectories, not arbitrary high-variance
-attention heads.
+compressed size), applying
+ to uncorrelated token-to-token keys (std = 0.693)
+amplifies residual standard deviation by 1.73× (1.197). Thus, AR(2) RoPE compression is effective only
+on low-frequency/sink channels or smooth trajectories, not arbitrary high-variance attention heads.
 4. Distributed Gradient Sync (10 GbE) Breakeven: At 10 GbE (1.25 GB/s), CPU encode+decode latency
 (15.9 ms) exceeds the network time saved by 25% byte reduction (6.7 ms), making CPU-side
 compression worthwhile only for slower links, Dual-Plane sparse gradients (~43%), or GPU HBM3
@@ -547,10 +549,10 @@ against ZipNN [1] and ALP [7] on standard time-series benchmarks is the immediat
 HBM3 (Triton / CUDA dp4a / WebGPU WGSL, where initial f64 logic tests show max|dy| = 1.11e-16)
 will unlock higher arithmetic intensity where 1.33×–2.0× memory traffic reductions are not offset by
 CPU unpacking latency, while upstreaming the 100%-GPR v6 tANS decoder into Linux zram avoids
+kernel_fpu_begin().
 
 XENO: Bit-Exact Exponent-Factored Arithmetic, Sub-Byte SIMD Unpacking, and L1-Resident Entropy Coding for BF16
 8
-kernel_fpu_begin().
 8. Conclusion
 XENO demonstrates that lossless compression can serve simultaneously as a bandwidth amplifier, a
 deterministic integer arithmetic substrate, and a formal verification boundary. By combining exact

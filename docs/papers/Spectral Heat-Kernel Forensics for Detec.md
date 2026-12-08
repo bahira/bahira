@@ -15,8 +15,8 @@ transaction neighborhoods. Conversely, NetLSD [1] maps each graph to a compact 6
 heat-kernel trace h
 τ
 Tr
-e − τ L
-−τL
+e
+τ L
 capturing structural motifs independent of node labeling. We present XENO-AML-GRAPH, indexing N
 64D NetLSD spectral signatures via XPv4 ( γ
 , UB ball,L2 UB ball,L2
@@ -28,11 +28,11 @@ kernel density query ( σ
 Z
 , N eff
 N eff
+) from 10 injected cyclic laundering rings ( ln
+Z
 
 Spectral Heat-Kernel Forensics for Detecting Cyclic Money-Laundering Rings Across 1M Transaction Subgraphs
 2
-) from 10 injected cyclic laundering rings ( ln
-Z
 , N eff
 N eff
 exact) in 9.55 ms, while O
@@ -52,44 +52,45 @@ Figure 1. Quantitative highlights extracted from the reported values (percentage
 (Terminological note: we evaluate standard graph Laplacians L L , so we name the architecture
 XENO-AML-GRAPH rather than hypergraph unless a hypergraph Laplacian is substituted.) Given a
 transaction ego-network or k k -hop subgraph G t G t
-t ∈
+t
 ,
 ) with normalized Laplacian L t L t
 , its NetLSD spectral signature [1] samples the heat-kernel trace across 64 log-spaced diffusion scales τ
+τ
+τ
 
 Spectral Heat-Kernel Forensics for Detecting Cyclic Money-Laundering Rings Across 1M Transaction Subgraphs
 3
-… τ
-τ
-…τ
 : K t
 d
 Tr
-e − τ d L t
-∑ i e − τ d λ i
+e
+τ d L t
+i e
+τ d λ i
 L t
 , d
-…
 K t
-−τ d
+d
 L t
-i ∑
-e −τ d
+i
+e
+d
 λ i
 t
 Indexing
 K t
-
-Spectral Heat-Kernel Forensics for Detecting Cyclic Money-Laundering Rings Across 1M Transaction Subgraphs
-4
 t
-N −
+N
 t
 inside XPv4 (1,076.69 ms BVH build once spectral traces are extracted) turns structural motif lookup and
 anomaly clustering into sub-10 ms O
 O
 and O
 O
+
+Spectral Heat-Kernel Forensics for Detecting Cyclic Money-Laundering Rings Across 1M Transaction Subgraphs
+4
 queries: Zero-Shot Structural Isolation ( O
 O
 , γ
@@ -103,9 +104,6 @@ N eff
 measures how many graphs in the 1M-graph database share Q Q 's spectral motif within radius ∼ σ ∼σ .
 Camouflage Lookup ( O
 O
-
-Spectral Heat-Kernel Forensics for Detecting Cyclic Money-Laundering Rings Across 1M Transaction Subgraphs
-5
 , γ
 ): Given a suspect circular template Q ring Q ring
 , exact nearest-neighbor search pinpoints the closest anomalous transaction subgraph.
@@ -118,9 +116,12 @@ ln Z = 2.30, N_eff = 10.0 (isolating the exact 10 injected rings). Camouflaged R
 O
 ): Identifies exact injected ring #1048572 in 0.09 ms. Scope & Prerequisites: XENO-AML-GRAPH
 accelerates retrieval and density estimation over pre-computed spectral traces; extracting exact or
+
+Spectral Heat-Kernel Forensics for Detecting Cyclic Money-Laundering Rings Across 1M Transaction Subgraphs
+5
 Chebyshev-approximated Laplacian traces Tr
-e − τ L
-−τL
+e
+τ L
 across 1M dynamic subgraphs remains an offline/streaming preprocessing step, and robustness against heavy
 legitimate-edge camouflage must be benchmarked on labeled real-world AML datasets (e.g., Elliptic /
 AMLSim).

@@ -7,7 +7,6 @@
 Évaluation exacte de fonctions de partition sur des
 espaces d'états non matérialisables
 Abdel-Aal Romain · 7 décembre 2026
-Abdel-Aal Romain · 7 décembre 2026
 Un cadre de branch-and-bound vérifié contre des oracles force brute
 Abstract (résumé)
 De nombreux objets combinatoires sont trop grands pour être énumérés (
@@ -29,8 +28,7 @@ ce qui est exact conditionnellement à des bornes certifiées, et ce qui reste u
 
 Évaluation exacte de fonctions de partition sur des espaces d'états non matérialisables
 2
-Figure 1. Implicit state space, materialization factor, resident memory and oracle error for the six engines. All quantities are
-recomputed from the raw counts; the 160Q oracle bar is a floor for a reported zero.
+Figure 1. Quantitative highlights extracted from the reported values (percentages and latencies).
 1. Cadre et conventions
 Soit  un ensemble fini, spécifié implicitement, et
  un score réel (pour un Hamiltonien de spin,
@@ -92,11 +90,11 @@ centroïdes  et rayons  :
 Elle se re-dérive par Cauchy-Schwarz avec
 ,
 .
+Boule L2 et somme de Minkowski. Pour
+ (somme de Minkowski) :
 
 Évaluation exacte de fonctions de partition sur des espaces d'états non matérialisables
 3
-Boule L2 et somme de Minkowski. Pour
- (somme de Minkowski) :
 intersectée avec la boîte de Minkowski
 . C'est l'inégalité triangulaire inverse ; elle étend les
 bornes boule/boîte à la somme de deux arbres.
@@ -195,11 +193,11 @@ Oracle (20Q K4,
 , écart sur
  de
 .
+Réel (
+, génération 1311.4 ms, 4 × BVH 3280.4 ms, ~463 MiB) :
 
 Évaluation exacte de fonctions de partition sur des espaces d'états non matérialisables
 4
-Réel (
-, génération 1311.4 ms, 4 × BVH 3280.4 ms, ~463 MiB) :
 Passe 1
 Passe 2
 états évalués
@@ -301,10 +299,10 @@ valeur est exacte sur
 indépendamment des exécutions.
 5. Latences [N] : mesurées sur la machine de référence (Linux 4.19-gvisor, 8 cœurs Haswell,
 AVX2/FMA/F16C, 2 GiB), non reproductibles ailleurs en valeur absolue.
+5. Récapitulatif
 
 Évaluation exacte de fonctions de partition sur des espaces d'états non matérialisables
 5
-5. Récapitulatif
 RAM de référence : 2 GiB. « Facteur virtuel » = espace d'états naïf stocké en identifiants divisé par la RAM de
 la machine. Ce n'est pas un taux de compression de données, ni la preuve d'une simulation universelle :
 UNIVERSE-320Q est une chaîne 1D de 16 blocs à couplages de rang 4, en régime basse/moyenne
@@ -358,7 +356,6 @@ SU4-MITM-40
 140.7 TB
 400 MiB
  (score)
-Figure 2. Branch-and-bound scaling on K4 (80Q): the evaluated fraction falls and the Pass-2 time rises together as  decreases.
 6. Un résultat négatif : le bruit détruit l'élagage de Minkowski
 En étendant la somme de Minkowski à trois voies (
 ) sur des variétés continues (tore 2D/4D plongé en 64D)
@@ -383,9 +380,6 @@ qu'elle certifie 100 % à
  en 38 938 ouvertures.
 7. Ce qui n'est pas établi
 Cette section est aussi importante que les résultats.
-
-Évaluation exacte de fonctions de partition sur des espaces d'états non matérialisables
-6
 • Le  complet aux tailles astronomiques n'est pas force-bruté (impossible). Est établie l'exactitude sur la
 fenêtre
  (section 1), héritée de l'oracle à taille traitable. L'égalité
@@ -406,6 +400,9 @@ zéro faux négatif rend le pruning exact-sur-fenêtre ; les oracles force brute
 l'audit ASAN rend l'implémentation crédible. Les limites (masse hors fenêtre non bornée uniformément,
 exactitude conditionnelle de
 , échec sous bruit dense) sont explicites et délimitent la portée des chiffres
+
+Évaluation exacte de fonctions de partition sur des espaces d'états non matérialisables
+6
 rapportés.
 Annexe A : identités arithmétiques re-dérivées
 Toutes vérifiées indépendamment des exécutions [A].

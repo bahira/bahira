@@ -22,7 +22,8 @@ B
 braids in S U
 I R
 (669.28 ms index build, -fsanitize=address,undefined clean). Exploiting the exact discrete center Z
-I , − I
+I ,
+I
 Z
 of S U
 

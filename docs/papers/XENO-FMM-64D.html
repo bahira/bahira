@@ -14,7 +14,6 @@ Feature-Localized Kuramoto Mean-Field Dynamics in
 High Dimensions via Isometric Dual BVH Pruning
 (XENO-FMM-64D)
 Romain Abdel-Aal · December 2026
-Author: Romain Abdel-Aal Date: December 2026
 Abstract
 Classical all-to-all Kuramoto synchronization reduces trivially to
  cost per timestep via the global
@@ -57,10 +56,10 @@ similarity-weighted consensus—coupling strength depends on distance in a
 oscillators becomes a high-dimensional Fast Gauss Transform (FGT) [3], where classical
 -ary octrees and
 tensor-product Hermite expansions fail exponentially with .
+2. High-Dimensional Kuramoto Formulation via XPv4
 
 Feature-Localized Kuramoto Mean-Field Dynamics in High Dimensions via Isometric Dual BVH Pruning (XENO-FMM-64D
 2
-2. High-Dimensional Kuramoto Formulation via XPv4
 Consider
  oscillators indexed by
 , each carrying phase
@@ -84,7 +83,8 @@ applying XPv4&#x27;s
  follow
 immediately without
 -tree branching [3].
-3. Empirical Validation &amp; Scope ($N = 1\,048\,576$, 32D, ASAN/UBSAN rc = 0)
+3. Empirical Validation &amp; Scope (
+, 32D, ASAN/UBSAN rc = 0)
 Executed on an 8-core x86_64 AVX2 node (GCC 12.2.0 -O3 -march=native -ffp-contract=off
 -fopenmp, 2.0 GiB RAM, index build 732.47 ms):
 Test Population (

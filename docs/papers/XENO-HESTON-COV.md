@@ -1,6 +1,6 @@
 # Kernel-Smoothed Path-Dependent Heston Option Pricing and Single-Pass Covariance Greeks over 1M Simulated Paths
 
-*Source: XENO-HESTON-COV.pdf (8 pages)*
+*Source: XENO-HESTON-COV.pdf (7 pages)*
 
 Kernel-Smoothed Path-Dependent Heston Option Pricing and Single-Pass Covariance Greeks over 1M Simulated Paths
 1
@@ -20,9 +20,9 @@ S
 , ρ
 ,v
 alongside discounted Asian, Up-and-Out barrier ( B
-), and vanilla payoffs V t ∈ R
+), and vanilla payoffs V t
+R
 V t
-∈R
 . Querying a live market state
 S
 , v
@@ -30,33 +30,29 @@ S
 
 Kernel-Smoothed Path-Dependent Heston Option Pricing and Single-Pass Covariance Greeks over 1M Simulated Paths
 2
-−
 O
 O
 γ
 , UB ball,L2 UB ball,L2
 ) evaluates all three exotic prices simultaneously in 3.02 ms—yielding Asian Call $7.408 ( ∆
 ), Up-and-Out Barrier Call $3.968 ( ∆
-−
 , capturing the authentic negative barrier-knockout sensitivity), and Vanilla Call $11.532. Crucially,
 we prove and verify to 3.02e-13 precision that kernel-smoothed Delta follows in the same single pass
 via the covariance identity ∆
-∂ ∂ S
+S
 E β
 V
 β Cov
 β
 K S
 , V
-∂S
-∂
-
-Kernel-Smoothed Path-Dependent Heston Option Pricing and Single-Pass Covariance Greeks over 1M Simulated Paths
-3
 E β
 β
 S
 , avoiding both finite-difference re-querying and Malliavin weight storage.
+
+Kernel-Smoothed Path-Dependent Heston Option Pricing and Single-Pass Covariance Greeks over 1M Simulated Paths
+3
 Figure 1. Quantitative highlights extracted from the reported values (percentages and latencies).
 1. Formulation: Single-Pass Kernel Covariance Greeks
 Given a library of N
@@ -67,18 +63,18 @@ S
 K t
 ,v
 ,ρ t
-and payoff vectors V t ∈ R
+and payoff vectors V t
+R
 V t
-∈R
-
-Kernel-Smoothed Path-Dependent Heston Option Pricing and Single-Pass Covariance Greeks over 1M Simulated Paths
-4
 , an O
 O
 γ
 ) query at target state Q
 S
 ∗ , v
+
+Kernel-Smoothed Path-Dependent Heston Option Pricing and Single-Pass Covariance Greeks over 1M Simulated Paths
+4
 ∗ , ρ ∗
 ∗
 ,v
@@ -88,25 +84,26 @@ evaluates the kernel-smoothed conditional expectation: P
 Q
 E β
 V
-∑ t exp
-− β
-I Q − K t I
-V t ∑ t exp
+t exp
+β
+Q
+K t
+V t
+t exp
+β
+Q
+K t
+P
+β
+t
+β
+t
+t
 
 Kernel-Smoothed Path-Dependent Heston Option Pricing and Single-Pass Covariance Greeks over 1M Simulated Paths
 5
-− β
-I Q − K t I
-P
 β
-∑ t
-β
-IQ−K t
-I
-∑ t
-β
-IQ−K t
-I
+t
 t
 Differentiating directly with respect to Q
 S
@@ -114,35 +111,33 @@ S
 ∗
 (analogous to score-function / likelihood-ratio differentiation [2], without requiring Malliavin stochastic
 weights) gives the exact sensitivity of the kernel estimator in the same single pass: ∆ kernel
-∂ P
+P
 Q
-
-Kernel-Smoothed Path-Dependent Heston Option Pricing and Single-Pass Covariance Greeks over 1M Simulated Paths
-6
-∂ S
+S
 ∗
-β ∑ t p t
+β
+t p t
 K t ,
-− E β
+E β
 K
-V t − P
+V t
+P
 Q
 β Cov
 β
 K S
 , V
-∆ kernel
-∂S
-∗
-∂ P
-t ∑
-p t
-−E β
 
 Kernel-Smoothed Path-Dependent Heston Option Pricing and Single-Pass Covariance Greeks over 1M Simulated Paths
-7
+6
+∆ kernel
+∗
+P
 t
-− P
+p t
+β
+t
+P
 β
 S
 2. Empirical Results & Limitations (
@@ -151,18 +146,15 @@ Heston Paths) Exotic Pricing & Greeks (3.02 ms / quote, ASAN/UBSAN rc = 0): At
 S
 , v
 , ρ
-−
 , XPv4 prices Asian ($7.408, ∆
 ), Up-and-Out Barrier B
-= 125 B=125 (3.968,
-∆
-−
-), and Vanilla ($11.532) simultaneously. Single-Pass Covariance Identity Check: Independently verified in
-NumPy against centered finite differences ( I
-−
+= 125 B=125 (3.968,)
 
 Kernel-Smoothed Path-Dependent Heston Option Pricing and Single-Pass Covariance Greeks over 1M Simulated Paths
-8
+7
+∆
+), and Vanilla ($11.532) simultaneously. Single-Pass Covariance Identity Check: Independently verified in
+NumPy against centered finite differences ( I
 ): FD = 0.56693733 vs beta * Cov = 0.56693733 (diff = 3.02e-13). Contract Scope: Indexing scalar payoffs V
 t V t
 fixes strike K K , barrier B B , maturity T T , and Heston dynamics

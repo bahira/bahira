@@ -16,7 +16,8 @@ Rotation Invariance of Euclidean Ball Bounds Author: Romain Abdel-Aal Date: Dece
 Abstract
 When offloading large vector indices to semi-trusted servers, standard symmetric encryption prevents
 geometric pruning, while fully homomorphic encryption incurs prohibitive latency. We analyze
-XENO-BLIND-ISOMETRY, applying a secret orthogonal rotation R ∈ O
+XENO-BLIND-ISOMETRY, applying a secret orthogonal rotation R
+O
 to transform all 1,048,576 keys ( K ~ t
 R K t K ~
 t
@@ -30,21 +31,19 @@ remains identically invariant (0.00e+00 bound shift) without access to R R . At 
 (64D, ASAN/UBSAN rc = 0), the rotated server matches plaintext retrieval bit-for-bit on argmax
 (720203 == 720203), achieves I ∆ ln
 Z I
-×
-−
 and I ∆ E
 V
-
-Zero-Overhead Isometry-Preserving Search via O
-2
 I
 , and preserves pruning selectivity (3.136% vs 3.130% chunks opened; 2.25 ms vs 1.37 ms)—noting
 that UB_box (AABB) is axis-aligned and not rotation-invariant. Security Boundary: Consistent with
 established analyses of distance-preserving and scalar-product-preserving encryption (e.g., Wong et
 al.&#x27;s ASPE [1]), fixed O
+
+Zero-Overhead Isometry-Preserving Search via O
+2
 rotation hides raw coordinates against passive storage inspection only: it leaks the full pairwise Gram
 matrix K K I KK I
-and can be inverted via Procrustes/linear solve if ≥
+and can be inverted via Procrustes/linear solve if
 plaintext-ciphertext pairs are compromised. It is therefore positioned strictly as zero-overhead
 isometry-preserving coordinate obfuscation for semi-trusted offloading, not semantic IND-CPA
 encryption.

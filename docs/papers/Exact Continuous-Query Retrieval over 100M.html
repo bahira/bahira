@@ -19,8 +19,8 @@ Binary hashing (e.g., SimHash [1]) compresses 64D embeddings into 8-byte signatu
 100.66M vectors), yet exact asymmetric scoring against continuous floating-point queries Q
 R
 typically requires scanning all N N entries. We present XENO-100M-BITBUCKET, organizing N
-(96 × 2^{20}) 64-bit bipolar vectors via an in-place parallel MSD radix sort into Super-Pages (256)
-and Chunks (16) bounded by the intersection of two exact algebraic upper bounds: Bitwise
+(96 × 220) 64-bit bipolar vectors via an in-place parallel MSD radix sort into Super-Pages (256) and
+Chunks (16) bounded by the intersection of two exact algebraic upper bounds: Bitwise
 Optimal-Corner Bound ( UB bitmask UB bitmask
 ): Storing block AND/OR masks (a, o), the exact optimal reachable 64-bit vector inside
 a , o

@@ -8,7 +8,6 @@ Exact Empirical Score Evaluation and Thermodynamic
 Memorization Auditing for Diffusion Models at
 1M-Sample Scale
 Romain Abdel-Aal · December 2026
-Author: Romain Abdel-Aal Date: December 2026
 Abstract
 Score-based generative models train billion-parameter neural networks to approximate the empirical
 score of a noise-perturbed training distribution. Yet as shown in recent analyses of closed-form
@@ -107,7 +106,8 @@ training images from large diffusion models. Our
  metric gives a direct information-theoretic
 observable for the transition into a single-point memorization basin.
 3. Exact Empirical Score & Entropy via Isometric Dual BVH
-3.1 Parallel KD-Quickselect & Isometric Triangle Bound ($\text{UB}_{\text{ball,L2}}$)
+3.1 Parallel KD-Quickselect & Isometric Triangle Bound (
+)
 We organize
  points
  (
@@ -130,7 +130,7 @@ Applying the reverse triangle inequality over
 —without adding a norm
 coordinate that inflates
 —yields:
-3.2 Two-Pass Exact Partitioning & Thermodynamic $N_{\text{eff}}(\sigma)$
+3.2 Two-Pass Exact Partitioning & Thermodynamic
 1. Peak Discovery (
 ): Probing top-scoring pages establishes the true maximum log-weight
  via exact branch-and-bound.
@@ -155,7 +155,9 @@ neighborhood of training points. As
  and
 , certifying mathematically that the ODE trajectory has entered the single-example memorization
 regime.
-4. Experimental Evaluation ($N = 1\,048\,576$, $D = 64$)
+4. Experimental Evaluation (
+,
+)
 All experiments were compiled with GCC 12.2.0 (-O3 -march=native -ffp-contract=off -fopenmp),
 verified memory-safe (-fsanitize=address,undefined, rc = 0), and compared directly against an
 unpruned FP64 brute-force oracle on 8-core x86_64 AVX2 silicon.
@@ -171,7 +173,8 @@ oracle to logZ_err = 3.486e-07 and D*(x)_err = 3.216e-08.
 trajectory converges cleanly onto Mode 3 (energy_frac = 0.9441), while
  decreases
 monotonically across five orders of magnitude:
-4.2 Tracking the Memorization Phase Transition ($\sigma = 0.250 \to 0.025$)
+4.2 Tracking the Memorization Phase Transition (
+)
 Noise Level
 Effective States
 Chunks Opened
