@@ -30,7 +30,7 @@ benchmarked into a slide.
 | What | Lossless multi-format compressor (BF16 weights, video, binaries, OLAP, KV) | Symbolic operators: exact closed forms instead of iterative solvers |
 | Core idea | An entropy auto-router over 6 modes, with SIMD block codecs | Lie/symplectic generators, lattice quantization, Fisher geometry |
 | Verified by | `memcmp == 0` roundtrips, SHA-256, a bare-metal kernel | Numerical gates against reference implementations |
-| Where | [xeno](https://github.com/bahira/xeno) | [superspear](https://github.com/bahira/superspear) |
+| Where | [xeno-2765](https://github.com/bahira/xeno-2765) | [superspear](https://github.com/bahira/superspear) |
 
 ## The math that makes it work
 
@@ -86,7 +86,8 @@ $\kappa(J)=100$ as the lattice gets fine, matching the prediction.
 
 | Repository | What it is |
 | --- | --- |
-| [xeno](https://github.com/bahira/xeno) | The engine: XN27 auto-router, 6 modes, 8-lane tANS, AVX2 `v7` + GEMV, CLI, tests |
+| [xeno-2765](https://github.com/bahira/xeno-2765) | **The engine (main repo):** XN27 auto-router, 6 modes, 8-lane tANS, AVX2 `v7` + GEMV, CLI, tests, pure-C trainer |
+| [xenocodec](https://github.com/bahira/xenocodec) | Python/Node package of the header-only codec: `pip install xenocodec`, AVX2 decode, bit-exact roundtrip |
 | [xeno-papers](https://github.com/bahira/xeno-papers) | Codex v2.0 monograph, v3.0 GPU addendum, T4 re-run journal and notebook |
 | [xeno-photon](https://github.com/bahira/xeno-photon) | Reverse-engineering of Fujitsu PHOTON and the XENO-PHOTON 3-tier BVH with in-register AVX2 signed intervals (paper codex + audit log) |
 | [xeno-kernel](https://github.com/bahira/xeno-kernel) | Bare-metal x86-64 UEFI kernel decoding a container with no OS and no libc (verified QEMU+OVMF) |
