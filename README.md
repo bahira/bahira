@@ -7,7 +7,7 @@ TypeScript. No GPU required.
 Three projects are worth your time. Each one is installable, ships measured numbers,
 and documents where it loses.
 
-## [XENO](https://github.com/bahira/xeno-2765) — bit-exact lossless compression for BF16 weights
+## [XENO](https://github.com/bahira/xeno) — bit-exact lossless compression for BF16 weights
 
 A lossless BF16 codec plus a compressed-domain compute toolkit. Not a quantization:
 payloads round-trip with `memcmp == 0`. The full Qwen4-35B-A3B checkpoint ships
@@ -45,5 +45,5 @@ vector retrieval, a statically shaped language compiling to C99, and an integer
 inference package — all listed under [my repositories](https://github.com/bahira?tab=repositories).
 
 Available for consulting on SIMD kernels, CPU inference optimization and lossless
-compression. Reach me through [GitHub issues](https://github.com/bahira/xeno-2765/issues)
+compression. Reach me through [GitHub issues](https://github.com/bahira/xeno/issues)
 or [Ko-fi](https://ko-fi.com/bahira).
