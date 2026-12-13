@@ -1,33 +1,34 @@
-# Romain Abdel-Aal (`@bahira`)
+# Romain Abdel-Aal (@bahira)
 
-**First-Principles Systems & AI Infrastructure Architect** — Zero-Materialization Compressed Compute, Certified Dual-Bound Vector Retrieval & Deterministic Integer Inference.
+**AI systems & infrastructure engineer** — lossless model-weight compression, exact retrieval, deterministic inference, compiler and kernel research.
 
-[![Unified Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25125516.svg)](https://doi.org/10.5281/zenodo.25125516) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Sponsor-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/bahira) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-ichibanm-yellow)](https://huggingface.co/ichibanm/Qwen4-35B-A3B-XENO) [![PyPI](https://img.shields.io/pypi/v/omega-inference)](https://pypi.org/project/omega-inference/)
+[![Unified research note](https://zenodo.org/badge/DOI/10.5281/zenodo.25125516.svg)](https://doi.org/10.5281/zenodo.25125516) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Sponsor-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/bahira) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-ichibanm-yellow)](https://huggingface.co/ichibanm/Qwen4-35B-A3B-XENO)
 
----
+## Selected projects
 
-## Flagship Repositories, Live Showcases & Permanent Zenodo DOIs
+The figures below are project-reported measurements, not independent third-party evaluations. Each result is scoped to the workload and hardware described in its repository.
 
-| Project | Domain & Verified Silicon Highlights | Live Showcase | Permanent DOI |
-| :--- | :--- | :--- | :--- |
-| **[`Unified Monograph`](https://doi.org/10.5281/zenodo.25125516)** | **XENO × XPv4 × GROUNDED-SPEAR (Preprint)** — Unified theory & silicon audit (`x86_64` AVX2 & Tesla T4, `ASan/UBSan` `RC=0`) | [Zenodo PDF](https://zenodo.org/records/25125516) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25125516.svg)](https://doi.org/10.5281/zenodo.25125516) |
-| **[`xeno-2765`](https://github.com/bahira/xeno-2765)** | **XENO × SuperSpear (`v0.9.1`)** — Bit-exact lossless BF16 compression (`66.40%` storage, `72.54%` RAM on Qwen2.5-0.5B `290/290` `memcmp == 0`), C99/AVX2/CUDA T4 fused GEMV (`320 GB/s` equiv.) | [GitHub Pages](https://bahira.github.io/xeno-2765/) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25120890.svg)](https://doi.org/10.5281/zenodo.25120890) |
-| **[`xpv4-quantum-d128`](https://github.com/bahira/xpv4-quantum-d128)** | **XPv4 $D=128$** — Certified dual-bound page/chunk pruning (`0.011%` chunks opened, `2.4 ms` / `121x` vs FP32) & `O(NQ)` exact closed-form solver (`0.018 ms`) | [GitHub Pages](https://bahira.github.io/xpv4-quantum-d128/) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25120896.svg)](https://doi.org/10.5281/zenodo.25120896) |
-| **[`xeno-lang`](https://github.com/bahira/xeno-lang)** | **XL (`v0.1`)** — Statically shaped AI-native language compiling to C99/AVX2/NEON (`73/73` parity-verified kernels, `5.75x` geomean vs `C -O2`) | [GitHub Pages](https://bahira.github.io/xeno-lang/) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25120894.svg)](https://doi.org/10.5281/zenodo.25120894) |
-| **[`omega-inference`](https://github.com/bahira/omega-inference)** | **Certified Integer Inference (`v0.1.0`)** — Exact integer decision certificates over incomplete input boxes, bounded expert skipping & exact categorical envelope sampling | [PyPI Package](https://pypi.org/project/omega-inference/) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25119792.svg)](https://doi.org/10.5281/zenodo.25119792) |
-| **[`xeno-audit-cli`](https://github.com/bahira/xeno-audit-cli)** | **Zero-Token Telemetry & Readiness CLI (`v0.2.0`)** — XENO-v7 compression estimator, OmniBridge JSON auditor & `gh` CLI collector | [Interactive Calculator](https://bahira.github.io/xeno-audit-cli/) | — |
-| **[`xnt-gpu`](https://github.com/bahira/xnt-gpu)** | **GPU Compressed Tensor Kernels** — Bit-exact `.safetensors.xnt` verification & Tesla T4 execution benchmarks | [Repository](https://github.com/bahira/xnt-gpu) | — |
+| Project | What it does | Evidence and important boundary |
+|---|---|---|
+| **[XENO](https://github.com/bahira/xeno-2765)** | Lossless BF16 checkpoint compression and compressed-domain compute. | Qwen2.5-0.5B: 66.40% of raw BF16 storage, with 290/290 tensors round-trip verified. The CPU compressed XenoInfLinear path saves RAM but measured 0.24–0.58× the speed of PyTorch F.linear; the llama.cpp patch reports 96.9% of baseline prefill and 0.41× single-token decode on its stated 2-thread setup. [DOI](https://doi.org/10.5281/zenodo.25120889) |
+| **[XPv4 Exact VecDB](https://github.com/bahira/xpv4-exact-vecdb)** | Zero-build branch-and-bound vector search with AABB/ball upper bounds and exact FP32 reranking. | 1,048,576 vectors, D=64, 60 planted targets: reported 100% Top-K recall and 18.4–107.9× over brute force on one 2-core machine. Synthetic workload; speed depends on data separability. |
+| **[XL / Xeno-Lang](https://github.com/bahira/xeno-lang)** | Statically shaped AI-oriented language compiling to C. | 73 benchmark kernels and 73/73 parity checks in the published run. The reported geometric mean is 2.48× against C with equal compiler flags (5.75× against C -O2); the run reports 57% median spread on a loaded 4-logical-CPU machine. [DOI](https://doi.org/10.5281/zenodo.25120894) |
+| **[Omega-Inference](https://github.com/bahira/omega-inference)** | Exact integer decision certificates, adaptive feature acquisition and bounded categorical sampling. | Pure-Python reference with arbitrary-precision integer path, verifier and CI. Guarantees apply to the stated affine/integer model and assumptions; this is not a claim of production LLM acceleration. [DOI](https://doi.org/10.5281/zenodo.25119791) · [PyPI](https://pypi.org/project/omega-inference/) |
+| **[Proof Elasticity](https://github.com/bahira/proof-elasticity)** | Adaptive feature-acquisition certificates and incremental repair when observations change. | Research preprint and reproducible artifact; reported tests include 892 held-out examples and simulated update streams. The certificate guarantees agreement with the fixed reference classifier, not that its prediction is true. Not peer-reviewed. |
+| **[SuperSpear](https://github.com/bahira/superspear)** | Symbolic regression, Pareto kernel search and JS/WASM/C/Python/Rust exports. | Published ledger reports 92 kernels across benchmark tasks and CI parity audits. Low MSE on a benchmark task does not establish generalization to unseen domains. |
+| **[XENO-OSFS](https://github.com/bahira/xeno-osfs)** | Transparent compressed-file compatibility layer for Linux and Windows. | A user-space compatibility shim, not a kernel filesystem; static binaries and direct syscalls can bypass it. See the repository for platform-specific test status. |
+| **[SPEAR VM](https://github.com/bahira/SpearVM)** | CPU SIMD math and neural-network kernels. | Useful kernel-engineering work, but the README documents workloads where it is slower than OpenBLAS/PyTorch/ONNX. Treat its speed claims as workload-specific. |
 
----\n
-## Core Engineering Principles
+## Research principles
 
-- **Zero-Materialization (`Compress-Once, Decode-at-Compute`):** Decompressing in registers avoids DRAM bandwidth bottlenecks and L3 RFO cache invalidations.
-- **Associative Determinism (`1T == 8T`):** Integer bucketed accumulation (`Kulisch` / `Freivalds` over $\mathbb{F}_{2^{61}-1}$) eliminates multi-thread floating-point drift.
-- **Transparent Negative Controls:** Every benchmark documents both verified gains and exact failure boundaries (flat attention, isotropic noise, L3 vs. DRAM crossovers).
+- **Exactness is scoped:** bit-exact codec round trips, exact argmax, approximate attention output, and numerically equivalent logits are different contracts.
+- **Benchmarks include negative controls:** hardware, compiler flags, baselines, workload and reproduction commands matter as much as the headline ratio.
+- **Research status is explicit:** prototype, CPU-verified, GPU-verified, reproducible artifact and production-ready are not interchangeable labels.
 
----\n
-## Enterprise Consulting & Custom Kernels
+## Current focus
 
-Available for custom **C99 / AVX2 / AVX-512 / Triton GPU kernels**, **long-context KV-cache optimization**, and **deterministic AI inference pipelines**.
+Consolidating the XENO codec and loader into a dependable distribution; evaluating XPv4 against established retrieval baselines on real datasets; strengthening the numerical and compiler evidence for XL; and developing the exact-decision line around Omega-Inference and Proof Elasticity.
 
-- Reach out via [GitHub Issues](https://github.com/bahira/xeno-2765/issues) or support open-source R&D on [Ko-fi](https://ko-fi.com/bahira).
+## Contact
+
+For custom C99 / AVX2 / AVX-512 kernels, model-storage optimization, retrieval engineering or deterministic inference, open an issue on the relevant repository.
