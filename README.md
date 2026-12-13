@@ -1,33 +1,49 @@
-# Romain Abdel-Aal (`@bahira`)
+# Romain Abdel-Aal
 
-**First-Principles Systems & AI Infrastructure Architect** — Zero-Materialization Compressed Compute, Certified Dual-Bound Vector Retrieval & Deterministic Integer Inference.
+I work on CPU-side numerical infrastructure: lossless compression of BF16 weights,
+SIMD math kernels, and symbolic regression that emits portable code. C99, Rust,
+TypeScript. No GPU required.
 
-[![Unified Paper DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25125516.svg)](https://doi.org/10.5281/zenodo.25125516) [![Ko-fi](https://img.shields.io/badge/Ko--fi-Sponsor-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/bahira) [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-ichibanm-yellow)](https://huggingface.co/ichibanm/Qwen4-35B-A3B-XENO) [![PyPI](https://img.shields.io/pypi/v/omega-inference)](https://pypi.org/project/omega-inference/)
+Three projects are worth your time. Each one is installable, ships measured numbers,
+and documents where it loses.
 
----
+## [XENO](https://github.com/bahira/xeno-2765) — bit-exact lossless compression for BF16 weights
 
-## Flagship Repositories, Live Showcases & Permanent Zenodo DOIs
+A lossless BF16 codec plus a compressed-domain compute toolkit. Not a quantization:
+payloads round-trip with `memcmp == 0`. The full Qwen4-35B-A3B checkpoint ships
+compressed at 66.32% of its original size on Hugging Face
+([model card](https://huggingface.co/ichibanm/Qwen4-35B-A3B-XENO)), with per-tensor
+SHA-256 verification.
+`pip install xenocodec`
 
-| Project | Domain & Verified Silicon Highlights | Live Showcase | Permanent DOI |
-| :--- | :--- | :--- | :--- |
-| **[`Unified Monograph`](https://doi.org/10.5281/zenodo.25125516)** | **XENO × XPv4 × GROUNDED-SPEAR (Preprint)** — Unified theory & silicon audit (`x86_64` AVX2 & Tesla T4, `ASan/UBSan` `RC=0`) | [Zenodo PDF](https://zenodo.org/records/25125516) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25125516.svg)](https://doi.org/10.5281/zenodo.25125516) |
-| **[`xeno-2765`](https://github.com/bahira/xeno-2765)** | **XENO × SuperSpear (`v0.9.1`)** — Bit-exact lossless BF16 compression (`66.40%` storage, `72.54%` RAM on Qwen2.5-0.5B `290/290` `memcmp == 0`), C99/AVX2/CUDA T4 fused GEMV (`320 GB/s` equiv.) | [GitHub Pages](https://bahira.github.io/xeno-2765/) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25120890.svg)](https://doi.org/10.5281/zenodo.25120890) |
-| **[`xpv4-quantum-d128`](https://github.com/bahira/xpv4-quantum-d128)** | **XPv4 $D=128$** — Certified dual-bound page/chunk pruning (`0.011%` chunks opened, `2.4 ms` / `121x` vs FP32) & `O(NQ)` exact closed-form solver (`0.018 ms`) | [GitHub Pages](https://bahira.github.io/xpv4-quantum-d128/) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25120896.svg)](https://doi.org/10.5281/zenodo.25120896) |
-| **[`xeno-lang`](https://github.com/bahira/xeno-lang)** | **XL (`v0.1`)** — Statically shaped AI-native language compiling to C99/AVX2/NEON (`73/73` parity-verified kernels, `5.75x` geomean vs `C -O2`) | [GitHub Pages](https://bahira.github.io/xeno-lang/) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25120894.svg)](https://doi.org/10.5281/zenodo.25120894) |
-| **[`omega-inference`](https://github.com/bahira/omega-inference)** | **Certified Integer Inference (`v0.1.0`)** — Exact integer decision certificates over incomplete input boxes, bounded expert skipping & exact categorical envelope sampling | [PyPI Package](https://pypi.org/project/omega-inference/) | [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25119792.svg)](https://doi.org/10.5281/zenodo.25119792) |
-| **[`xeno-audit-cli`](https://github.com/bahira/xeno-audit-cli)** | **Zero-Token Telemetry & Readiness CLI (`v0.2.0`)** — XENO-v7 compression estimator, OmniBridge JSON auditor & `gh` CLI collector | [Interactive Calculator](https://bahira.github.io/xeno-audit-cli/) | — |
-| **[`xnt-gpu`](https://github.com/bahira/xnt-gpu)** | **GPU Compressed Tensor Kernels** — Bit-exact `.safetensors.xnt` verification & Tesla T4 execution benchmarks | [Repository](https://github.com/bahira/xnt-gpu) | — |
+## [SPEAR](https://github.com/bahira/superspear) — symbolic regression that exports kernels
 
----\n
-## Core Engineering Principles
+A seeded genetic-programming engine that searches for closed-form expressions and
+exports them as WebAssembly, C99 and PyTorch. 111 benchmark tasks registered, 92
+audited as kernels, with a Pareto ledger tracking accuracy against cost.
+`npm install spear-kernels`
 
-- **Zero-Materialization (`Compress-Once, Decode-at-Compute`):** Decompressing in registers avoids DRAM bandwidth bottlenecks and L3 RFO cache invalidations.
-- **Associative Determinism (`1T == 8T`):** Integer bucketed accumulation (`Kulisch` / `Freivalds` over $\mathbb{F}_{2^{61}-1}$) eliminates multi-thread floating-point drift.
-- **Transparent Negative Controls:** Every benchmark documents both verified gains and exact failure boundaries (flat attention, isotropic noise, L3 vs. DRAM crossovers).
+## [SpearVM](https://github.com/bahira/SpearVM) — SIMD math and NN kernels without a GPU
 
----\n
-## Enterprise Consulting & Custom Kernels
+Vectorized transcendental kernels, tiled matmul, fused GELU layers and a small
+training loop, in Python and C. Faster than PyTorch on the MLP workloads I measured,
+slower on plain GEMM and on the transformer encoder I tested.
+`pip install spur-math`
 
-Available for custom **C99 / AVX2 / AVX-512 / Triton GPU kernels**, **long-context KV-cache optimization**, and **deterministic AI inference pipelines**.
+## How I work
 
-- Reach out via [GitHub Issues](https://github.com/bahira/xeno-2765/issues) or support open-source R&D on [Ko-fi](https://ko-fi.com/bahira).
+- Benchmarks record the machine, the command and the date. Numbers that did not
+  reproduce are labelled as historical.
+- Negative results stay in the repository. If pruning loses on real weights, the
+  README says so.
+- Claims are either checked in CI or marked unverified.
+
+## Also published
+
+A unified monograph on [Zenodo](https://doi.org/10.5281/zenodo.25125516), plus exact
+vector retrieval, a statically shaped language compiling to C99, and an integer
+inference package — all listed under [my repositories](https://github.com/bahira?tab=repositories).
+
+Available for consulting on SIMD kernels, CPU inference optimization and lossless
+compression. Reach me through [GitHub issues](https://github.com/bahira/xeno-2765/issues)
+or [Ko-fi](https://ko-fi.com/bahira).
