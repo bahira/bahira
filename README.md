@@ -25,6 +25,12 @@ Figures are repository-reported measurements, not independent third-party evalua
 - **Benchmarks include negative controls:** hardware, compiler flags, baselines, workload, variance and reproduction commands matter as much as the headline ratio.
 - **Research status is explicit:** prototype, CPU-tested, GPU-tested, independently reproduced and production-ready are not interchangeable labels.
 
+## Portfolio execution
+
+- [90-day product and research roadmap](PORTFOLIO_ROADMAP_90D.md)
+- [Technical portfolio audit and evidence ledger](PORTFOLIO_AUDIT_2026-12.md)
+- [Portfolio roadmap tracker](https://github.com/bahira/bahira/issues/2)
+
 ## Current focus
 
 Consolidating the XENO codec and loader into a dependable distribution; evaluating XPv4 against established retrieval baselines on real datasets; strengthening the numerical and compiler evidence for XL; and developing the exact-decision line around Omega-Inference and Proof Elasticity.
