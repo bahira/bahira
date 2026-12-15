@@ -9,7 +9,10 @@
 [![Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25125516.svg)](https://doi.org/10.5281/zenodo.25125516)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/bahira/xeno/blob/main/LICENSE)
 [![XENO](https://img.shields.io/badge/XENO-bahira%2Fxeno-0b7285?logo=github)](https://github.com/bahira/xeno)
+[![XL](https://img.shields.io/badge/XL-bahira%2Fxeno--lang-3fb950?logo=github)](https://github.com/bahira/xeno-lang)
+[![XENO-OS](https://img.shields.io/badge/XENO--OS-xeno--osfs-58a6ff?logo=github)](https://github.com/bahira/xeno-osfs)
 [![PyPI xenocodec](https://img.shields.io/pypi/v/xenocodec.svg?label=xenocodec)](https://pypi.org/project/xenocodec/)
+[![PyPI xl-lang](https://img.shields.io/pypi/v/xl-lang.svg?label=xl-lang)](https://pypi.org/project/xl-lang/)
 [![npm spear-kernels](https://img.shields.io/npm/v/spear-kernels.svg?label=spear-kernels)](https://www.npmjs.com/package/spear-kernels)
 [![PyPI spur-math](https://img.shields.io/pypi/v/spur-math.svg?label=spur-math)](https://pypi.org/project/spur-math/)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Sponsor-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/bahira)
@@ -24,11 +27,23 @@ I build the layer between a model and the metal: codecs that never change a numb
 
 ## [XENO](https://github.com/bahira/xeno) - bit-exact lossless compression for BF16 weights
 
-A lossless BF16 codec plus a compressed-domain compute toolkit. Not a quantization: payloads round-trip with `memcmp == 0`. The full Qwen4-35B-A3B checkpoint ships compressed at **66.32%** of its original size on Hugging Face ([model card](https://huggingface.co/ichibanm/Qwen4-35B-A3B-XENO)), with per-tensor SHA-256 verification. On top of the codec: exact XPv4 retrieval, thermal-window attention, a certified LM-head, and out-of-core mmap decoding.
+A lossless BF16 codec plus a compressed-domain compute toolkit. Not a quantization: payloads round-trip with `memcmp == 0`. The full Qwen4-35B-A3B checkpoint ships compressed at **66.32%** of its original size on Hugging Face ([model card](https://huggingface.co/ichibanm/Qwen4-35B-A3B-XENO)), with per-tensor SHA-256 verification. On top of the codec: exact XPv4 retrieval (`314×` RAM cut via `XPv4Mmap`), `XenoExactKVHead` (`0/8` argmax drift on real `Qwen2.5-0.5B`), `VocabHorizon` (verified `4.59×` synthetically, honest `0.82×` fallback on the real `151,936×896` LM head), lossless `llama.cpp` sidecar (`66.68%`, PPL equal to `fp16`), and [`omarchy-xeno`](https://github.com/bahira/omarchy-xeno) desktop/container integration.
 
 ```bash
 pip install xenocodec
 ```
+
+## [XL (`xeno-lang`)](https://github.com/bahira/xeno-lang) - statically shaped AI compiler to C99 / SIMD / GPU
+
+An AI-native language with reverse-mode autodiff, pure `u8 -> f32` LUT hoisting, AVX2/NEON `argmax` & guarded-call `top-k` passes, SPEAR fast-slots, and CUDA/WGSL emission. In Ubuntu GitHub Actions CI (`gcc 15.2`, `--trials 15`), **75/77** kernels beat `gcc -O2` (**`5.62×`** geomean, **`1.64×`** at equal flags, `0` parity failures across 77 kernels), with `0.99999994` cosine similarity against PyTorch on `tiny1m`.
+
+```bash
+pip install xl-lang
+```
+
+## [XENO-OS & XVM (`xeno-osfs`)](https://github.com/bahira/xeno-osfs) - transparent lazy VFS & out-of-core tensor VM
+
+Linux `LD_PRELOAD` (`PROT_NONE`/`SIGSEGV` + `FALLOC_FL_PUNCH_HOLE` FIFO memfd, `17/17` v2 + `25/25` lazy) and Win32 IAT compatibility VFS executing zero-copy `XL` bridges and `XVM`: runs a deleted `36 MiB` `.xeno` bank inside a `2 MiB` physical RAM window (`0` drift), skips `96/192` tiles via `XVMI` Cauchy-Schwarz bounds, and trains `xvm train` Spiral adapters (`100.0%` acc) over frozen `.xeno` backbones.
 
 ## [SPEAR](https://github.com/bahira/superspear) - symbolic regression that exports kernels
 
