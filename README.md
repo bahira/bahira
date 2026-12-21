@@ -74,3 +74,29 @@ A unified monograph on [Zenodo](https://doi.org/10.5281/zenodo.25125516), plus p
 ## Consulting
 
 Available for SIMD kernels, CPU inference optimization, lossless compression and agentic-AI integration. Reach me through [GitHub issues](https://github.com/bahira/xeno/issues) or [Ko-fi](https://ko-fi.com/bahira).
+
+---
+
+## Wave 1 (`M1`–`M10`) & Wave 2 (`S1`–`S10`) Highlights (`2026-12-21`)
+
+- **Wave 1 (`M1`–`M10`):** `XENO-PTE` (`9.6×–15.7×`), `XENO-LAZARUS` (`2.98 ms` MITM), `XL-TERNLOG` (`116.43 GS/s`), `SPUR-TERNLOG` W^X JIT (`299.38 GG/s`, `11.57×`), `KILO-PDF` (`1 134 B`, `PSNR = ∞`), live `PDF-SHIELD`, `GSUB-SHIELD` (`920 B .otf`), `XMVP` (`4.80 kbps`) + `H264-BIPRED-CNN`, `SPUR-KAN` (`285.9 Mpts/s`), and `XPv4-ADAPTIVE` (`20.5×–43.0×` needles).
+- **Wave 2 (`S1`–`S10`):** `S1` `VAEKTOR-CERTIFIED` (`1 152 B` SO(3) PDF), `S2` `VAEKTOR-OMEGA` (`96.9%` `log()` pruned), `S3` `OMEGA-XPV4-ROUTER` (`99.6%` saved / `55.5×`), `S4` `JEPA-VAEKTOR-LIE` (`3.55e-15` drift), `S5` `JEPA-OMEGA-ROLLOUT` (`97.7%` saved), `S6` `XENO-VIDEO-LAZARUS` (4-byte GF(2) heal, `PSNR = ∞`), `S7` `XENO-DB-OMEGA-OLAP` (`99.2%` pruned, `5.3×`), `S8` rebuilt `kernel_xeno.efi` + QEMU/OVMF CI boot (`exit=3`, `bad=0`), `S9` profile sync, `S10` 13-site Observatory.
+
+## XENO 13-Site Ecosystem Observatory
+
+| Repository | Layer | Live GitHub Pages |
+| :--- | :--- | :--- |
+| **[`bahira/bahira.github.io`](https://github.com/bahira/bahira.github.io)** | Central Hub (`M1`–`M10` & `S1`–`S10` + Fanfare) | **[bahira.github.io](https://bahira.github.io/)** |
+| **[`bahira/xeno`](https://github.com/bahira/xeno)** | Lossless `BF16`, `XENO-PTE`, `XENO-LAZARUS`, `XPv4-ADAPTIVE`, CUDA | **[bahira.github.io/xeno](https://bahira.github.io/xeno/)** |
+| **[`bahira/xeno-lang`](https://github.com/bahira/xeno-lang)** | `XL` v1.4.2 compiler (C99 / AVX-512 `vpternlogd` / CUDA `lop3` / WGSL) | **[bahira.github.io/xeno-lang](https://bahira.github.io/xeno-lang/)** |
+| **[`bahira/xeno-osfs`](https://github.com/bahira/xeno-osfs)** | Transparent compressed VFS (`LD_PRELOAD` / Win32 IAT) & `XVM` | **[bahira.github.io/xeno-osfs](https://bahira.github.io/xeno-osfs/)** |
+| **[`bahira/SpearVM`](https://github.com/bahira/SpearVM)** | CPU SIMD math, `SPUR-TERNLOG` W^X JIT (`299.38 GG/s`), `SPUR-KAN` | **[bahira.github.io/SpearVM](https://bahira.github.io/SpearVM/)** |
+| **[`bahira/xeno-browser`](https://github.com/bahira/xeno-browser)** | Auto-hybrid browser, `PDF-SHIELD`, `GSUB-SHIELD`, `XMVP`, `H264-CNN` | **[bahira.github.io/xeno-browser](https://bahira.github.io/xeno-browser/)** |
+| **[`bahira/kernel-forge`](https://github.com/bahira/kernel-forge)** | Exact Bernstein minimax proofs, `KILO-PDF`, `S1 VAEKTOR-CERTIFIED` | **[bahira.github.io/kernel-forge](https://bahira.github.io/kernel-forge/)** |
+| **[`bahira/xeno-kernel`](https://github.com/bahira/xeno-kernel)** | Bare-metal UEFI x86-64 microkernel (QEMU/OVMF CI boot) | **[bahira.github.io/xeno-kernel](https://bahira.github.io/xeno-kernel/)** |
+| **[`bahira/Vaektor`](https://github.com/bahira/Vaektor)** | SE(3) `exp`/`log`/6×6 Jacobian (JS/C99/WASM) + `S2` branch-and-bound | **[bahira.github.io/Vaektor](https://bahira.github.io/Vaektor/)** |
+| **[`bahira/omega-inference`](https://github.com/bahira/omega-inference)** | Exact integer decision certificates + `S3` super-page router | **[bahira.github.io/omega-inference](https://bahira.github.io/omega-inference/)** |
+| **[`bahira/xeno-jepa`](https://github.com/bahira/xeno-jepa)** | BF16 JEPA + `S4` block-SO(3) Lie transport + `S5` certified rollouts | **[bahira.github.io/xeno-jepa](https://bahira.github.io/xeno-jepa/)** |
+| **[`bahira/xeno-video`](https://github.com/bahira/xeno-video)** | Lossless screen-capture codec + `S6` CRC32C GF(2) tile self-healing | **[bahira.github.io/xeno-video](https://bahira.github.io/xeno-video/)** |
+| **[`bahira/xeno-db`](https://github.com/bahira/xeno-db)** | Compressed columnar OLAP + `S7` certified exact `TOP-K` + CRC32C | **[bahira.github.io/xeno-db](https://bahira.github.io/xeno-db/)** |
+
