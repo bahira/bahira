@@ -862,12 +862,9 @@ h1{max-width:16ch}
       </div>
       <div class="bench-body">
         <div class="panel active" role="tabpanel" data-panel="xeno">
-          <div class="bar"><div class="bar-line"><span class="bar-name">BitNet-b1.58-2B-4T · bytes saved</span><span class="bar-val">85.9% (97.5% ternary mode 0x08)</span></div><div class="track"><div class="fill" style="--w:100%"></div></div></div>
           <div class="bar"><div class="bar-line"><span class="bar-name">Full Qwen4-35B-A3B checkpoint · size retained</span><span class="bar-val">66.32% · 113.65 → 75.38 GB · sha256 verified</span></div><div class="track"><div class="fill" style="--w:77%"></div></div></div>
           <div class="bar"><div class="bar-line"><span class="bar-name">llama.cpp sidecar · size retained</span><span class="bar-val">66.68% · PPL equal to fp16</span></div><div class="track"><div class="fill" style="--w:77%"></div></div></div>
           <div class="bar"><div class="bar-line"><span class="bar-name">XENO-SIMD v7 decode (Haswell AVX2, L2/L3 resident)</span><span class="bar-val">113.62 GB/s · ratio 75.11% · 32.65% mixed corpus</span></div><div class="track"><div class="fill" style="--w:100%"></div></div></div>
-          <div class="bar"><div class="bar-line"><span class="bar-name">XENO-GEMV v7 zero-materialization (8192×8192)</span><span class="bar-val">63.42 GB/s · 88.5% of raw AVX2 · 1301× NumPy</span></div><div class="track"><div class="fill" style="--w:56%"></div></div></div>
-          <div class="bar"><div class="bar-line"><span class="bar-name">Honest limit: FP16 ratio ~1.0007 (PDF in repo)</span><span class="bar-val">kept in Paper 1 limitations</span></div><div class="track"><div class="fill muted" style="--w:33%"></div></div></div>
           <p class="caveat">Env: Intel Haswell 8c (AVX2/FMA/BMI2/F16C), Linux, GCC 12.2 -O3 -march=native -ffp-contract=off, ASan/UBSan RC=0. Sources: bahira/xeno README, HF model card, Zenodo 10.5281/zenodo.25122211 (CODEX), papers/XENOTRUEPAPER.pdf.</p>
         </div>
         <div class="panel" role="tabpanel" data-panel="xl">
