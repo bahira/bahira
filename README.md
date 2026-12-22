@@ -82,15 +82,24 @@ Available for SIMD kernels, CPU inference optimization, lossless compression and
 - **Wave 1 (`M1`–`M10`):** `XENO-PTE` (`9.6×–15.7×`), `XENO-LAZARUS` (`2.98 ms` MITM), `XL-TERNLOG` (`116.43 GS/s`), `SPUR-TERNLOG` W^X JIT (`299.38 GG/s`, `11.57×`), `KILO-PDF` (`1 134 B`, `PSNR = ∞`), live `PDF-SHIELD`, `GSUB-SHIELD` (`920 B .otf`), `XMVP` (`4.80 kbps`) + `H264-BIPRED-CNN`, `SPUR-KAN` (`285.9 Mpts/s`), and `XPv4-ADAPTIVE` (`20.5×–43.0×` needles).
 - **Wave 2 (`S1`–`S10`):** `S1` `VAEKTOR-CERTIFIED` (`1 152 B` SO(3) PDF), `S2` `VAEKTOR-OMEGA` (`96.9%` `log()` pruned), `S3` `OMEGA-XPV4-ROUTER` (`99.6%` saved / `55.5×`), `S4` `JEPA-VAEKTOR-LIE` (`3.55e-15` drift), `S5` `JEPA-OMEGA-ROLLOUT` (`97.7%` saved), `S6` `XENO-VIDEO-LAZARUS` (4-byte GF(2) heal, `PSNR = ∞`), `S7` `XENO-DB-OMEGA-OLAP` (`99.2%` pruned, `5.3×`), `S8` rebuilt `kernel_xeno.efi` + QEMU/OVMF CI boot (`exit=3`, `bad=0`), `S9` profile sync, `S10` 13-site Observatory.
 
-## XENO 13-Site Ecosystem Observatory
+## 2026-12-22 Update: Persistent Mode XL v2.0, `DS41-Fast`, `SimpleLoop` & Model Specializer
+
+- **`bahira/xeno` (`d1fb295`, CI `50974683457` `9/9 PASS` incl. `macos-arm64`):** `SimpleLoop` C99/Python runtime (`19076` checks, `bf16_split3` `1024/1024 bit-exact`, `LoopKV` XOR-delta+`v7` `0.5574`), `DS41-Fast` lossless jewels (`51545` checks, Split-Nibble INT8 `256/256`, Philox4x32 zero `log()`, `UE8M0` hybrid, `MoE-TETRIS`), DFlash2, `XenoPrefixKVCache` (`0.6626`), and `XNF8` `O_DIRECT`.
+- **`bahira/xeno-lang` (`7b77e49`):** `@persistent(deadline_s)` Persistent Mode XL v2.0 + `XVM v5`, State-Gated Model Specializer (`c63975a`, `17/17` persona blocks), and `SimpleLoop` XL runtime/autotuner/PDL profiler (`38/38` pytest).
+- **`bahira/SpearVM` (`5c5c8ba`):** `LoopedMiniLM` zero-init retrofit (`max_abs_diff = 0.0`), exact split-resume, DFlash2 tree decode (`1ecfd46`), and lossless 2-stage LFlash (`76/76` pytest).
+- **`bahira/xeno-audit-cli` (`f315a5b`) & `bahira/brainlab` (`038fc42`):** receipt-grounding hard-veto CLI (`7/7` pytest), `acceptance_gate`, `data_hygiene_gate`, and `loop_retrofit_gate` (`29/29` pytest).
+
+## XENO 15-Site Ecosystem Observatory
 
 | Repository | Layer | Live GitHub Pages |
 | :--- | :--- | :--- |
-| **[`bahira/bahira.github.io`](https://github.com/bahira/bahira.github.io)** | Central Hub (`M1`–`M10` & `S1`–`S10` + Fanfare) | **[bahira.github.io](https://bahira.github.io/)** |
-| **[`bahira/xeno`](https://github.com/bahira/xeno)** | Lossless `BF16`, `XENO-PTE`, `XENO-LAZARUS`, `XPv4-ADAPTIVE`, CUDA | **[bahira.github.io/xeno](https://bahira.github.io/xeno/)** |
-| **[`bahira/xeno-lang`](https://github.com/bahira/xeno-lang)** | `XL` v1.4.2 compiler (C99 / AVX-512 `vpternlogd` / CUDA `lop3` / WGSL) | **[bahira.github.io/xeno-lang](https://bahira.github.io/xeno-lang/)** |
-| **[`bahira/xeno-osfs`](https://github.com/bahira/xeno-osfs)** | Transparent compressed VFS (`LD_PRELOAD` / Win32 IAT) & `XVM` | **[bahira.github.io/xeno-osfs](https://bahira.github.io/xeno-osfs/)** |
-| **[`bahira/SpearVM`](https://github.com/bahira/SpearVM)** | CPU SIMD math, `SPUR-TERNLOG` W^X JIT (`299.38 GG/s`), `SPUR-KAN` | **[bahira.github.io/SpearVM](https://bahira.github.io/SpearVM/)** |
+| **[`bahira/bahira.github.io`](https://github.com/bahira/bahira.github.io)** | Central Hub (`M1`–`M10`, `S1`–`S10`, 2026-12-22 + Fanfare) | **[bahira.github.io](https://bahira.github.io/)** |
+| **[`bahira/superspear`](https://github.com/bahira/superspear)** | Symbolic regression (92 kernels) & **PULSE v2 Live Observatory** | **[bahira.github.io/superspear/dashboard.html](https://bahira.github.io/superspear/dashboard.html)** |
+| **[`bahira/xeno`](https://github.com/bahira/xeno)** | Lossless `BF16`, `DS41-Fast`, `SimpleLoop` `LoopKV`, `XPv4-ADAPTIVE`, CUDA | **[bahira.github.io/xeno](https://bahira.github.io/xeno/)** |
+| **[`bahira/xeno-lang`](https://github.com/bahira/xeno-lang)** | `XL` compiler, Persistent Mode v2.0 (`XVM v5`), Specializer, Loop Autotuner | **[bahira.github.io/xeno-lang](https://bahira.github.io/xeno-lang/)** |
+| **[`bahira/xeno-osfs`](https://github.com/bahira/xeno-osfs)** | Transparent compressed VFS (`LD_PRELOAD` / Win32 IAT) & `XVM v1`–`v5` | **[bahira.github.io/xeno-osfs](https://bahira.github.io/xeno-osfs/)** |
+| **[`bahira/SpearVM`](https://github.com/bahira/SpearVM)** | CPU SIMD math, `SPUR-TERNLOG` W^X JIT (`299.38 GG/s`), DFlash2 & LFlash | **[bahira.github.io/SpearVM](https://bahira.github.io/SpearVM/)** |
+| **[`bahira/xeno-audit-cli`](https://github.com/bahira/xeno-audit-cli)** | Readiness audit, receipt-grounding hard-veto CLI & Zenodo DOIs | **[bahira.github.io/xeno-audit-cli](https://bahira.github.io/xeno-audit-cli/)** |
 | **[`bahira/xeno-browser`](https://github.com/bahira/xeno-browser)** | Auto-hybrid browser, `PDF-SHIELD`, `GSUB-SHIELD`, `XMVP`, `H264-CNN` | **[bahira.github.io/xeno-browser](https://bahira.github.io/xeno-browser/)** |
 | **[`bahira/kernel-forge`](https://github.com/bahira/kernel-forge)** | Exact Bernstein minimax proofs, `KILO-PDF`, `S1 VAEKTOR-CERTIFIED` | **[bahira.github.io/kernel-forge](https://bahira.github.io/kernel-forge/)** |
 | **[`bahira/xeno-kernel`](https://github.com/bahira/xeno-kernel)** | Bare-metal UEFI x86-64 microkernel (QEMU/OVMF CI boot) | **[bahira.github.io/xeno-kernel](https://bahira.github.io/xeno-kernel/)** |
