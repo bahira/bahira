@@ -346,9 +346,9 @@ h1{max-width:16ch}
           <span class="val">75/77</span>
           <span class="lbl"><b>XL kernels beat gcc -O2</b><span>5.69× geomean · 0 parity failures · cos 0.99999994 · source: xeno-lang CI run #49662063428</span></span>
         </a>
-        <a class="ledger-row" href="papers/XPv4.pdf" target="_blank" rel="noopener noreferrer">
-          <span class="val">25–35 µs</span>
-          <span class="lbl"><b>Exact 1M-token vector retrieval</b><span>XPv4 dual AABB ∩ Ball pruning · cos 0.99999 (i8) · source: papers/XPv4.pdf</span></span>
+        <a class="ledger-row" href="https://doi.org/10.5281/zenodo.25125516" target="_blank" rel="noopener noreferrer">
+          <span class="val">28–34 µs</span>
+          <span class="lbl"><b>Exact 1M-token vector retrieval</b><span>exact retrieval @ 1M×128D · 100% recall vs FP32 oracle · source: Zenodo 10.5281/zenodo.25125516 · method: papers/XPv4.pdf</span></span>
         </a>
         <a class="ledger-row" href="https://github.com/bahira/xeno-osfs" target="_blank" rel="noopener noreferrer">
           <span class="val">100.0%</span>
@@ -868,7 +868,7 @@ h1{max-width:16ch}
           <div class="bar"><div class="bar-line"><span class="bar-name">XENO-SIMD v7 decode (Haswell AVX2, L2/L3 resident)</span><span class="bar-val">113.62 GB/s · ratio 75.11% · 32.65% mixed corpus</span></div><div class="track"><div class="fill" style="--w:100%"></div></div></div>
           <div class="bar"><div class="bar-line"><span class="bar-name">XENO-GEMV v7 zero-materialization (8192×8192)</span><span class="bar-val">63.42 GB/s · 88.5% of raw AVX2 · 1301× NumPy</span></div><div class="track"><div class="fill" style="--w:56%"></div></div></div>
           <div class="bar"><div class="bar-line"><span class="bar-name">Honest limit: FP16 ratio ~1.0007 (PDF in repo)</span><span class="bar-val">kept in Paper 1 limitations</span></div><div class="track"><div class="fill muted" style="--w:33%"></div></div></div>
-          <p class="caveat">Env: Intel Haswell 8c (AVX2/FMA/BMI2/F16C), Linux, GCC 12.2 -O3 -march=native -ffp-contract=off, ASan/UBSan RC=0. Sources: bahira/xeno README, HF model card, Zenodo 10.5281/zenodo.25122211.</p>
+          <p class="caveat">Env: Intel Haswell 8c (AVX2/FMA/BMI2/F16C), Linux, GCC 12.2 -O3 -march=native -ffp-contract=off, ASan/UBSan RC=0. Sources: bahira/xeno README, HF model card, Zenodo 10.5281/zenodo.25122211 (CODEX), papers/XENOTRUEPAPER.pdf.</p>
         </div>
         <div class="panel" role="tabpanel" data-panel="xl">
           <div class="bar"><div class="bar-line"><span class="bar-name">XL kernels beating gcc -O2 (Ubuntu CI, gcc 15.2, trials 15)</span><span class="bar-val">75/77 · 0 parity failures · cos 0.99999994 vs PyTorch</span></div><div class="track"><div class="fill" style="--w:100%"></div></div></div>
@@ -876,12 +876,12 @@ h1{max-width:16ch}
           <p class="caveat">Statically shaped XL compiles to C99/AVX2/NEON with 0-FPU φ16/φ32 bijections and guarded top-k. Source: bahira/xeno-lang README + profile sync 2026-12-16 (commit 0269a3f).</p>
         </div>
         <div class="panel" role="tabpanel" data-panel="xpv4">
-          <div class="bar"><div class="bar-line"><span class="bar-name">XPv4-i8 exact retrieval (B=1, 1M tokens, needle #742193)</span><span class="bar-val">25–29 µs min · 35 µs avg · 788–1028× vs FP32</span></div><div class="track"><div class="fill" style="--w:100%"></div></div></div>
-          <div class="bar"><div class="bar-line"><span class="bar-name">Shared-KV batch (B=16 queries, 1M tokens)</span><span class="bar-val">0.507 ms min · 31,530 q/s · 2,968× vs vanilla</span></div><div class="track"><div class="fill" style="--w:88%"></div></div></div>
+          <div class="bar"><div class="bar-line"><span class="bar-name">XPv4Mmap Top-8 exact @ 1M×64D (Win32 MapViewOfFile, 4 threads)</span><span class="bar-val">1.170 ms warm · 1.394 ms cold · 99.95% pages untouched · EXACT</span></div><div class="track"><div class="fill" style="--w:100%"></div></div></div>
+          <div class="bar"><div class="bar-line"><span class="bar-name">XPv4 clustered 262K×64D, k=8 (prefilter auto vs NumPy)</span><span class="bar-val">0.827 ms median vs 236.03 ms (285.55×) · 99.61% pruned · 0 misses</span></div><div class="track"><div class="fill" style="--w:88%"></div></div></div>
           <div class="bar"><div class="bar-line"><span class="bar-name">XPv4Mmap · RAM cut on out-of-core retrieval</span><span class="bar-val">314× lower RAM</span></div><div class="track"><div class="fill" style="--w:77%"></div></div></div>
           <div class="bar"><div class="bar-line"><span class="bar-name">VocabHorizon on Qwen2.5-0.5B (151,936×896)</span><span class="bar-val">49.08% certified rows pruned · 0 misses · fallback 0/4</span></div><div class="track"><div class="fill" style="--w:64%"></div></div></div>
           <div class="bar"><div class="bar-line"><span class="bar-name">XenoExactKVHead · argmax drift on real Qwen2.5-0.5B</span><span class="bar-val">0/8</span></div><div class="track"><div class="fill muted" style="--w:22%"></div></div></div>
-          <p class="caveat">Exactness: cos_vs_GT = 0.99999 (i8) / 0.99460 (i4). Documented limit: on pure isotropic unit vectors, naive chunk bounds open ~100% of chunks; hierarchical geometry is required. Sources: papers/XPv4.pdf, bahira/xeno README.</p>
+          <p class="caveat">Exactness: 0 recall misses vs brute force; per-tensor SHA-256 + memcmp==0 across 33/33 shards. Documented limit: XPv4-ADAPTIVE probes P≤2 super-pages and switches to flat scan when pruning &lt;12.5% (Gaussian/uniform 0.84×–0.96×). Sources: benchmarks/RESULTS_XPV4_INT8_MMAP.md (CI #49556611856), bahira/xeno README.</p>
         </div>
         <div class="panel" role="tabpanel" data-panel="os">
           <div class="bar"><div class="bar-line"><span class="bar-name">tiny_lm correctness on XENO-OS / XVM</span><span class="bar-val">100.0% · Linux 50.326 ms (1.04×) · Windows 38.317 ms (1.41×)</span></div><div class="track"><div class="fill" style="--w:100%"></div></div></div>
@@ -891,11 +891,10 @@ h1{max-width:16ch}
           <p class="caveat">Sources: bahira/xeno-osfs README, run #49662641739, profile sync 2026-12-16. Windows and Linux paths are tested separately.</p>
         </div>
         <div class="panel" role="tabpanel" data-panel="t4">
-          <div class="bar"><div class="bar-line"><span class="bar-name">kv_holder_fused (524K tokens, 256 MiB out-of-L2)</span><span class="bar-val">0.082–0.084 ms · 3,199–3,273 GB/s eq. · 18.6–19.2×</span></div><div class="track"><div class="fill" style="--w:100%"></div></div></div>
-          <div class="bar"><div class="bar-line"><span class="bar-name">Top7-3Bit CUDA v2.1 (warp-coalesced, lut64 + SELP)</span><span class="bar-val">0.201–0.206 ms · 326–334 GB/s BF16 eq. · 0 spill</span></div><div class="track"><div class="fill" style="--w:84%"></div></div></div>
-          <div class="bar"><div class="bar-line"><span class="bar-name">Raw uint4 BF16 baseline (T4 peak 320 GB/s)</span><span class="bar-val">0.509–0.742 ms · 2.53–3.60× slower than v2.1</span></div><div class="track"><div class="fill muted" style="--w:41%"></div></div></div>
-          <div class="bar"><div class="bar-line"><span class="bar-name">Top7-3Bit v1 (negative result kept)</span><span class="bar-val">0.996 ms · 67.35 GB/s · bank conflicts / divergence</span></div><div class="track"><div class="fill amber" style="--w:18%"></div></div></div>
-          <p class="caveat">Env: NVIDIA Tesla T4 (sm_75, 14.56 GiB, 70 W), NVCC 13.0.88, PyTorch 2.14.1+cu130. Hits 2136 == 2136 (recall 100%), max|dy| vs FP64 = 5.806e-05. Source: Zenodo 10.5281/zenodo.25125516.</p>
+          <div class="bar"><div class="bar-line"><span class="bar-name">kv_holder_fused (524K tokens, 256 MiB out-of-L2)</span><span class="bar-val">0.080–0.081 ms · 3,345 GB/s eq. · 19.4–19.6×</span></div><div class="track"><div class="fill" style="--w:100%"></div></div></div>
+          <div class="bar"><div class="bar-line"><span class="bar-name">Top7-3Bit CUDA v2.1 (warp-coalesced, lut64)</span><span class="bar-val">0.200–0.209 ms · 321–336 GB/s BF16 eq. · 0 spill</span></div><div class="track"><div class="fill" style="--w:84%"></div></div></div>
+          <div class="bar"><div class="bar-line"><span class="bar-name">Raw uint4 BF16 baseline (T4)</span><span class="bar-val">0.464–0.654 ms · 2.3–3.1× slower than v2.1</span></div><div class="track"><div class="fill muted" style="--w:41%"></div></div></div>
+          <p class="caveat">Env: NVIDIA Tesla T4 (sm_75, 15360 MiB, 70 W), NVCC 13.0.88, PyTorch 2.14.1+cu130. Hits 2136 == 2136 (recall 100%), max|dy| vs FP64 = 2.615e-05. Sources: docs/data/t4_repro_2026-12-16.json, docs/data/t4_next_2026-12-15.json, core/cuda/README.md.</p>
         </div>
       </div>
     </div>
