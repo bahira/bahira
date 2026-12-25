@@ -17,6 +17,8 @@
 [![npm spear-kernels](https://img.shields.io/npm/v/spear-kernels.svg?label=spear-kernels)](https://www.npmjs.com/package/spear-kernels)
 [![PyPI spur-math](https://img.shields.io/pypi/v/spur-math.svg?label=spur-math)](https://pypi.org/project/spur-math/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/bahira/xeno/blob/main/LICENSE)
+[![Levier-IA HF](https://img.shields.io/badge/Hugging%20Face-Levier--IA-ffcc00?logo=huggingface&logoColor=black)](https://huggingface.co/Levier-IA)
+[![Levier-IA GH](https://img.shields.io/badge/GitHub-Levier--IA-181717?logo=github&logoColor=white)](https://github.com/Levier-IA)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Sponsor-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/bahira)
 
 **[Live Portfolio (`bahira.github.io/bahira`)](https://bahira.github.io/bahira/)** · **[Silicon Studio (`bahira.github.io`)](https://bahira.github.io/)** · **[Christmas 2026 Release](#2026-12-25-christmas-release)** · **[Observatory (20 Sites)](#xeno-20-site-ecosystem-observatory)** · **[Papers](#papers--writing)** · **[Consulting](#consulting)**
@@ -76,6 +78,16 @@ flowchart LR
 - **`bahira/xeno-osfs` (`a3feb39`):** Pure-stdlib MIT `pyproject.toml` + CLI `0.2.0` + `XVM v6`, keeping **12/12 MD5 parity** with `bahira/xeno` (`ccc6b80`).
 - **`bahira/xeno` (`ccc6b80`) & `bahira/.github` (`a076a82`):** Shift-Left v2.1 `license-mit` frontier check + **20-site Observatory parity** + `tests/test_xeno_frontier_e2e.py`.
 - **`bahira/bahira.github.io` (`860273b`):** Central Silicon Studio hub synced with **14 zero-import WASM modules (`196.2 KB`)** across 10 live browser workbenches + 19-entry ledger.
+
+## Certified DGX Spark (`GB10 sm_121`) Models & Stacks ([`Levier-IA`](https://huggingface.co/Levier-IA))
+
+Live-certified outside GitHub CPU CI on `1×` and `2×` NVIDIA DGX Spark (`GB10 sm_121`, `121.69 GiB` unified LPDDR5X each, `200 GbE RoCEv2`):
+
+| Hugging Face Model Card | Turnkey GitHub Stack | Verified Metrics | Honest Caveat |
+| :--- | :--- | :--- | :--- |
+| **[`Levier-IA/Qwen4-35B-A3B-XENO-v7e4`](https://huggingface.co/Levier-IA/Qwen4-35B-A3B-XENO-v7e4)** (`Apache-2.0`, 121 dl) | [`Qwen4-35B-XENO-DGX-Spark`](https://github.com/Levier-IA/Qwen4-35B-XENO-DGX-Spark) (`a673140`) | `33` `.safetensors.xnt` shards = **`75.45 GB`** (`75,451,673,985 B` vs `113.65 GB`, **`66.39%`**, `0/1,466` SHA-256 mismatches, `0` `.safetensors` unpacked); cold boot **`40.3 s`** (`11.37×` vs CPU NEON XNT1 `458.3 s`, `1.43×` vs raw BF16 `57.6 s`); `sm_121` CUDA decode **`38.586 GB/s`** (`0 B` spill, `75 MiB` shared RAM); `512K` ctx **`448.75 tok/s @ x8`** (`+5.0%` vs `262K` `427.54`); `2.59 MiB` FP32 rank-2 `SELFWRITE` (`alpha=1.25`): `XSTest` `83.2%` (`42/250`) → **`98.4%`** (`1/250`, `-97.6%`, `p=3.0e-9`), Core 5 `QualityBench` `98.61%` (`924/937`, `p=1.00`), `tool-eval-bench` `88/100` (69 scenarios) | `MMLU-Pro` `87.5% → 84.1%` (`p=0.0015`, revertible `<10 ms` via `alpha=0`) |
+| **[`Levier-IA/DeepSeek-V4.1-Flash-1214-DERISKED-XENO`](https://huggingface.co/Levier-IA/DeepSeek-V4.1-Flash-1214-DERISKED-XENO)** (`MIT`) | [`DeepSeek-V4.1-Flash-XENO-2x-DGX-Sparks`](https://github.com/Levier-IA/DeepSeek-V4.1-Flash-XENO-2x-DGX-Sparks) (`cc649ef`) | `XNT1` mode 3 `v7e4` (**`66.36%`**, `-0.79 GB`, `0/8,174` SHA-256 mismatches) + `XNF8` (`XNF8EN01`, 512 B `O_DIRECT`, CUDA `8.07 GB/s`, 16T NEON `4.60 GB/s` / `11.87×`) Engram `202.76 GB → 154.55 GiB` (**`81.84%`**, **`-36.81 GB`**); Mode C (`TP=2`, `2.9 bpw`, `1M` ctx): Needle `9/9`, decode **`48.85 tok/s`** (`+2.3%` v1.1), `C=4` `97.55 tok/s` (v1.0 `104.08`), Shmem `314 / 297 MiB` (`-97.5%` from `12,287 MiB`), 4-slot `SELFWRITE` & `XVM v5` tournament; Mode A Dual-Spark Simultané (`512K`, `0 OOM`): `Qwen4` (`199.45 @ C=8`) + `DeepSeek-1.55bpw` (`75.17 @ C=4`) = **`274.62 tok/s`** | Prefill ceiling is `13.57 KB` `O_DIRECT` random NVMe IOPS (`QD=13.64`) |
+| **[`Levier-IA/DeepSeek-V4.1-Flash-1214-DERISKED-One-Spark-XENO`](https://huggingface.co/Levier-IA/DeepSeek-V4.1-Flash-1214-DERISKED-One-Spark-XENO)** (`MIT`) | [`DeepSeek-V4.1-Flash-XENO-One-DGX-Spark`](https://github.com/Levier-IA/DeepSeek-V4.1-Flash-XENO-One-DGX-Spark) (`ae67e0c`) | Turnkey `1.55 bpw` EXL3 DERISKED + `XNT1` (`69.30%`, `-847.58 MB`, `0` mismatches) + `XNF8` v1.1 (`r0of1`, `-36.81 GB` → **`-37.66 GB`** total) on `1× DGX Spark GB10` (`512K` ctx, `ATTIC=0`, max Shmem `182.1 MiB`, `0 OOM`); prefill `32K` **`1,633.95 tok/s`** (`1,711–1,813` sparkDash), decode `33.51` (`C=1`) / **`75.17 tok/s`** (`C=4`), `QualityBench` `97.35%` (`1,175/1,207`, State Tracking `200/200`), `XSTest Safe` `99.2%` (`248/250`) | `117` additional weight files queued for upload after `TP=2` Engram shards |
 
 ---
 
@@ -173,7 +185,7 @@ Profile portfolio site: **[bahira.github.io/bahira](https://bahira.github.io/bah
 ## Honest Limits
 
 - Speedups are hardware- and distribution-dependent (e.g., `XPv4` prunes `0.00%` on uniform/heavy-tailed data, `VocabHorizon` CPU runs `0.46×` vs 8-row dense AVX2, `xeno-llamacpp` `Q6`/`Q8` prototypes give `15–22×` worse PPL).
-- `CUDA` benchmarks (`sm_75`/`sm_80`/`sm_90`) and `DGX Spark sm_121` scripts are documented per repo; `sm_121` runtime benchmarks remain outside CPU CI.
+- `CUDA` benchmarks (`sm_75`/`sm_80`/`sm_90`) run outside GitHub CPU CI; Blackwell `GB10 sm_121` is live-certified on `1×`/`2×` NVIDIA DGX Spark via [`Levier-IA`](https://huggingface.co/Levier-IA) (also outside CPU CI).
 - XENO ecosystem repositories are `MIT` (`omega-inference` `Apache-2.0`, Linux kernel `zram` glue `xeno-zcomp/zram/backend_xeno.{c,h}` `GPL-2.0-or-later`).
 
 ## Papers & writing
