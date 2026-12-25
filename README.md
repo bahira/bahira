@@ -138,6 +138,13 @@ pip install spur-math
 - **Wave 1 (`M1`–`M10`):** `XENO-PTE` (`9.6×–15.7×`), `XENO-LAZARUS` (`2.98 ms` MITM), `XL-TERNLOG` (`116.43 GS/s`), `SPUR-TERNLOG` W^X JIT (`299.38 GG/s`, `11.57×`), `KILO-PDF` (`1 134 B`, `PSNR = ∞`), live `PDF-SHIELD`, `GSUB-SHIELD` (`920 B .otf`), `XMVP` (`4.80 kbps`) + `H264-BIPRED-CNN`, `SPUR-KAN` (`285.9 Mpts/s`), and `XPv4-ADAPTIVE` (`20.5×–43.0×` needles).
 - **Wave 2 (`S1`–`S10`):** `S1` `VAEKTOR-CERTIFIED` (`1 152 B` SO(3) PDF), `S2` `VAEKTOR-OMEGA` (`96.9%` `log()` pruned), `S3` `OMEGA-XPV4-ROUTER` (`99.6%` saved / `55.5×`), `S4` `JEPA-VAEKTOR-LIE` (`3.55e-15` drift), `S5` `JEPA-OMEGA-ROLLOUT` (`97.7%` saved), `S6` `XENO-VIDEO-LAZARUS` (4-byte GF(2) heal, `PSNR = ∞`), `S7` `XENO-DB-OMEGA-OLAP` (`99.2%` pruned, `5.3×`), `S8` rebuilt `kernel_xeno.efi` + QEMU/OVMF CI boot (`exit=3`, `bad=0`), `S9` profile sync, `S10` Observatory.
 
+### 2026-12-25 Afternoon Sync: `FITQ 2.0`, `xeno-serve-bench` Live GB10, `XL @certified` & `TOP10-VAGUE2`
+
+- **`bahira/xeno` (`4439995`):** full C99/AVX2 **FITQ 2.0** decoder, A8 GEMV, container v2, `+0B` healer & DGX Spark GB10 CUDA `dp4a` recipe.
+- **`bahira/xeno-serve-bench` (`2145466`, PR #1 & #2):** live co-resident GB10 dry-run (`XPv4` `13.40×` @ `131K` `0 err`, `XBT1` `1.88×` BF16) + real `DeepSeek-V4.1` EXL3 layer-0 shootout (`TCQ8` `0.33×–0.83×` EXL3 e2e → honest `NO-GO` as EXL3 drop-in) + `TP=2` bridge C99 ref.
+- **`bahira/xeno-lang` (`928045e`) & `bahira/xeno-osfs` (`3dc5217`):** `@pure`/`@soa`/`@certified`, BMC/shrinker/SimDisk/zero-alloc proof suite, DGX Spark / T4 universal suite, and XVM v6 streaming zero-alloc inspector.
+- **`bahira/experiments` (`212ccd5`):** `10/10 TOP10-VAGUE2` sweep complete; tag-triggered release workflows & synergy CI benchmarks added across `xeno-db`, `xeno-kernel`, `xeno-arch`, `xeno-jepa`, `xeno-video`, `xeno-llamacpp`, `kernel-forge`, `Vaektor`, and `xpv4-quantum-d128`.
+
 ### 2026-12-22 Update: Persistent Mode XL v2.0, `DS41-Fast`, `SimpleLoop` & Model Specializer
 
 - **`bahira/xeno` (`d1fb295`, CI `50974683457` `9/9 PASS` incl. `macos-arm64`):** `SimpleLoop` C99/Python runtime (`19076` checks, `bf16_split3` `1024/1024 bit-exact`, `LoopKV` XOR-delta+`v7` `0.5574`), `DS41-Fast` lossless jewels (`51545` checks, Split-Nibble INT8 `256/256`, Philox4x32 zero `log()`, `UE8M0` hybrid, `MoE-TETRIS`), DFlash2, `XenoPrefixKVCache` (`0.6626`), and `XNF8` `O_DIRECT`.
@@ -147,12 +154,12 @@ pip install spur-math
 
 ---
 
-## XENO 20-Site Ecosystem Observatory
+## XENO 21-Site Ecosystem Observatory
 
 | Repository | Layer | License | Live GitHub Pages |
 | :--- | :--- | :--- | :--- |
 | **[`bahira/bahira.github.io`](https://github.com/bahira/bahira.github.io)** | Central Silicon Studio Hub (14 zero-import WASMs, 10 workbenches) | MIT | **[bahira.github.io](https://bahira.github.io/)** |
-| **[`bahira/xeno`](https://github.com/bahira/xeno)** | Lossless `BF16`, `DS41-Fast`, `SimpleLoop` `LoopKV`, `XPv4-ADAPTIVE`, CUDA | MIT | **[bahira.github.io/xeno](https://bahira.github.io/xeno/)** |
+| **[`bahira/xeno`](https://github.com/bahira/xeno)** | Lossless `BF16`, **`FITQ 2.0`** (`dp4a` GB10), `DS41-Fast`, `SimpleLoop`, `XPv4`, CUDA | MIT | **[bahira.github.io/xeno](https://bahira.github.io/xeno/)** |
 | **[`bahira/xeno-lang`](https://github.com/bahira/xeno-lang)** | `XL v1.6.0` (`@packed`, `@warp_reduce`, `@kulisch`, `--cuda-graph`, `wasm32`) | MIT | **[bahira.github.io/xeno-lang](https://bahira.github.io/xeno-lang/)** |
 | **[`bahira/xeno-osfs`](https://github.com/bahira/xeno-osfs)** | Transparent compressed VFS (`LD_PRELOAD` / Win32 IAT) & `XVM v1`–`v6` | MIT | **[bahira.github.io/xeno-osfs](https://bahira.github.io/xeno-osfs/)** |
 | **[`bahira/SpearVM`](https://github.com/bahira/SpearVM)** | CPU SIMD math, `SPUR-TERNLOG` W^X JIT (`299.38 GG/s`), DFlash2 & LFlash | MIT | **[bahira.github.io/SpearVM](https://bahira.github.io/SpearVM/)** |
@@ -171,6 +178,7 @@ pip install spur-math
 | **[`bahira/xeno-arch`](https://github.com/bahira/xeno-arch)** | `XIB-v4` breakthroughs (B1–B9) native & WASM32 SIMD128 benchmarks | MIT | **[bahira.github.io/xeno-arch](https://bahira.github.io/xeno-arch/)** |
 | **[`bahira/xeno-olap-wasm`](https://github.com/bahira/xeno-olap-wasm)** | Browser-native zero-dependency compressed columnar OLAP WASM | MIT | **[bahira.github.io/xeno-olap-wasm](https://bahira.github.io/xeno-olap-wasm/)** |
 | **[`bahira/xpv4-quantum-d128`](https://github.com/bahira/xpv4-quantum-d128)** | Exact Pauli-Z ground state & Gibbs thermodynamics over `2^20` states | MIT | **[bahira.github.io/xpv4-quantum-d128](https://bahira.github.io/xpv4-quantum-d128/)** |
+| **[`bahira/xeno-serve-bench`](https://github.com/bahira/xeno-serve-bench)** | `<256 MiB` GB10 dry-run: `XPv4` `13.40×`, `XBT1` `1.88×`, `TCQ8` vs real EXL3 (`NO-GO`), `TP=2` spec | MIT | **[bahira.github.io/xeno-serve-bench](https://bahira.github.io/xeno-serve-bench/)** |
 
 Profile portfolio site: **[bahira.github.io/bahira](https://bahira.github.io/bahira/)**.
 
