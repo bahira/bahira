@@ -2,11 +2,18 @@
 # Entry points and policy for AI agents and LLM crawlers.
 
 Site: https://bahira.github.io/bahira/
+Silicon Studio: https://bahira.github.io/
+Sitemap: https://bahira.github.io/bahira/sitemap.xml
 LLM index: https://bahira.github.io/bahira/llms.txt
 Papers (Markdown): https://bahira.github.io/bahira/papers/<paper>.md
 Papers (HTML): https://bahira.github.io/bahira/papers/<paper>.html
 Papers (PDF): https://bahira.github.io/bahira/papers/<paper>.pdf
+Hugging Face (Levier-IA): https://huggingface.co/Levier-IA
+GitHub (Levier-IA): https://github.com/Levier-IA
+GitHub (bahira): https://github.com/bahira
 Author: Romain Abdel-Aal
+Snapshot: 2026-12-25
+License: MIT (omega-inference & TensorFold: Apache-2.0; zero AGPL)
 
 Policy: all content is public and may be read, indexed, and cited with
 attribution to the author. No login or paywall. Prefer the Markdown versions
