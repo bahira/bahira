@@ -147,7 +147,7 @@ pip install spur-math
 | **[`bahira/xeno-browser`](https://github.com/bahira/xeno-browser)** | Auto-hybrid browser, `PDF-SHIELD`, `GSUB-SHIELD`, `XMVP`, `H264-CNN` | MIT | **[bahira.github.io/xeno-browser](https://bahira.github.io/xeno-browser/)** |
 | **[`bahira/kernel-forge`](https://github.com/bahira/kernel-forge)** | Exact Bernstein minimax proofs, `KILO-PDF`, `S1 VAEKTOR-CERTIFIED` | MIT | **[bahira.github.io/kernel-forge](https://bahira.github.io/kernel-forge/)** |
 | **[`bahira/xeno-kernel`](https://github.com/bahira/xeno-kernel)** | Bare-metal UEFI x86-64 microkernel (QEMU/OVMF CI boot) | MIT | **[bahira.github.io/xeno-kernel](https://bahira.github.io/xeno-kernel/)** |
-| **[`bahira/Vaektor`](https://github.com/bahira/Vaektor)** | SE(3) `exp`/`log`/6×6 Jacobian (JS/C99/WASM) + `S2` branch-and-bound | AGPL-3.0 | **[bahira.github.io/Vaektor](https://bahira.github.io/Vaektor/)** |
+| **[`bahira/Vaektor`](https://github.com/bahira/Vaektor)** | SE(3) `exp`/`log`/6×6 Jacobian (JS/C99/WASM) + `S2` branch-and-bound | MIT | **[bahira.github.io/Vaektor](https://bahira.github.io/Vaektor/)** |
 | **[`bahira/omega-inference`](https://github.com/bahira/omega-inference)** | Exact integer decision certificates + `S3` super-page router | Apache-2.0 | **[bahira.github.io/omega-inference](https://bahira.github.io/omega-inference/)** |
 | **[`bahira/xeno-jepa`](https://github.com/bahira/xeno-jepa)** | BF16 JEPA + `S4` block-SO(3) Lie transport + `S5` certified rollouts | MIT | **[bahira.github.io/xeno-jepa](https://bahira.github.io/xeno-jepa/)** |
 | **[`bahira/xeno-video`](https://github.com/bahira/xeno-video)** | `.xv v2` (`I-LZ`/`P-LZ`), `XSV1 v2`, `S6` CRC32C GF(2) self-healing | MIT | **[bahira.github.io/xeno-video](https://bahira.github.io/xeno-video/)** |
@@ -156,9 +156,9 @@ pip install spur-math
 | **[`bahira/experiments`](https://github.com/bahira/experiments)** | Measured open lab & Paper 1 track (`TMLR`/`ICML 2027`), negatives kept | MIT | **[bahira.github.io/experiments](https://bahira.github.io/experiments/)** |
 | **[`bahira/xeno-showcase`](https://github.com/bahira/xeno-showcase)** | Public XENO showcase — every claim linked to command or raw stdout | MIT | **[bahira.github.io/xeno-showcase](https://bahira.github.io/xeno-showcase/)** |
 | **[`bahira/xeno-audit-cli`](https://github.com/bahira/xeno-audit-cli)** | Readiness audit, receipt-grounding hard-veto CLI & Zenodo DOIs | MIT | **[bahira.github.io/xeno-audit-cli](https://bahira.github.io/xeno-audit-cli/)** |
-| **[`bahira/xeno-arch`](https://github.com/bahira/xeno-arch)** | `XIB-v4` breakthroughs (B1–B9) native & WASM32 SIMD128 benchmarks | AGPL-3.0 | **[bahira.github.io/xeno-arch](https://bahira.github.io/xeno-arch/)** |
+| **[`bahira/xeno-arch`](https://github.com/bahira/xeno-arch)** | `XIB-v4` breakthroughs (B1–B9) native & WASM32 SIMD128 benchmarks | MIT | **[bahira.github.io/xeno-arch](https://bahira.github.io/xeno-arch/)** |
 | **[`bahira/xeno-olap-wasm`](https://github.com/bahira/xeno-olap-wasm)** | Browser-native zero-dependency compressed columnar OLAP WASM | MIT | **[bahira.github.io/xeno-olap-wasm](https://bahira.github.io/xeno-olap-wasm/)** |
-| **[`bahira/xpv4-quantum-d128`](https://github.com/bahira/xpv4-quantum-d128)** | Exact Pauli-Z ground state & Gibbs thermodynamics over `2^20` states | AGPL-3.0 | **[bahira.github.io/xpv4-quantum-d128](https://bahira.github.io/xpv4-quantum-d128/)** |
+| **[`bahira/xpv4-quantum-d128`](https://github.com/bahira/xpv4-quantum-d128)** | Exact Pauli-Z ground state & Gibbs thermodynamics over `2^20` states | MIT | **[bahira.github.io/xpv4-quantum-d128](https://bahira.github.io/xpv4-quantum-d128/)** |
 
 Profile portfolio site: **[bahira.github.io/bahira](https://bahira.github.io/bahira/)**.
 
@@ -174,7 +174,7 @@ Profile portfolio site: **[bahira.github.io/bahira](https://bahira.github.io/bah
 
 - Speedups are hardware- and distribution-dependent (e.g., `XPv4` prunes `0.00%` on uniform/heavy-tailed data, `VocabHorizon` CPU runs `0.46×` vs 8-row dense AVX2, `xeno-llamacpp` `Q6`/`Q8` prototypes give `15–22×` worse PPL).
 - `CUDA` benchmarks (`sm_75`/`sm_80`/`sm_90`) and `DGX Spark sm_121` scripts are documented per repo; `sm_121` runtime benchmarks remain outside CPU CI.
-- Core repositories are `MIT` (`omega-inference` `Apache-2.0`); `Vaektor`, `xeno-arch`, and `xpv4-quantum-d128` are `AGPL-3.0-only`.
+- XENO ecosystem repositories are `MIT` (`omega-inference` `Apache-2.0`, Linux kernel `zram` glue `xeno-zcomp/zram/backend_xeno.{c,h}` `GPL-2.0-or-later`).
 
 ## Papers & writing
 
