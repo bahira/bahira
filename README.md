@@ -21,7 +21,7 @@
 [![Levier-IA GH](https://img.shields.io/badge/GitHub-Levier--IA-181717?logo=github&logoColor=white)](https://github.com/Levier-IA)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Sponsor-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/bahira)
 
-**[Live Portfolio (`bahira.github.io/bahira`)](https://bahira.github.io/bahira/)** · **[Silicon Studio (`bahira.github.io`)](https://bahira.github.io/)** · **[Christmas 2026 Release](#2026-12-25-christmas-release)** · **[Observatory (20 Sites)](#xeno-21-site-ecosystem-observatory)** · **[Papers](#papers--writing)** · **[Consulting](#consulting)**
+**[Live Portfolio (`bahira.github.io/bahira`)](https://bahira.github.io/bahira/)** · **[Silicon Studio (`bahira.github.io`)](https://bahira.github.io/)** · **[2026-12-26 GB10 & Synergies](#2026-12-26-update-gb10-sm_121-ultra-speed-v2-csa2--5-repo-synergies)** · **[Observatory (20 Sites)](#xeno-21-site-ecosystem-observatory)** · **[Papers](#papers--writing)** · **[Consulting](#consulting)**
 
 C99 / Rust / TypeScript / Python / Lean 4 &nbsp;·&nbsp; AVX2, NEON, WASM32 SIMD128 &amp; CUDA behind the same C ABI (`0x00040101u`) &nbsp;·&nbsp; zero external runtime dependencies
 
@@ -120,6 +120,13 @@ flowchart LR
 
 ---
 
+## 2026-12-26 Update: GB10 `sm_121` ULTRA-SPEED v2, `CSA2` & 5-Repo Synergies
+
+- **`bahira/xeno` (`f67ffe9`, PR #111 & #112):** GB10 `sm_121` standalone receipt **`GO=25 NO-GO=9 FAIL=0`** (`21/21` invariants, `zero_copy=0`, `Shmem` Δ `0.00 MiB`, `sha256: 35c85307...`) — `Q4-SPEAR GEMV 4K×4K B=1` **`1,412.92 GB/s`** (`9.651×`), `Fused Q4 SwiGLU` **`1,022.01 GB/s`** (`4.668×`), `b1_q4_us` `lm_head` **`893.66 GB/s`** (`4.650×`, `304.669 us`), `Q2-SPEAR` **`1,380.80 / 1,377.99 GB/s`**, `CSA2 448+64 Q4-SPEAR` **`368 B/tok`** (**`-37.0%`** KV UMA, **`+7.2%`** sparse `1.072×`, honest `NO-GO` on lossless `SplitZip-FP8 E4M3` `1.029×`).
+- **`bahira/xeno` (`b9bf7c1`):** Tesla T4 `sm_75` Receipts `(9)`/`(10)` **`26/26` PASS** — ULTRA-SPEED v2 Turbo **`335.45 tok/s`** (**`9.421×`** vs FP16 SDPA, `75%–100%` greedy agree), `MAX-SPEED` **`173.93 tok/s`** (`4.877×`, `100.0%` greedy agree).
+- **`bahira/xeno` (`96364f6`, `e275fc5`, `1b242b1`):** 5-repo clean-room synergies `S1–S4` (**`3953 checks, 0 fails`**: `THERMO-ATTN-CERT`, `Q2-H8-HADAMARD` `2.25 b/w` `10.08–10.12 dB`, `OMEGA-DYADIC-ENVELOPE`, `SPEAR-KV-SAR/DPCM8` `48.28 dB`), `Q2-H8` CUDA (`34/34` pytest, **`unverified_no_gpu`** pending GB10 cert), and the [2× DGX Spark `DeepSeek-V4.1-Flash` runbook](https://github.com/bahira/xeno/blob/main/docs/DGX_SPARK_2X_DSV41_AGENT_RUNBOOK.md).
+- **`bahira/superspear` (`a84f217`):** `40.06×` 4T Rust `evolve`, `6.62×–14.32×` IEEE C99 / BF16 RNE, 24-kernel 0-import WASM32 SIMD128 Pro pack & 15 MCP tools ([Master Infographic](https://bahira.github.io/superspear/#infographic)).
+
 ## 2026-12-25 Christmas Release
 
 - **`bahira/xeno-lang` (`3d2946e`):** First-class `@packed`, `@warp_reduce(16|32)`, `@kulisch`, `--cuda-graph`, and unified zero-import `wasm32 -msimd128` backend from a single verified `.xl` source (`204 passed, 1 skipped`, `5/5` CI green incl. real `nvcc 12.4.0` `sm_75`/`sm_80`/`sm_90`, `0 bytes spill`). Live Node.js 22 `tests/unified_primitives.xl`: `6,533 B`, `imports=0`, `12` exports; `simd_axpy_clamp`: Python `98,582.7 ns` | WASM32 `314.4 ns` | C `-O3` scalar `152.9 ns` | C `-O3 -march=native -ffast-math` `18.3 ns`; `kulisch_dot_f64` (`1e16+62-1e16`): naive Python `0.0` (wrong) | WASM32 `383.5 ns` (`62.0`) | C `-O3` scalar `320.6 ns` (`62.0`) | C `-O3 native+fastmath` `525.8 ns` (`62.0`).
@@ -168,7 +175,7 @@ Live-certified outside GitHub CPU CI on `1×` and `2×` NVIDIA DGX Spark (`GB10 
 | Repository | Layer | License | Live GitHub Pages |
 | :--- | :--- | :--- | :--- |
 | **[`bahira/bahira.github.io`](https://github.com/bahira/bahira.github.io)** | Central Silicon Studio Hub (14 zero-import WASMs, 10 workbenches) | MIT | **[bahira.github.io](https://bahira.github.io/)** |
-| **[`bahira/xeno`](https://github.com/bahira/xeno)** | Lossless `BF16`, **`FITQ 2.0`** (`dp4a` GB10), `DS41-Fast`, `SimpleLoop`, `XPv4`, CUDA | MIT | **[bahira.github.io/xeno](https://bahira.github.io/xeno/)** |
+| **[`bahira/xeno`](https://github.com/bahira/xeno)** | Lossless `BF16`, `FITQ 2.0`, `ULTRA-SPEED v2` (GB10 `1,412.9 GB/s`), `CSA2 368 B/tok`, `S1–S4` `Q2-H8`, CUDA | MIT | **[bahira.github.io/xeno](https://bahira.github.io/xeno/)** |
 | **[`bahira/xeno-lang`](https://github.com/bahira/xeno-lang)** | `XL v1.6.0` (`@packed`, `@warp_reduce`, `@kulisch`, `--cuda-graph`, `wasm32`) | MIT | **[bahira.github.io/xeno-lang](https://bahira.github.io/xeno-lang/)** |
 | **[`bahira/xeno-osfs`](https://github.com/bahira/xeno-osfs)** | Transparent compressed VFS (`LD_PRELOAD` / Win32 IAT) & `XVM v1`–`v6` | MIT | **[bahira.github.io/xeno-osfs](https://bahira.github.io/xeno-osfs/)** |
 | **[`bahira/SpearVM`](https://github.com/bahira/SpearVM)** | CPU SIMD math, `SPUR-TERNLOG` W^X JIT (`299.38 GG/s`), DFlash2 & LFlash | MIT | **[bahira.github.io/SpearVM](https://bahira.github.io/SpearVM/)** |
