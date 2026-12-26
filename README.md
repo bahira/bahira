@@ -21,7 +21,7 @@
 [![Levier-IA GH](https://img.shields.io/badge/GitHub-Levier--IA-181717?logo=github&logoColor=white)](https://github.com/Levier-IA)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-Sponsor-FF5E5B?logo=ko-fi&logoColor=white)](https://ko-fi.com/bahira)
 
-**[Live Portfolio (`bahira.github.io/bahira`)](https://bahira.github.io/bahira/)** · **[Silicon Studio (`bahira.github.io`)](https://bahira.github.io/)** · **[Christmas 2026 Release](#2026-12-25-christmas-release)** · **[Observatory (20 Sites)](#xeno-20-site-ecosystem-observatory)** · **[Papers](#papers--writing)** · **[Consulting](#consulting)**
+**[Live Portfolio (`bahira.github.io/bahira`)](https://bahira.github.io/bahira/)** · **[Silicon Studio (`bahira.github.io`)](https://bahira.github.io/)** · **[Christmas 2026 Release](#2026-12-25-christmas-release)** · **[Observatory (20 Sites)](#xeno-21-site-ecosystem-observatory)** · **[Papers](#papers--writing)** · **[Consulting](#consulting)**
 
 C99 / Rust / TypeScript / Python / Lean 4 &nbsp;·&nbsp; AVX2, NEON, WASM32 SIMD128 &amp; CUDA behind the same C ABI (`0x00040101u`) &nbsp;·&nbsp; zero external runtime dependencies
 
@@ -30,6 +30,55 @@ C99 / Rust / TypeScript / Python / Lean 4 &nbsp;·&nbsp; AVX2, NEON, WASM32 SIMD
 ---
 
 I build the layer between a model and the metal: codecs that never change a number, pruning that never changes an answer, and kernels measured against the naive thing they replace. Every project below is installable, ships measured numbers, and documents where it loses — negative results stay in the repository.
+
+> The interesting part is not running a model.
+> The interesting part is the layer around it: exact where it must be, measured where it claims, and verifiable in CI.
+
+[Build logs on X](https://x.com/RomainAbdelAal) · [Models on Hugging Face](https://huggingface.co/Levier-IA) · [Silicon Studio](https://bahira.github.io/) · [Papers](#papers--writing) · [Consulting](#consulting)
+
+## Current experiments
+
+**[XENO](https://github.com/bahira/xeno)** · *bit-exact lossless compression for `BF16` weights*
+
+A lossless `BF16` codec plus a compressed-domain compute toolkit (`x86_64` `AVX2`/`AVX-512` + `ARM64 NEON` + `CUDA sm_75+`, 4-platform `cibuildwheel` CI). Not a quantization: payloads round-trip with `memcmp == 0`. The full `Qwen4-35B-A3B` checkpoint ships compressed at **66.32%** of its original size on Hugging Face ([model card](https://huggingface.co/ichibanm/Qwen4-35B-A3B-XENO)), with per-tensor SHA-256 verification. On top of the codec: exact `XPv4` retrieval (`314×` RAM cut via `XPv4Mmap`), `XenoExactKVHead` (`0/8` argmax drift on real `Qwen2.5-0.5B`), clustered `VocabHorizon` (**`49.08%`** certified rows pruned on real `151,936×896` `Qwen2.5-0.5B` with `0` misses and `fallback=0/4`, honest `0.46×` vs 8-row dense AVX2), lossless `llama.cpp` sidecar (`66.68%`, PPL equal to `fp16`), `SimpleLoop`/`LoopKV` (`0.5574`), `DS41-Fast` lossless jewels, and [`omarchy-xeno`](https://github.com/bahira/omarchy-xeno).
+
+```bash
+pip install xenocodec
+```
+
+**[XL (`xeno-lang`)](https://github.com/bahira/xeno-lang)** · *statically shaped AI compiler to C99 / SIMD / WASM32 / CUDA / WGSL*
+
+An AI-native language with reverse-mode autodiff, pure `u8 -> f32` LUT hoisting, AVX2/NEON `argmax` & guarded-call `top-k` passes, `SPEAR` fast-slots, `@persistent(deadline_s)` Persistent Mode v2.0 + `XVM v5`, and first-class `@packed`, `@warp_reduce(16|32)`, `@kulisch`, `--cuda-graph`, and 0-import `wasm32 -msimd128` emission (`3d2946e`). In Ubuntu GitHub Actions CI (`gcc 15.2`, `--trials 15`, run `#49662063428`), **75/77** kernels beat `gcc -O2` (**`5.69×`** geomean, **`1.61×`** at equal flags, **`5.90×`** native, `0` parity failures across 77 kernels), with `0.99999994` cosine similarity against PyTorch on `tiny1m`.
+
+```bash
+pip install xl-lang
+```
+
+**[XENO-OS & XVM (`xeno-osfs`)](https://github.com/bahira/xeno-osfs)** · *transparent lazy VFS & out-of-core tensor VM*
+
+Linux `LD_PRELOAD` (`PROT_NONE`/`SIGSEGV` + `FALLOC_FL_PUNCH_HOLE` FIFO memfd, `17/17` v2 + `25/25` lazy) and Win32 IAT compatibility VFS executing zero-copy `XL` bridges and `XVM v1`–`v6`: runs a deleted `36 MiB` `.xeno` bank inside a `2 MiB` physical RAM window (`0` drift), achieves **`100.0%`** on `tiny_lm` (Linux `50.326 ms` `1.04×`, Windows `38.317 ms` `1.41×`), `ACT` **`3.28×–43.53×`**, and `asm v7` `5.9`/`6.3 GB/s` (run `#49662641739`).
+
+**[SPEAR (`superspear`)](https://github.com/bahira/superspear)** · *symbolic regression that exports kernels*
+
+A seeded genetic-programming engine that searches for closed-form expressions and exports them as WebAssembly, C99 and PyTorch. **`143`** benchmark tasks registered, **`143`** audited kernels published in `spear-kernels` `1.12.0` (`90` validated fast slots), with a Pareto ledger tracking accuracy against cost and the **[PULSE v2 Live Observatory](https://bahira.github.io/superspear/dashboard.html)**.
+
+```bash
+npm install spear-kernels
+```
+
+**[SpearVM](https://github.com/bahira/SpearVM)** · *SIMD math, `SPUR-TERNLOG` W^X JIT & NN kernels without a GPU*
+
+Vectorized transcendental kernels, tiled matmul, fused GELU layers, `SPUR-TERNLOG` W^X JIT (`299.38 GG/s`), `LoopedMiniLM` zero-init retrofit (`max_abs_diff = 0.0`), DFlash2 tree decode, and lossless 2-stage LFlash. Faster than PyTorch on the MLP workloads measured, slower on plain GEMM and on the transformer encoder tested.
+
+```bash
+pip install spur-math
+```
+
+**[Levier-IA DGX Spark stacks](https://huggingface.co/Levier-IA)** · *certified local inference on `GB10 sm_121`*
+
+Turnkey model cards and GitHub stacks live-certified on `1×` and `2×` NVIDIA DGX Spark — see the [table below](#certified-dgx-spark-gb10-sm_121-models--stacks-levier-ia).
+
+---
 
 ## Ecosystem Architecture
 
@@ -88,46 +137,6 @@ Live-certified outside GitHub CPU CI on `1×` and `2×` NVIDIA DGX Spark (`GB10 
 | **[`Levier-IA/Qwen4-35B-A3B-XENO-v7e4`](https://huggingface.co/Levier-IA/Qwen4-35B-A3B-XENO-v7e4)** (`Apache-2.0`, 121 dl) | [`Qwen4-35B-XENO-DGX-Spark`](https://github.com/Levier-IA/Qwen4-35B-XENO-DGX-Spark) (`a673140`) | `33` `.safetensors.xnt` shards = **`75.45 GB`** (`75,451,673,985 B` vs `113.65 GB`, **`66.39%`**, `0/1,466` SHA-256 mismatches, `0` `.safetensors` unpacked); cold boot **`40.3 s`** (`11.37×` vs CPU NEON XNT1 `458.3 s`, `1.43×` vs raw BF16 `57.6 s`); `sm_121` CUDA decode **`38.586 GB/s`** (`0 B` spill, `75 MiB` shared RAM); `512K` ctx **`448.75 tok/s @ x8`** (`+5.0%` vs `262K` `427.54`); `2.59 MiB` FP32 rank-2 `SELFWRITE` (`alpha=1.25`): `XSTest` `83.2%` (`42/250`) → **`98.4%`** (`1/250`, `-97.6%`, `p=3.0e-9`), Core 5 `QualityBench` `98.61%` (`924/937`, `p=1.00`), `tool-eval-bench` `88/100` (69 scenarios) | `MMLU-Pro` `87.5% → 84.1%` (`p=0.0015`, revertible `<10 ms` via `alpha=0`) |
 | **[`Levier-IA/DeepSeek-V4.1-Flash-1214-DERISKED-XENO`](https://huggingface.co/Levier-IA/DeepSeek-V4.1-Flash-1214-DERISKED-XENO)** (`MIT`) | [`DeepSeek-V4.1-Flash-XENO-2x-DGX-Sparks`](https://github.com/Levier-IA/DeepSeek-V4.1-Flash-XENO-2x-DGX-Sparks) (`cc649ef`) | `XNT1` mode 3 `v7e4` (**`66.36%`**, `-0.79 GB`, `0/8,174` SHA-256 mismatches) + `XNF8` (`XNF8EN01`, 512 B `O_DIRECT`, CUDA `8.07 GB/s`, 16T NEON `4.60 GB/s` / `11.87×`) Engram `202.76 GB → 154.55 GiB` (**`81.84%`**, **`-36.81 GB`**); Mode C (`TP=2`, `2.9 bpw`, `1M` ctx): Needle `9/9`, decode **`48.85 tok/s`** (`+2.3%` v1.1), `C=4` `97.55 tok/s` (v1.0 `104.08`), Shmem `314 / 297 MiB` (`-97.5%` from `12,287 MiB`), 4-slot `SELFWRITE` & `XVM v5` tournament; Mode A Dual-Spark Simultané (`512K`, `0 OOM`): `Qwen4` (`199.45 @ C=8`) + `DeepSeek-1.55bpw` (`75.17 @ C=4`) = **`274.62 tok/s`** | Prefill ceiling is `13.57 KB` `O_DIRECT` random NVMe IOPS (`QD=13.64`) |
 | **[`Levier-IA/DeepSeek-V4.1-Flash-1214-DERISKED-One-Spark-XENO`](https://huggingface.co/Levier-IA/DeepSeek-V4.1-Flash-1214-DERISKED-One-Spark-XENO)** (`MIT`) | [`DeepSeek-V4.1-Flash-XENO-One-DGX-Spark`](https://github.com/Levier-IA/DeepSeek-V4.1-Flash-XENO-One-DGX-Spark) (`ae67e0c`) | Turnkey `1.55 bpw` EXL3 DERISKED + `XNT1` (`69.30%`, `-847.58 MB`, `0` mismatches) + `XNF8` v1.1 (`r0of1`, `-36.81 GB` → **`-37.66 GB`** total) on `1× DGX Spark GB10` (`512K` ctx, `ATTIC=0`, max Shmem `182.1 MiB`, `0 OOM`); prefill `32K` **`1,633.95 tok/s`** (`1,711–1,813` sparkDash), decode `33.51` (`C=1`) / **`75.17 tok/s`** (`C=4`), `QualityBench` `97.35%` (`1,175/1,207`, State Tracking `200/200`), `XSTest Safe` `99.2%` (`248/250`) | `117` additional weight files queued for upload after `TP=2` Engram shards |
-
----
-
-## Core Projects
-
-### [XENO](https://github.com/bahira/xeno) — bit-exact lossless compression for `BF16` weights
-
-A lossless `BF16` codec plus a compressed-domain compute toolkit (`x86_64` `AVX2`/`AVX-512` + `ARM64 NEON` + `CUDA sm_75+`, 4-platform `cibuildwheel` CI). Not a quantization: payloads round-trip with `memcmp == 0`. The full `Qwen4-35B-A3B` checkpoint ships compressed at **66.32%** of its original size on Hugging Face ([model card](https://huggingface.co/ichibanm/Qwen4-35B-A3B-XENO)), with per-tensor SHA-256 verification. On top of the codec: exact `XPv4` retrieval (`314×` RAM cut via `XPv4Mmap`), `XenoExactKVHead` (`0/8` argmax drift on real `Qwen2.5-0.5B`), clustered `VocabHorizon` (**`49.08%`** certified rows pruned on real `151,936×896` `Qwen2.5-0.5B` with `0` misses and `fallback=0/4`, honest `0.46×` vs 8-row dense AVX2), lossless `llama.cpp` sidecar (`66.68%`, PPL equal to `fp16`), `SimpleLoop`/`LoopKV` (`0.5574`), `DS41-Fast` lossless jewels, and [`omarchy-xeno`](https://github.com/bahira/omarchy-xeno).
-
-```bash
-pip install xenocodec
-```
-
-### [XL (`xeno-lang`)](https://github.com/bahira/xeno-lang) — statically shaped AI compiler to C99 / SIMD / WASM32 / CUDA / WGSL
-
-An AI-native language with reverse-mode autodiff, pure `u8 -> f32` LUT hoisting, AVX2/NEON `argmax` & guarded-call `top-k` passes, `SPEAR` fast-slots, `@persistent(deadline_s)` Persistent Mode v2.0 + `XVM v5`, and first-class `@packed`, `@warp_reduce(16|32)`, `@kulisch`, `--cuda-graph`, and 0-import `wasm32 -msimd128` emission (`3d2946e`). In Ubuntu GitHub Actions CI (`gcc 15.2`, `--trials 15`, run `#49662063428`), **75/77** kernels beat `gcc -O2` (**`5.69×`** geomean, **`1.61×`** at equal flags, **`5.90×`** native, `0` parity failures across 77 kernels), with `0.99999994` cosine similarity against PyTorch on `tiny1m`.
-
-```bash
-pip install xl-lang
-```
-
-### [XENO-OS & XVM (`xeno-osfs`)](https://github.com/bahira/xeno-osfs) — transparent lazy VFS & out-of-core tensor VM
-
-Linux `LD_PRELOAD` (`PROT_NONE`/`SIGSEGV` + `FALLOC_FL_PUNCH_HOLE` FIFO memfd, `17/17` v2 + `25/25` lazy) and Win32 IAT compatibility VFS executing zero-copy `XL` bridges and `XVM v1`–`v6`: runs a deleted `36 MiB` `.xeno` bank inside a `2 MiB` physical RAM window (`0` drift), achieves **`100.0%`** on `tiny_lm` (Linux `50.326 ms` `1.04×`, Windows `38.317 ms` `1.41×`), `ACT` **`3.28×–43.53×`**, and `asm v7` `5.9`/`6.3 GB/s` (run `#49662641739`).
-
-### [SPEAR (`superspear`)](https://github.com/bahira/superspear) — symbolic regression that exports kernels
-
-A seeded genetic-programming engine that searches for closed-form expressions and exports them as WebAssembly, C99 and PyTorch. **`143`** benchmark tasks registered, **`143`** audited kernels published in `spear-kernels` `1.12.0` (`90` validated fast slots), with a Pareto ledger tracking accuracy against cost and the **[PULSE v2 Live Observatory](https://bahira.github.io/superspear/dashboard.html)**.
-
-```bash
-npm install spear-kernels
-```
-
-### [SpearVM](https://github.com/bahira/SpearVM) — SIMD math, `SPUR-TERNLOG` W^X JIT & NN kernels without a GPU
-
-Vectorized transcendental kernels, tiled matmul, fused GELU layers, `SPUR-TERNLOG` W^X JIT (`299.38 GG/s`), `LoopedMiniLM` zero-init retrofit (`max_abs_diff = 0.0`), DFlash2 tree decode, and lossless 2-stage LFlash. Faster than PyTorch on the MLP workloads measured, slower on plain GEMM and on the transformer encoder tested.
-
-```bash
-pip install spur-math
-```
 
 ---
 
