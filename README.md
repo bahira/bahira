@@ -7,7 +7,7 @@
 **CPU-side numerical infrastructure: lossless `BF16` compression, exact pruning, SIMD/GPU compilers, and proof-carrying verification.**
 
 [![Zenodo](https://zenodo.org/badge/DOI/10.5281/zenodo.25125516.svg)](https://doi.org/10.5281/zenodo.25125516)
-[![XL v2.6.0](https://img.shields.io/badge/XL-v2.6.0%20single--source-3fb950?logo=github)](https://github.com/bahira/xeno-lang)
+[![XL v2.6.1](https://img.shields.io/badge/XL-v2.6.1%20single--source-3fb950?logo=github)](https://github.com/bahira/xeno-lang)
 [![XENO-OSFS v0.2.0](https://img.shields.io/badge/XENO--OSFS-v0.2.0%20XVM%20v6-58a6ff?logo=github)](https://github.com/bahira/xeno-osfs)
 [![Observatory](https://img.shields.io/badge/Observatory-20--Site%20Parity-22c55e?logo=github)](https://bahira.github.io/)
 [![WASM32](https://img.shields.io/badge/WASM32-0--Import%20196.2%20KB-6fe7d2)](https://bahira.github.io/)
@@ -48,7 +48,7 @@ pip install xenocodec
 
 **[XL (`xeno-lang`)](https://github.com/bahira/xeno-lang)** · *statically shaped AI compiler to C99 / SIMD / WASM32 / CUDA / WGSL*
 
-An AI-native language (**`v2.6.0`**, PyPI [`xl-lang`](https://pypi.org/project/xl-lang/), Release `v2.6.0`) with reverse-mode autodiff, pure `u8 -> f32` LUT hoisting, AVX2/NEON `argmax` & guarded-call `top-k` passes, `SPEAR` fast-slots, `@persistent(deadline_s)` Persistent Mode v2.0 + `XVM v5`, `@packed`, `@warp_reduce(16|32)`, `@kulisch`, `--cuda-graph`, and 0-import `wasm32 -msimd128` emission. Ships **XENO-MIND** (`runtime/xl_se3_planner.h`, `QUBO N<=256`, `Block-SO(3)` RevNet, GPR-only `tANS-11`, `CertStop-K` loop), zero-dep `xl-mind` CLI & `xl-mind-mcp` stdio MCP `2025-06-18` server (**11 tools** incl. `xl_mind_plan_se3`, `smithery.yaml`), `xeno_qubo_bnb.wasm` (`10,058 B`, `0` imports, `SIMD128` → [QUBO](https://bahira.github.io/xeno-lang/xeno_qubo_solver.html)), certified `SE(3)+QUBO` 3D planner (`xeno_se3_planner.wasm` 0-import WASM32 SIMD128, `12/12` certified, `K=500` `ortho=6.84e-15` → [SE(3)](https://bahira.github.io/xeno-lang/xeno_se3_planner.html)), `proofs/XenoMind.lean` (`Lean 4.16.0`, `65` theorems, `0 sorry / 0 axiom / 0 Mathlib`), offline pure-JS Ed25519 receipt verifier ([Verifier](https://bahira.github.io/xeno-lang/xeno_receipt_verifier.html)), and the **`14.6 KiB` 0-import Fiat-Shamir WASM PoT v2 demo** ([live](https://bahira.github.io/xeno-lang/xeno_mind_demo.html)) on redesigned zero-CDN Swiss Carbon/Copper Pages. In Ubuntu GitHub Actions CI (`gcc 15.2`, `--trials 15`, run `#49662063428`), **75/77** kernels beat `gcc -O2` (**`5.69×`** geomean, **`1.61×`** at equal flags, **`5.90×`** native, `0` parity failures across 77 kernels), with `0.99999994` cosine similarity against PyTorch on `tiny1m`.
+An AI-native language (**`v2.6.1`**, PyPI [`xl-lang`](https://pypi.org/project/xl-lang/), Release `v2.6.1`) with reverse-mode autodiff, pure `u8 -> f32` LUT hoisting, AVX2/NEON `argmax` & guarded-call `top-k` passes, `SPEAR` fast-slots, `@persistent(deadline_s)` Persistent Mode v2.0 + `XVM v5`, `@packed`, `@warp_reduce(16|32)`, `@kulisch`, `--cuda-graph`, and 0-import `wasm32 -msimd128` emission. Ships **XENO-MIND** (`runtime/xl_se3_planner.h`, `QUBO N<=256`, `Block-SO(3)` RevNet, GPR-only `tANS-11`, `CertStop-K` loop), clean-room stdlib kernels `lib/dice_bole.xl` + `lib/anchorkv_dp.xl`, zero-dep `xl-mind` CLI & `xl-mind-mcp` stdio MCP `2025-06-18` server (**11 tools** incl. `xl_mind_plan_se3`, `smithery.yaml`), `xeno_qubo_bnb.wasm` (`10,058 B`, `0` imports, `SIMD128` → [QUBO](https://bahira.github.io/xeno-lang/xeno_qubo_solver.html)), certified `SE(3)+QUBO` 3D planner (`xeno_se3_planner.wasm` 0-import WASM32 SIMD128, `12/12` certified, `K=500` `ortho=6.84e-15` → [SE(3)](https://bahira.github.io/xeno-lang/xeno_se3_planner.html)), `proofs/XenoMind.lean` (`Lean 4.16.0`, `97` theorems, `0 sorry / 0 axiom / 0 Mathlib`), offline pure-JS Ed25519 receipt verifier ([Verifier](https://bahira.github.io/xeno-lang/xeno_receipt_verifier.html)), and the **`14.6 KiB` 0-import Fiat-Shamir WASM PoT v2 demo** ([live](https://bahira.github.io/xeno-lang/xeno_mind_demo.html)) on redesigned zero-CDN Swiss Carbon/Copper Pages. In Ubuntu GitHub Actions CI (`gcc 15.2`, `--trials 15`, run `#49662063428`), **75/77** kernels beat `gcc -O2` (**`5.69×`** geomean, **`1.61×`** at equal flags, **`5.90×`** native, `0` parity failures across 77 kernels), with `0.99999994` cosine similarity against PyTorch on `tiny1m`.
 
 ```bash
 pip install xl-lang
@@ -85,7 +85,7 @@ Turnkey model cards and GitHub stacks live-certified on `1×` and `2×` NVIDIA D
 ```mermaid
 flowchart LR
     subgraph COMP["Compilers & Symbolic Synthesis"]
-        XL["xeno-lang (XL v2.6.0)<br/>XENO-MIND · SE(3)+QUBO WASM<br/>11-tool MCP · 65 Lean 4 thms"]
+        XL["xeno-lang (XL v2.6.1)<br/>XENO-MIND · SE(3)+QUBO WASM<br/>11-tool MCP · 97 Lean 4 thms"]
         SP["superspear (SPEAR)<br/>143 audited kernels · 90 fast slots"]
         KF["kernel-forge<br/>Bernstein minimax proofs"]
     end
@@ -119,6 +119,12 @@ flowchart LR
 ```
 
 ---
+
+## 2027-01-02 Update: DICE/Bole, AnchorKV, FragPack, Async L4 & Zero-Patch `ggml v1.0.0` Plugin
+
+- **`bahira/xeno` (`d7c6fe0`, CI [`53285699238`](https://github.com/bahira/xeno/actions/runs/53285699238)):** Clean-room counter-based SplitMix64 **DICE** Gumbel-Max PRNG (`core/xeno_dflash_tree.h`, bit-exact with `xeno-lang/lib/dice_bole.xl`), **Bole** read-only parallel DeltaNet tree verify/commit (`0.0` sibling leak, AVX2/scalar/OpenMP/NumPy), **AnchorKV** Propositions 1–3 + bit-exact `AnchorKVSessionVault` cascade replay (`xeno_py/xeno_py/anchorkv.py`), LoomKV **`FragPack`** lane-ordered lossless BF16 + fused decode attention (`core/xeno_zipkv.h`), and **`XenoAsyncLengthRing` / `AsyncL4StorePipeline`** (`core/xeno_engram_async.h`, `xeno_py/xeno_py/hkv_tier.py`). CMake Release AVX2 `5/5`, scalar `-DXENO_FORCE_SCALAR=1 -DNDEBUG -Werror` `4/4`, pytest `56 passed, 1 skipped`, `ZERO_TORCH_OK`.
+- **`bahira/xeno-lang` (`ba3f1f7`, CI [`53285697005`](https://github.com/bahira/xeno-lang/actions/runs/53285697005)):** Added clean-room stdlib kernels `lib/dice_bole.xl` (6 `@export @no_alloc @no_io @pure` kernels) and `lib/anchorkv_dp.xl` (4 `@export @no_alloc @no_io` kernels, exact `O(k·L²)` DP planner); verified across C99 `-Wall -Wextra -Werror`, `wasm32-simd128`, `arm64-neon`, `sanitizers`, and `Shift-Left Gate` (`21 passed, 3 skipped, 17 subtests passed`).
+- **`bahira/xeno-llamacpp` (`226d3e6`, `60aa8b4`, CI [`53286332602`](https://github.com/bahira/xeno-llamacpp/actions/runs/53286332602)):** Added zero-patch **`ggml v1.0.0`** dynamic backend plugin (`backends/ggml-xeno/`, `B2`/`B243`/`T3`) + `.github/workflows/ggml-v1-plugin.yml`.
 
 ## 2026-12-26 Update: GB10 `sm_121` ULTRA-SPEED v2, `CSA2` & 5-Repo Synergies
 
@@ -177,7 +183,7 @@ Live-certified outside GitHub CPU CI on `1×` and `2×` NVIDIA DGX Spark (`GB10 
 | :--- | :--- | :--- | :--- |
 | **[`bahira/bahira.github.io`](https://github.com/bahira/bahira.github.io)** | Central Silicon Studio Hub (14 zero-import WASMs, 10 workbenches) | MIT | **[bahira.github.io](https://bahira.github.io/)** |
 | **[`bahira/xeno`](https://github.com/bahira/xeno)** | Lossless `BF16`, `FITQ 2.0`, `ULTRA-SPEED v2` (GB10 `1,412.9 GB/s`), `CSA2 368 B/tok`, `S1–S4` `Q2-H8`, CUDA | MIT | **[bahira.github.io/xeno](https://bahira.github.io/xeno/)** |
-| **[`bahira/xeno-lang`](https://github.com/bahira/xeno-lang)** | `XL v2.6.0` (`XENO-MIND`, 11-tool `xl-mind-mcp` incl. `xl_mind_plan_se3` + `smithery.yaml`, `xeno_qubo_bnb.wasm` `10,058 B`, `xeno_se3_planner.wasm` `12/12` `K=500` `ortho=6.84e-15`, `65` Lean 4.16.0 thms `0 sorry/0 axiom`, Ed25519 verifier) | MIT | **[bahira.github.io/xeno-lang](https://bahira.github.io/xeno-lang/)** · **[QUBO](https://bahira.github.io/xeno-lang/xeno_qubo_solver.html)** · **[SE(3)](https://bahira.github.io/xeno-lang/xeno_se3_planner.html)** · **[PoT v2](https://bahira.github.io/xeno-lang/xeno_mind_demo.html)** · **[Verifier](https://bahira.github.io/xeno-lang/xeno_receipt_verifier.html)** |
+| **[`bahira/xeno-lang`](https://github.com/bahira/xeno-lang)** | `XL v2.6.1` (`XENO-MIND`, `dice_bole.xl` + `anchorkv_dp.xl`, 11-tool `xl-mind-mcp` incl. `xl_mind_plan_se3` + `smithery.yaml`, `xeno_qubo_bnb.wasm` `10,058 B`, `xeno_se3_planner.wasm` `12/12` `K=500` `ortho=6.84e-15`, `97` Lean 4.16.0 thms `0 sorry/0 axiom`, Ed25519 verifier) | MIT | **[bahira.github.io/xeno-lang](https://bahira.github.io/xeno-lang/)** · **[QUBO](https://bahira.github.io/xeno-lang/xeno_qubo_solver.html)** · **[SE(3)](https://bahira.github.io/xeno-lang/xeno_se3_planner.html)** · **[PoT v2](https://bahira.github.io/xeno-lang/xeno_mind_demo.html)** · **[Verifier](https://bahira.github.io/xeno-lang/xeno_receipt_verifier.html)** |
 | **[`bahira/xeno-osfs`](https://github.com/bahira/xeno-osfs)** | Transparent compressed VFS (`LD_PRELOAD` / Win32 IAT) & `XVM v1`–`v6` | MIT | **[bahira.github.io/xeno-osfs](https://bahira.github.io/xeno-osfs/)** |
 | **[`bahira/SpearVM`](https://github.com/bahira/SpearVM)** | CPU SIMD math, `SPUR-TERNLOG` W^X JIT (`299.38 GG/s`), DFlash2 & LFlash | MIT | **[bahira.github.io/SpearVM](https://bahira.github.io/SpearVM/)** |
 | **[`bahira/xeno-browser`](https://github.com/bahira/xeno-browser)** | Auto-hybrid browser, `PDF-SHIELD`, `GSUB-SHIELD`, `XMVP`, `H264-CNN` | MIT | **[bahira.github.io/xeno-browser](https://bahira.github.io/xeno-browser/)** |
