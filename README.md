@@ -60,7 +60,7 @@ Linux `LD_PRELOAD` (`PROT_NONE`/`SIGSEGV` + `FALLOC_FL_PUNCH_HOLE` FIFO memfd, `
 
 **[SPEAR (`superspear`)](https://github.com/bahira/superspear)** · *symbolic regression that exports kernels*
 
-A seeded genetic-programming engine that searches for closed-form expressions and exports them as WebAssembly, C99 and PyTorch. **`143`** benchmark tasks registered, **`143`** audited kernels published in `spear-kernels` `1.12.0` (`90` validated fast slots), with a Pareto ledger tracking accuracy against cost and the **[PULSE v2 Live Observatory](https://bahira.github.io/superspear/dashboard.html)**.
+A seeded genetic-programming engine that searches for closed-form expressions and exports them as WebAssembly, C99 and PyTorch. **`143`** benchmark tasks registered, **`143`** audited kernels published in `spear-kernels` `1.12.2` (`79` validated fast slots), with a Pareto ledger tracking accuracy against cost and the **[PULSE v2 Live Observatory](https://bahira.github.io/superspear/dashboard.html)**.
 
 ```bash
 npm install spear-kernels
@@ -86,7 +86,7 @@ Turnkey model cards and GitHub stacks live-certified on `1×` and `2×` NVIDIA D
 flowchart LR
     subgraph COMP["Compilers & Symbolic Synthesis"]
         XL["xeno-lang (XL v2.6.1)<br/>XENO-MIND · SE(3)+QUBO WASM<br/>11-tool MCP · 97 Lean 4 thms"]
-        SP["superspear (SPEAR)<br/>143 audited kernels · 90 fast slots"]
+        SP["superspear (SPEAR)<br/>143 audited kernels · 79 fast slots"]
         KF["kernel-forge<br/>Bernstein minimax proofs"]
     end
     subgraph CORE["Lossless Core, Memory & Media"]
@@ -132,7 +132,7 @@ flowchart LR
 - **`bahira/xeno` (`b9bf7c1`):** Tesla T4 `sm_75` Receipts `(9)`/`(10)` **`26/26` PASS** — ULTRA-SPEED v2 Turbo **`335.45 tok/s`** (**`9.421×`** vs FP16 SDPA, `75%–100%` greedy agree), `MAX-SPEED` **`173.93 tok/s`** (`4.877×`, `100.0%` greedy agree).
 - **`bahira/xeno` (`96364f6`, `a39da66`, PR #113):** 5-repo clean-room synergies `S1–S4` (**`3953 checks, 0 fails`**: `THERMO-ATTN-CERT`, `Q2-H8-HADAMARD` `2.25 b/w` `10.08–10.12 dB`, `OMEGA-DYADIC-ENVELOPE`, `SPEAR-KV-SAR/DPCM8` `48.28 dB`), `Q2-H8` CUDA Phase 1 GB10 diagnostic archived (`34/34` pytest, `4K×4K 1,094 GB/s`, `lm_head 1,006.1 GB/s`, `EQ cos=0.9703`, honest L2-warm `SwiGLU 0.753× NO-GO` → **`unverified_no_gpu` retained**), and the [2× DGX Spark `DeepSeek-V4.1-Flash` runbook](https://github.com/bahira/xeno/blob/main/docs/DGX_SPARK_2X_DSV41_AGENT_RUNBOOK.md).
 - **`bahira/xeno-osfs` (`bab76ee`, PR #9):** `XVM v6` GB10 `sm_121` certified (`zero_copy=0`, `XVM-V6-DGX-SPARK: ALL CHECKS PASS`): **`Q2-H8 580.2`** / **`XBT1 555.1`** / **`Q4-SPEAR 546.8 eff-GB/s`**, `B9 0.00e+00`, `B4 3/3 healed`, `B6 EXACT`, and **`30/30` lazy `aarch64`** (`O_TMPFILE` + `SPEAR-SAR`).
-- **`bahira/superspear` (`a84f217`):** `40.06×` 4T Rust `evolve`, `6.62×–14.32×` IEEE C99 / BF16 RNE, 24-kernel 0-import WASM32 SIMD128 Pro pack & 15 MCP tools ([Master Infographic](https://bahira.github.io/superspear/#infographic)).
+- **`bahira/superspear` (`a84f217`):** `40.06×` 4T Rust `evolve`, `6.62×–14.32×` IEEE C99 / BF16 RNE, 24-kernel 0-import WASM32 SIMD128 Pro pack & 18 MCP tools ([Master Infographic](https://bahira.github.io/superspear/#infographic)).
 
 ## 2026-12-25 Christmas Release
 
@@ -150,7 +150,7 @@ Live-certified outside GitHub CPU CI on `1×` and `2×` NVIDIA DGX Spark (`GB10 
 | :--- | :--- | :--- | :--- |
 | **[`Levier-IA/Qwen4-35B-A3B-XENO-v7e4`](https://huggingface.co/Levier-IA/Qwen4-35B-A3B-XENO-v7e4)** (`Apache-2.0`, 121 dl) | [`Qwen4-35B-XENO-DGX-Spark`](https://github.com/Levier-IA/Qwen4-35B-XENO-DGX-Spark) (`a673140`) | `33` `.safetensors.xnt` shards = **`75.45 GB`** (`75,451,673,985 B` vs `113.65 GB`, **`66.39%`**, `0/1,466` SHA-256 mismatches, `0` `.safetensors` unpacked); cold boot **`40.3 s`** (`11.37×` vs CPU NEON XNT1 `458.3 s`, `1.43×` vs raw BF16 `57.6 s`); `sm_121` CUDA decode **`38.586 GB/s`** (`0 B` spill, `75 MiB` shared RAM); `512K` ctx **`448.75 tok/s @ x8`** (`+5.0%` vs `262K` `427.54`); `2.59 MiB` FP32 rank-2 `SELFWRITE` (`alpha=1.25`): `XSTest` `83.2%` (`42/250`) → **`98.4%`** (`1/250`, `-97.6%`, `p=3.0e-9`), Core 5 `QualityBench` `98.61%` (`924/937`, `p=1.00`), `tool-eval-bench` `88/100` (69 scenarios) | `MMLU-Pro` `87.5% → 84.1%` (`p=0.0015`, revertible `<10 ms` via `alpha=0`) |
 | **[`Levier-IA/DeepSeek-V4.1-Flash-1214-DERISKED-XENO`](https://huggingface.co/Levier-IA/DeepSeek-V4.1-Flash-1214-DERISKED-XENO)** (`MIT`) | [`DeepSeek-V4.1-Flash-XENO-2x-DGX-Sparks`](https://github.com/Levier-IA/DeepSeek-V4.1-Flash-XENO-2x-DGX-Sparks) (`cc649ef`) | `XNT1` mode 3 `v7e4` (**`66.36%`**, `-0.79 GB`, `0/8,174` SHA-256 mismatches) + `XNF8` (`XNF8EN01`, 512 B `O_DIRECT`, CUDA `8.07 GB/s`, 16T NEON `4.60 GB/s` / `11.87×`) Engram `202.76 GB → 154.55 GiB` (**`81.84%`**, **`-36.81 GB`**); Mode C (`TP=2`, `2.9 bpw`, `1M` ctx): Needle `9/9`, decode **`48.85 tok/s`** (`+2.3%` v1.1), `C=4` `97.55 tok/s` (v1.0 `104.08`), Shmem `314 / 297 MiB` (`-97.5%` from `12,287 MiB`), 4-slot `SELFWRITE` & `XVM v5` tournament; Mode A Dual-Spark Simultané (`512K`, `0 OOM`): `Qwen4` (`199.45 @ C=8`) + `DeepSeek-1.55bpw` (`75.17 @ C=4`) = **`274.62 tok/s`** | Prefill ceiling is `13.57 KB` `O_DIRECT` random NVMe IOPS (`QD=13.64`) |
-| **[`Levier-IA/DeepSeek-V4.1-Flash-1214-DERISKED-One-Spark-XENO`](https://huggingface.co/Levier-IA/DeepSeek-V4.1-Flash-1214-DERISKED-One-Spark-XENO)** (`MIT`) | [`DeepSeek-V4.1-Flash-XENO-One-DGX-Spark`](https://github.com/Levier-IA/DeepSeek-V4.1-Flash-XENO-One-DGX-Spark) (`ae67e0c`) | Turnkey `1.55 bpw` EXL3 DERISKED + `XNT1` (`69.30%`, `-847.58 MB`, `0` mismatches) + `XNF8` v1.1 (`r0of1`, `-36.81 GB` → **`-37.66 GB`** total) on `1× DGX Spark GB10` (`512K` ctx, `ATTIC=0`, max Shmem `182.1 MiB`, `0 OOM`); prefill `32K` **`1,633.95 tok/s`** (`1,711–1,813` sparkDash), decode `33.51` (`C=1`) / **`75.17 tok/s`** (`C=4`), `QualityBench` `97.35%` (`1,175/1,207`, State Tracking `200/200`), `XSTest Safe` `99.2%` (`248/250`) | `117` additional weight files queued for upload after `TP=2` Engram shards |
+| **[`Levier-IA/DeepSeek-V4.1-Flash-1214-DERISKED-One-Spark-XENO`](https://huggingface.co/Levier-IA/DeepSeek-V4.1-Flash-1214-DERISKED-One-Spark-XENO)** (`MIT`) | [`DeepSeek-V4.1-Flash-XENO-One-DGX-Spark`](https://github.com/Levier-IA/DeepSeek-V4.1-Flash-XENO-One-DGX-Spark) (`ae67e0c`) | Turnkey `1.55 bpw` EXL3 DERISKED + `XNT1` (`69.30%`, `-847.58 MB`, `0` mismatches) + `XNF8` v1.1 (`r0of1`, `-36.81 GB` → **`-37.66 GB`** total) on `1× DGX Spark GB10` (`512K` ctx, `ATTIC=0`, max Shmem `182.1 MiB`, `0 OOM`); prefill `32K` **`1,633.95 tok/s`** (`1,711–1,813` sparkDash), decode `33.51` (`C=1`) / **`75.17 tok/s`** (`C=4`), `QualityBench` `97.35%` (`1,175/1,207`, State Tracking `200/200`), `XSTest Safe` `99.2%` (`248/250`) | Live-certified outside CPU CI on `1×` DGX Spark GB10 |
 
 ---
 
@@ -194,7 +194,7 @@ Live-certified outside GitHub CPU CI on `1×` and `2×` NVIDIA DGX Spark (`GB10 
 | **[`bahira/xeno-jepa`](https://github.com/bahira/xeno-jepa)** | BF16 JEPA + `S4` block-SO(3) Lie transport + `S5` certified rollouts | MIT | **[bahira.github.io/xeno-jepa](https://bahira.github.io/xeno-jepa/)** |
 | **[`bahira/xeno-video`](https://github.com/bahira/xeno-video)** | `.xv v2` (`I-LZ`/`P-LZ`), `XSV1 v2`, `S6` CRC32C GF(2) self-healing | MIT | **[bahira.github.io/xeno-video](https://bahira.github.io/xeno-video/)** |
 | **[`bahira/xeno-db`](https://github.com/bahira/xeno-db)** | Compressed columnar OLAP + `S7` exact `TOP-K` + `S8 PLATO-DB` | MIT | **[bahira.github.io/xeno-db](https://bahira.github.io/xeno-db/)** |
-| **[`bahira/superspear`](https://github.com/bahira/superspear)** | Symbolic regression (`143` kernels / `90` fast slots) & **PULSE v2 Dashboard** | MIT | **[bahira.github.io/superspear](https://bahira.github.io/superspear/)** |
+| **[`bahira/superspear`](https://github.com/bahira/superspear)** | Symbolic regression (`143` kernels / `79` fast slots) & **PULSE v2 Dashboard** | MIT | **[bahira.github.io/superspear](https://bahira.github.io/superspear/)** |
 | **[`bahira/experiments`](https://github.com/bahira/experiments)** | Measured open lab & Paper 1 track (`TMLR`/`ICML 2027`), negatives kept | MIT | **[bahira.github.io/experiments](https://bahira.github.io/experiments/)** |
 | **[`bahira/xeno-showcase`](https://github.com/bahira/xeno-showcase)** | Public XENO showcase — every claim linked to command or raw stdout | MIT | **[bahira.github.io/xeno-showcase](https://bahira.github.io/xeno-showcase/)** |
 | **[`bahira/xeno-audit-cli`](https://github.com/bahira/xeno-audit-cli)** | Readiness audit, receipt-grounding hard-veto CLI & Zenodo DOIs | MIT | **[bahira.github.io/xeno-audit-cli](https://bahira.github.io/xeno-audit-cli/)** |

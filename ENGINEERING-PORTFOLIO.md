@@ -1,11 +1,11 @@
 # Romain Abdel-Aal — Applied AI & Systems Engineering
 **Evidence portfolio | 29 November 2026 | Paris, France**
 
-[GitHub](https://github.com/bahira) · [LinkedIn](https://www.linkedin.com/in/romain-a-03204450/) · [Hugging Face](https://huggingface.co/5dimension)
+[GitHub](https://github.com/bahira) · [LinkedIn](https://www.linkedin.com/in/romain-a-03204450/) · [Hugging Face](https://huggingface.co/Levier-IA)
 
 Independent engineering prototypes and research. Results below are from local CPU validation, not customer deployments. No paid service or GPU was required. Public-facing summary excludes private implementation details; source reproduction kit is for owner review only.
 
-[Interactive portfolio — live demonstrations](https://modular-neon-w45ey49.shipstatic.com)
+[Interactive portfolio — live demonstrations](https://bahira.github.io/bahira/)
 
 ## 01 — PROOF//WORKS | Acceptance testing for AI agents
 **Challenge:** Operational agents need predictable boundaries before executing sensitive business actions.
@@ -34,7 +34,7 @@ Independent engineering prototypes and research. Results below are from local CP
 ## 04 — VÆKTOR | Numerical performance engineering
 **Challenge:** Compact, portable rigid-body transformation kernels for constrained runtimes.
 **Approach:** Float64 SE(3) exponential/logarithm, preallocated JS arrays, C99 and standalone WASM, explicit input validation and deterministic differential testing.
-**Results:** Original v3.11.0 `npm test` passed five scripts: 120 edge cases, four WASM invalid-input cases, 12 pi-pose cases, API contract/analytic tests including 2,048 seeded near-pi poses, and 204 stress cases. Native C smoke test passed. In a 16,384-transform corpus, maximum component discrepancies were 2.57e-15 (EXP) and 3.94e-13 (LOG). WASM binary is 3,754 bytes, zero imports. The stress suite reports max raw LOG component difference 146.03 at half-turn ambiguity (pose-equivalence check used there); do not claim universal raw-twist agreement.
+**Results:** Historical archive baseline `npm test` passed five scripts: 120 edge cases, four WASM invalid-input cases, 12 pi-pose cases, API contract/analytic tests including 2,048 seeded near-pi poses, and 204 stress cases. Native C smoke test passed. In a 16,384-transform corpus, maximum component discrepancies were 2.57e-15 (EXP) and 3.94e-13 (LOG). WASM binary is 3,754 bytes, zero imports. The stress suite reports max raw LOG component difference 146.03 at half-turn ambiguity (pose-equivalence check used there); do not claim universal raw-twist agreement. Superseded by the public **[VÆKTOR v3.13.0](https://github.com/bahira/Vaektor)** release (MIT).
 
 | Median ns/transform (31 runs) | Preallocated JS | WASM including copies |
 |---|---:|---:|
@@ -42,11 +42,11 @@ Independent engineering prototypes and research. Results below are from local CP
 | LOG | 164.31 | 195.37 |
 
 **Trade-offs:** JS faster on this benchmark, boundary costs differ, results hardware-specific. No universal speedup, no production certification. The checked JS API has stronger transaction guarantees than C/WASM batches.
-**Reproduce:** `cd release && npm test && node validate_bench.cjs && npm run benchmark`; native `cc -std=c99 vaektor.c native_test.c -lm -o /tmp/vaektor-native-test && /tmp/vaektor-native-test`. No npm install necessary. Archive contains private/unlicensed source; obtain permission before redistributing.
+**Reproduce:** `cd release && npm test && node validate_bench.cjs && npm run benchmark`; native `cc -std=c99 vaektor.c native_test.c -lm -o /tmp/vaektor-native-test && /tmp/vaektor-native-test`. Public repository released under the MIT License ([bahira/Vaektor](https://github.com/bahira/Vaektor), `v3.13.0`).
 **Hiring relevance:** Benchmark design, numerical reliability, CPU/WASM portability, performance trade-off communication.
 
 ## Interview pitch
 I build applied AI systems that are designed to be tested, not merely demonstrated. My independent projects cover LLM routing, MCP data integration, deterministic agent acceptance testing and low-level numerical performance. I can show the source, the test protocol and where the implementation still falls short. I am interested in forward-deployed engineering, AI solutions architecture and applied AI delivery.
 
 ## Evidence environment
-Linux x86-64, AMD EPYC 9V74, Node 22.16.0, Python 3.13.5. Shared CPU environment. Original VÆKTOR 3.11.0 and NEXUS 0.3.1 from the user's Library; PROOF//WORKS Experiment 002 HTML from Library; MCP source blobs match the private repo (market_data 297e776…, analytics f146c04…, tests bd716e14…). Raw results in `evidence/`. No external requests, credentials, or paid compute used for the reruns.
+Linux x86-64, AMD EPYC 9V74, Node 22.16.0, Python 3.13.5. Shared CPU environment. Original VÆKTOR archive (now public as `bahira/Vaektor` `v3.13.0`, MIT) and NEXUS 0.3.1 from the user's Library; PROOF//WORKS Experiment 002 HTML from Library; MCP source blobs match the private repo (market_data 297e776…, analytics f146c04…, tests bd716e14…). Raw results in `evidence/`. No external requests, credentials, or paid compute used for the reruns.
